@@ -80,11 +80,11 @@
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：18 个。先读 #208 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法...、#348 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid...、#433 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
-- 2D 形状函数、mask 与抗锯齿：16 个。先读 #396 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库、#654 Procedural Swords / 完整的像素剑生成管线、#216 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
-- 纹理、Cubemap、视频与外部媒体：8 个。先读 #344 SDF Texture Font / 高价值的 SDF 字体参考、#252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架、#418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果，比较采样坐标、导数/mipmap、去重复、数据打包、纹理进入几何和缺资源时的可学习部分。
-- 空间重复、镜像、折叠与分形距离估计：3 个。先读 #16 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy...、#519 Fractal Explorer DOF / 交互式分形浏览器、#467 Wythoff explorer / Wythoff 构造交互探索器，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
-- 读 ShaderToy 工程、拆函数与调试：3 个。先读 #416 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例、#589 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程、#346 A quine / 在黑底左上角显示一大块细小灰白文字，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
+- 交互状态、GUI 与 Shader 应用：40 个。先读 #416 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例、#973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader、#589 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
+- 2D SDF、曲线与覆盖率：10 个。先读 #415 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程、#132 Numbers / 无贴图数字打印和调试图表 shader、#863 Pangram / 无纹理的程序线段字体 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- SDF 表面查询与光线步进：4 个。先读 #344 SDF Texture Font / 高价值的 SDF 字体参考、#949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh...、#135 TextCandy / 文字特效 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 屏幕空间过滤与后处理：2 个。先读 #859 vt220 coding at night edition / 复古 VT220 夜间编码 shader、#779 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果，比较输入 buffer、采样核、阈值、深度/速度/亮度控制、色彩空间和多 pass 成本。
+- 反馈纹理与状态生命周期：1 个。先读 #654 Procedural Swords / 完整的像素剑生成管线，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
 
 ### 下一批二次审计重点
 
@@ -128,83 +128,51 @@
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 多 Pass 管线、反馈 Buffer 与时间累积（18）
+### 交互状态、GUI 与 Shader 应用（40）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #208 BattleShips / 在 Shadertoy 里实现完整 Battleship 玩法... | 5 | 封顶 | Shadertoy 没有常规内存时，可以把状态存在 feedback buffer 的固定行列里，并用 texelFetch() 当作结构化存储读写。；交互游戏可以把鼠标 ray… |
-| #348 [SH16C] Doom / 这是一个把 Doom 式 2.5D 关卡、sector/sid... | 5 | 封顶 | 用 Common 定义跨 pass 数据访问 API，避免每个 buffer 重写地址和 unpack 逻辑。；用 sector/sidedef 表达室内 2.5D 关卡，是 S… |
-| #433 [SH18] Humanimation / 用硬编码动作采样点驱动的 SDF 人形舞蹈 shader | 5 | 参考 | 把骨骼或 mocap 关键点压缩成整数表，再在 buffer 中解码成实时姿态。；用少量 SDF 胶囊连接关节点，快速得到有动态可信度的人形。；把角色姿态、场景建模和后处理拆成不… |
-| #626 Hangman+Alphabet Recognizer CNN / Shadertoy 内的吊人游戏与手写字母识别器 | 5 | 参考 | 用固定像素位置保存小型应用状态，例如游戏状态、点击锁、当前预测、分辨率哨兵和当前单词长度。；手写画布可以直接存在 buffer 中，鼠标按下时对邻近像素加笔刷强度，Clear 或… |
-| #907 Super Shader GUI 98 / 在 Shadertoy 内实现的 Win98 风格 GUI 框架 | 5 | 参考 | Shadertoy buffer 可以当作小型状态数据库，用固定像素地址保存 UI 状态。；交互控件要拆成数据层、事件处理、绘制层和最终合成层，否则复杂 UI 很快失控。；窗口像… |
-| #913 Commodore 64 / 在 Shadertoy buffer 中实现的简化 Commo... | 5 | 参考 | shader buffer 可以当字符显存和状态内存使用，不只是图像历史。；小型解释器可拆成显存、输入、解析、状态机和渲染 pass。；将 8x8 字模硬编码为 bitfield… |
-
-### 2D 形状函数、mask 与抗锯齿（16）
-
-合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #396 2D Vector Graphics Library / Cairo 风格 GLSL 2D 矢量绘图库 | 5 | 参考 | 用 SDF/path distance 统一表示 fill、stroke、blur 和 hover 查询。；把绘制状态集中到 Context，GLSL 里也能模拟 retaine… |
-| #654 Procedural Swords / 完整的像素剑生成管线 | 5 | 参考 | 程序化 sprite 可以先生成 mask 和分区通道，再最后统一调色。；对称武器/角色部件可以用 abs(x-center) 生成镜像随机数。；Cellular automat… |
-| #216 UI Test 4 / 纯 GLSL 的科幻 HUD 组件库式 shader | 4 | 核心 | 用 SDF 宏统一矩形、三角形、圆环和扇形，方便保持线宽一致。；七段数码管可以拆成可复用字符函数，适合 HUD、仪表盘和假数据界面。；UI 组件先各自返回距离，再在主函数中用 m… |
-| #250 UI Test 5 / 科幻 HUD 组件实验 shader | 4 | 参考 | HUD 可以拆成许多小型 SDF UI 函数，再由 overlay 函数统一合成。；3D UI 元件与 2D 线框叠加时，先渲染 raymarch 主体，再用屏幕空间 mask … |
-| #124 Shadertext proportional spacing / 无纹理比例间距 SDF 字体 shader | 3 | 参考 | 每个字符可以是一个距离函数，避免字体贴图和位图数据。；字符 advance width 独立控制，就能做 proportional spacing。；文本宏可以承载简单 mark… |
-| #132 Numbers / 无贴图数字打印和调试图表 shader | 2 | 教程 | 无贴图数字可以用矩形组合实现，适合调试和小型 HUD。；XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。；打印 float 时应显式控制最大整数位和小数位，避免文本占位… |
-
-### 纹理、Cubemap、视频与外部媒体（8）
-
-合并读法：这一组要把纹理当作数据接口读：采样坐标、导数、mipmap、atlas/cubemap 打包和缺资源时的降级路径都要记录。 共享技术主要是 纹理、Cubemap、视频与外部媒体、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #344 SDF Texture Font / 高价值的 SDF 字体参考 | 3 | 教程 | 字体 atlas 可以同时存储 coverage、distance 和梯度，分别服务 2D 显示、3D raymarch 和 normal 修正。；用 SDF 与 box 求交可… |
-| #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 2 | 教程 | 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。；字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。；通过调用前变换 u… |
-| #418 Matrix Rain Shader / 视频驱动的绿色数字雨叠加效果 | 3 | 核心 | 不使用字体纹理时，也可以用小格随机点阵模拟字符。；每列单独随机速度和相位，数字雨会更自然。；用视频亮度调制雨幕强度，可以把人物/物体轮廓嵌进效果里。；叠两层略微错位的雨幕，比单层… |
-| #400 Ascii Art / 经典 bitmap-to-ASCII shader | 2 | 教程 | 小字号字符可以用整数 bitmask 表示，比纹理字体更轻。；对源图先按字符块采样，可以让每个字符区域稳定对应一个灰度级。；鼠标切换彩色/黑白模式，是调试 ASCII 转换效果的… |
-| #949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | 4 | 参考 | 字体 atlas 可转成近似距离场，直接参与 raymarch。；在相邻字母距离场之间插值，可以做连续字形变形。；背景符号可复用同一 glyph atlas，保持视觉语言一致。；… |
-| #973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | 1 | 教程 | 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。；每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。；SDF 字体图集只需… |
-
-### 空间重复、镜像、折叠与分形距离估计（3）
-
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、空间重复、镜像、折叠与分形距离估计、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #16 Marble Marcher: SE / 把 Marble Marcher 移植到 Shadertoy... | 5 | 封顶 | 复杂交互 shader 可以把状态、物理、渲染和 UI 分到不同 buffer。；距离估计函数不仅能渲染分形，也能给游戏碰撞和关卡逻辑服务。；菜单文字可以直接用 shader 字… |
-| #519 Fractal Explorer DOF / 交互式分形浏览器 | 5 | 参考 | 相机状态 texel 化后，Shadertoy 也能做连续 WASD 飞行和碰撞。；主渲染 pass 把线性/伪线性深度写 alpha，后续 DOF 就不需要重新 march。；… |
-| #467 Wythoff explorer / Wythoff 构造交互探索器 | 5 | 参考 | 球面反射折叠可以把对称几何的复杂重复压缩到一个基本三角里计算。；Shadertoy 里可以用 buffer 像素保存 GUI 状态，形成小型交互应用。；几何工具类 shader … |
-
-### 读 ShaderToy 工程、拆函数与调试（3）
-
-合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、性能、压缩表达、Code Golf 与 Demoscene 技巧。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、2D 形状函数、mask 与抗锯齿。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #416 Input - Keyboard / Shadertoy 键盘输入纹理的最小可视化示例 | 1 | 教程 | 用 key code 作为 x 坐标、状态类型作为 y 坐标，可以直接读取键盘纹理。；当前状态、keypress 和 toggle 要分开读，适合不同交互语义。；对输入状态做可视… |
+| #973 Sprite Sheet" Text Rendering / 面向大块文本的编码式 SDF 字体渲染 shader | 1 | 教程 | 固定大段文本适合离线编码，避免在 shader 里维护冗长字符宏。；每个 uint 打包 4 个 ASCII 字符，是 shader 端文本存储的实用折中。；SDF 字体图集只需… |
 | #589 Input - Mouse / 最小 Shadertoy 鼠标输入语义教程 | 1 | 教程 | abs(iMouse.zw) 才是点击位置，符号位承载状态。；交互调试时，把输入点直接画出来比盲调参数可靠。；点到线段距离函数可复用到拖拽轨迹、选择框和手势可视化。；自动预览如果… |
-| #346 A quine / 在黑底左上角显示一大块细小灰白文字 | 3 | 案例 | 小字体可把每个字符压缩成 bitfield，片元着色时按局部像素坐标取 bit。；Quine 类 shader 的难点不在视觉，而在源码文本、编码表和绘制逻辑互相一致。；固定字符… |
+| #432 font morph / SDF 字体 morph 小品 | 1 | 案例 | SDF 字体可以在字形之间插值，得到比 bitmap crossfade 更有形变感的过渡。；textureGrad 适合图集采样和自定义坐标变换，能保留更可靠的纹理导数。；先混… |
+| #302 Digital Rain / 最小 Matrix 数字雨 shader | 1 | 案例 | 数字雨可以拆成“字体遮罩”和“列亮度函数”。；用噪声纹理选择字体 tile，比手写字符生成更短。；每列独立速度和相位能快速避免同步感。；反比亮度衰减能做出亮头和尾巴。；先锁定 x… |
+| #252 Easy Text in Shaders / 面向 shader 调试和 UI 的宏式文本框架 | 2 | 教程 | 用宏把字符 id 包装成可读 token，可以显著提升 shader 文本的可维护性。；字符函数返回 mask，颜色、位置、缩放都留给调用方处理，复用性更好。；通过调用前变换 u… |
 
-### Bloom、景深、运动模糊、色调映射与风格化后期（3）
+### 2D SDF、曲线与覆盖率（10）
 
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、2D 形状函数、mask 与抗锯齿。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #779 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果 | 4 | 核心 | 伪 3D UI 可用 ray-plane intersection 做透视，不必建真实 3D mesh。；HUD 元素要拆成 circle、dotted circle、secto… |
+| #415 Input - Time / 用 ShaderToy iDate.w 绘制真实模拟钟表的输入教程 | 1 | 教程 | iDate.w 适合真实时间，iTime 适合相对运行时间。；周期刻度可以用角度 fract 重复生成，不需要循环画 60 条线。；fwidth 能让线段和刻度在不同分辨率下保持… |
+| #132 Numbers / 无贴图数字打印和调试图表 shader | 2 | 教程 | 无贴图数字可以用矩形组合实现，适合调试和小型 HUD。；XOR 矩形能用很少形状得到中空数字，比逐笔画开关更紧凑。；打印 float 时应显式控制最大整数位和小数位，避免文本占位… |
+| #863 Pangram / 无纹理的程序线段字体 shader | 2 | 教程 | 程序文字可以用网格点加线段距离实现，不依赖字体贴图。；字母宏虽然手工，但非常直观，适合小文本和 demo 标题。；caret 变量可以构成最小排版系统：字母、空格、换行。；用笔画… |
+| #117 Oblivion radar / 纯 2D 科幻雷达界面 | 2 | 核心 | HUD 类 shader 可以用距离到圆、线段、角度区间来模块化构建。；扫描扇形只需要当前角度和像素角度差，不必做纹理动画。；目标报警效果可由点亮、环形扩张和周期闪烁三层组成。 |
+| #25 UI noise halo / UI 风格的噪声发光环 | 2 | 核心 | 给圆环半径加低幅噪声，可以让 UI glow 不那么机械。；亮点可以看作沿圆周运动的小光源，再乘以环体距离衰减。；从 RGB 提取 alpha 适合把程序 glow 当作可叠加 … |
+| #611 runes / 程序符文生成 shader | 2 | 案例 | 伪文字可以用随机线段加端点约束生成。；端点吸附到小网格，可以让随机符号更像人造字形。；线段函数返回导数，能直接用于凹刻/浮雕光照。；隔行显示可以让密集符号墙更有排版呼吸。；使用纹… |
+
+### SDF 表面查询与光线步进（4）
+
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #344 SDF Texture Font / 高价值的 SDF 字体参考 | 3 | 教程 | 字体 atlas 可以同时存储 coverage、distance 和梯度，分别服务 2D 显示、3D raymarch 和 normal 修正。；用 SDF 与 box 求交可… |
+| #949 glyphspinner / 基于 glyph atlas 距离采样的 3D 字体旋转 sh... | 4 | 参考 | 字体 atlas 可转成近似距离场，直接参与 raymarch。；在相邻字母距离场之间插值，可以做连续字形变形。；背景符号可复用同一 glyph atlas，保持视觉语言一致。；… |
+| #135 TextCandy / 文字特效 shader | 4 | 核心 | 字母可用少量 SDF primitive 手写，适合 logo 和短词特效。；对 2D 字形 mask 做邻域差分可以得到伪法线，从而加立体光照。；把时间轴拆成阶段参数控制器，比… |
+| #702 Rubik's Ball / “魔方移动序列 + SDF 球壳建模 + 程序敲击声”的动画样本 | 5 | 参考 | Common pass 可同时服务 Image 和 Sound，让音画共享 move 序列和节拍。；对 SDF 空间坐标逐步应用 puzzle move，比显式管理每个 cubi… |
+
+### 屏幕空间过滤与后处理（2）
+
+合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、Bloom、景深、运动模糊、色调映射与风格化后期、2D 形状函数、mask 与抗锯齿。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
 | #859 vt220 coding at night edition / 复古 VT220 夜间编码 shader | 4 | 参考 | 文字内容和显示器外观应拆成不同 pass，便于分别控制排版与材质。；CRT 质感可由曲面坐标、屏幕边缘衰减、反射和轻微 glow 组合。；自定义 bitmap font 函数能在… |
-| #650 The Typist / 紧凑的字符散景 shader | 3 | 案例 | 字体纹理可以当作符号 atlas，通过随机偏移选择字符格。；多次旋转偏移采样能在单 pass 中模拟 bokeh/景深模糊。；RGB 通道微偏移和 LCD 正弦条纹能快速营造屏幕… |
-
-### 体素、网格遍历与离散空间（2）
-
-合并读法：这一组重点看射线如何跨 cell 前进：cell id、下一边界距离、步进方向和局部命中信息，比最终方块外观更重要。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、体素、网格遍历与离散空间、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：学习 shader 如何实现完整界面、文本、小游戏、课件和状态机。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #620 [SH16C] Voxel Game / 在 Shadertoy 多 pass 中运行的微型 Minec... | 5 | 封顶 | 三维体素世界可以映射到二维反馈 texture，关键是稳定的 chunk swizzle 和 voxel-to-texcoord 编码。；交互 shader 中，玩家状态、世界状… |
-| #776 Voxel game Evolution / 这是一个在 Shadertoy 中实现的体素游戏引擎扩展示例 | 5 | 封顶 | 用 Common 集中定义状态 texel、编码/解码和坐标映射，可以让多 pass 共享同一套数据协议。；把玩家输入、世界缓存、表面缓存、渲染和 UI 分层，是复杂 shade… |
+| #779 Futuristic 3D circle / 多 pass 未来 HUD 圆环效果 | 4 | 核心 | 伪 3D UI 可用 ray-plane intersection 做透视，不必建真实 3D mesh。；HUD 元素要拆成 circle、dotted circle、secto… |
 
 ## 案例详解
 

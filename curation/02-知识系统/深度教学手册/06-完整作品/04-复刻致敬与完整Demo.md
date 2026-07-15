@@ -60,11 +60,9 @@
 
 ### 横向比较顺序
 
-- 音频、鼠标、键盘与交互控制：4 个。先读 #447 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader、#876 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#506 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
-- Shader 内应用、小游戏、GUI 与文字系统：3 个。先读 #386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...、#404 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader、#979 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
-- 大型场景组织、材质 ID、模块化与镜头：3 个。先读 #96 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader、#371 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻、#972 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader，比较场景模块、材质 ID、相机路径、层级裁剪、预算分配和最终画面如何被组织成完整作品。
-- PBR、BRDF、粗糙度与金属度：1 个。先读 #291 20240331_Brainfiller / 4k intro 级的程序化路径追踪音画 shader，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
-- SDF 基元、布尔组合与 Raymarching：1 个。先读 #284 The Exorcist / 电影海报复刻 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- 音频采样、合成与音画同步：9 个。先读 #157 starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN...、#876 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器、#506 Terminator / 图像压缩和 FM 音乐合成组合 shader，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
+- 完整场景与异构模块组织：2 个。先读 #284 The Exorcist / 电影海报复刻 shader、#371 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻，比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。
+- 交互状态、GUI 与 Shader 应用：1 个。先读 #386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We...，比较输入纹理语义、FFT/waveform 采样、交互状态保存，以及输入是改颜色、改几何还是改时间结构。
 
 ### 下一批二次审计重点
 
@@ -103,36 +101,27 @@
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 音频、鼠标、键盘与交互控制（4）
+### 音频采样、合成与音画同步（9）
 
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 音频、鼠标、键盘与交互控制、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+合并读法：这一组先分清材质公式和采样策略。读 D/G/F、roughness、PDF、直接光/环境光，再看多帧累积如何降低噪声。 共享技术主要是 音频、鼠标、键盘与交互控制、大型场景组织、材质 ID、模块化与镜头、Shader 内应用、小游戏、GUI 与文字系统。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #447 [SIG15] Fight Club End Scene / Fight Club 结尾音画场景 shader | 5 | 封顶 | 电影式 shader 可以把 3D 室内和 2D 背景分层，近景用 raymarch，远景用屏幕空间图形。；时间轴常量能统一控制对白、爆炸、闪光、相机抖动和字幕。；人物剪影不一定… |
+| #157 starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | 4 | 封顶 | intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静帧。；位图 logo 可以用少量整数/bit 操作直接嵌入 shader。；平面相交和时间相机足以做… |
 | #876 SHTOY128 / 音画同步的 ZX Spectrum loader 模拟器 | 5 | 参考 | 字体和短文本可以压成浮点常量，再在 shader 中位解码，适合无纹理文本。；把 demo 明确拆成时间阶段，可以用一个 pass 复刻完整启动/装载流程。；低分辨率坐标系先渲染… |
 | #506 Terminator / 图像压缩和 FM 音乐合成组合 shader | 5 | 参考 | 小图像可通过“样本块坐标 + 亮度系数”压缩进 shader 常量，再从纹理中重构。；去块可以只在 block 边缘混合相邻 block，不必全图做昂贵滤波。；Sound pas… |
-| #157 starDust / 很暗，画面像穿过黑色几何隧道或星尘通道，右下角有像素字体 AN... | 4 | 封顶 | intro 类 shader 应把视觉、logo 和声音一起分析，而不是只看静帧。；位图 logo 可以用少量整数/bit 操作直接嵌入 shader。；平面相交和时间相机足以做… |
-
-### Shader 内应用、小游戏、GUI 与文字系统（3）
-
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 Shader 内应用、小游戏、GUI 与文字系统、音频、鼠标、键盘与交互控制、多 Pass 管线、反馈 Buffer 与时间累积。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #386 Quake / Introduction / 在 Shadertoy 中重建 Quake 起始区的完整 We... | 5 | 封顶 | 大型 Shadertoy 游戏可把资源生成、持久状态、几何/GBuffer、光照贴图、后处理 UI 分层到不同 pass。；传统 BSP/brush 思路可以转成 plane 数… |
-| #404 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 5 | 封顶 | 老 FPS 场景可以用 sector/墙面列表建模，比通用 raymarch 更贴近原游戏空间。；sprite mask 适合在纯 shader 场景中放置桶、尸体、标记等细节物… |
-| #979 [SIG15] Mario World 1-1 / 完整的单 shader NES Mario 1-1 复刻 | 5 | 封顶 | 小 sprite 可压缩进数字常量，用宏按像素解码。；关卡复刻可以用 world coordinate 加时间脚本，不必保存游戏状态。；CRT 曲面、扫描线和暗角能快速统一复古显… |
-
-### 大型场景组织、材质 ID、模块化与镜头（3）
-
-合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 大型场景组织、材质 ID、模块化与镜头、音频、鼠标、键盘与交互控制、SDF 基元、布尔组合与 Raymarching。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
 | #96 [SH16B] Speed Drive 80 / 复古未来高速驾驶 demo shader | 5 | 封顶 | 长 demo 场景可以用全局时间在同一 Scene 中切换不同建筑/道路段。；车外和车内仪表盘可以共用距离场，只按时间或相机状态切换。；速度感不只靠几何移动，径向 blur、雾、… |
-| #371 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 5 | 封顶 | 复杂硬表面场景可以由外部关卡/brush 数据转换成 shader 里的 CSG 表达式。；固定镜头动画适合用手写时间段和 smoothstep 拼接，稳定复刻原片节奏。；复古材… |
+| #404 E1M1 - Hangar / 用 GLSL 复刻 Doom E1M1 起始房间的 shader | 5 | 封顶 | 老 FPS 场景可以用 sector/墙面列表建模，比通用 raymarch 更贴近原游戏空间。；sprite mask 适合在纯 shader 场景中放置桶、尸体、标记等细节物… |
 | #972 [SIG15] Oblivion / 时间轴驱动的程序化科幻短片 shader | 5 | 封顶 | 短片类 shader 可以先定义 cue 常量，再让路径、旋转、相机、特效都对齐这些时间点。；对复杂 SDF 角色，收集多个近似命中层再 alpha 合成，比单一命中更适合表现薄… |
+
+### 完整场景与异构模块组织（2）
+
+合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：学习 Shadertoy 如何承载完整游戏场景、音乐 demo、复古系统和大型叙事画面。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #284 The Exorcist / 电影海报复刻 shader | 4 | 参考 | 固定镜头复刻可以大胆使用专用 SDF 和 folding，不必做通用建模系统。；Hit(d,id,p) 比单纯距离更适合复杂场景，因为材质需要局部坐标和 ID。；体积光束单独 m… |
+| #371 Unreal Intro / ShaderToy 版 Unreal 1998 intro 复刻 | 5 | 封顶 | 复杂硬表面场景可以由外部关卡/brush 数据转换成 shader 里的 CSG 表达式。；固定镜头动画适合用手写时间段和 smoothstep 拼接，稳定复刻原片节奏。；复古材… |
 
 ## 案例详解
 

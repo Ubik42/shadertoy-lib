@@ -86,6 +86,7 @@ interface ScoreSignal {
 interface LearningRecord {
   schema_version: 1;
   sequence: number;
+  learning_order: number;
   id: string;
   name: string;
   zh_subtitle: string;
@@ -100,6 +101,21 @@ interface LearningRecord {
   primary_stage_title: string;
   secondary_chapters: string[];
   secondary_chapter_titles: string[];
+  primary_mechanism: string;
+  primary_mechanism_title: string;
+  primary_mechanism_group: string;
+  primary_mechanism_group_title: string;
+  primary_mechanism_order: number;
+  secondary_mechanisms: string[];
+  secondary_mechanism_titles: string[];
+  mechanism_confidence: number;
+  public_logic_refs: string[];
+  representations: string[];
+  queries: string[];
+  state_models: string[];
+  shading_models: string[];
+  stability_methods: string[];
+  engine_targets: string[];
   difficulty: number;
   role: LearningRole;
   priority: number;
@@ -122,6 +138,8 @@ interface LearningMapFile {
   taxonomy_source: string;
   override_source: string;
   shader_index_source: string;
+  mechanism_taxonomy_source: string;
+  mechanism_map_source: string;
   total: number;
   reviewed_count: number;
   reviewed_until_sequence: number;
@@ -135,10 +153,35 @@ interface LearningMapFile {
   }>;
 }
 
+interface MechanismRecord {
+  learning_order: number;
+  id: string;
+  primary_mechanism: string;
+  primary_mechanism_title: string;
+  primary_mechanism_group: string;
+  primary_mechanism_group_title: string;
+  primary_mechanism_order: number;
+  secondary_mechanisms: string[];
+  secondary_mechanism_titles: string[];
+  confidence: number;
+  public_logic_refs: string[];
+  representations: string[];
+  queries: string[];
+  state_models: string[];
+  shading_models: string[];
+  stability_methods: string[];
+  engine_targets: string[];
+}
+
+interface MechanismMapFile {
+  records: MechanismRecord[];
+}
+
 const repoRoot = resolve(process.cwd());
 const taxonomyPath = resolve(repoRoot, 'curation/02-知识系统/learning-taxonomy-v1.json');
 const overridesPath = resolve(repoRoot, 'curation/02-知识系统/learning-overrides.json');
 const shaderIndexPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
+const mechanismMapPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-mechanism-map.json');
 const outJsonPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.json');
 const outJsonlPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-learning-map.jsonl');
 const outTeachingManifestPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/深度教学手册-manifest.json');
@@ -902,7 +945,7 @@ function hasActiveAudioInput(record: KnowledgeRecord, text: string): boolean {
 }
 
 async function main(): Promise<void> {
-  const [taxonomy, records, overrides] = await Promise.all([
+  const [taxonomy, records, overrides, mechanismMap] = await Promise.all([
     readJson<LearningTaxonomy>(taxonomyPath),
     readJson<KnowledgeRecord[]>(shaderIndexPath),
     readJson<LearningOverrideFile>(overridesPath).catch(() => ({
@@ -910,15 +953,40 @@ async function main(): Promise<void> {
       reviewed_until_sequence: 0,
       entries: [],
     })),
+    readJson<MechanismMapFile>(mechanismMapPath),
   ]);
 
   const chapterByPath = flattenChapters(taxonomy);
   const stageByChapter = buildStageByChapter(taxonomy);
   const overrideById = new Map(overrides.entries.map((entry): [string, LearningOverride] => [entry.id, entry]));
   const knowledgeById = new Map(records.map((record): [string, KnowledgeRecord] => [record.id, record]));
+  const mechanismById = new Map(mechanismMap.records.map((record): [string, MechanismRecord] => [record.id, record]));
 
-  const learningRecords = records.map((record) => classifyRecord(record, overrideById.get(record.id), chapterByPath, stageByChapter));
-  learningRecords.sort((a, b) => a.sequence - b.sequence);
+  const learningRecords = records.map((record) => {
+    const classified = classifyRecord(record, overrideById.get(record.id), chapterByPath, stageByChapter);
+    const mechanism = mechanismById.get(record.id);
+    if (!mechanism) throw new Error(`mechanism classification missing: ${record.id}`);
+    return {
+      ...classified,
+      learning_order: mechanism.learning_order,
+      primary_mechanism: mechanism.primary_mechanism,
+      primary_mechanism_title: mechanism.primary_mechanism_title,
+      primary_mechanism_group: mechanism.primary_mechanism_group,
+      primary_mechanism_group_title: mechanism.primary_mechanism_group_title,
+      primary_mechanism_order: mechanism.primary_mechanism_order,
+      secondary_mechanisms: mechanism.secondary_mechanisms,
+      secondary_mechanism_titles: mechanism.secondary_mechanism_titles,
+      mechanism_confidence: mechanism.confidence,
+      public_logic_refs: mechanism.public_logic_refs,
+      representations: mechanism.representations,
+      queries: mechanism.queries,
+      state_models: mechanism.state_models,
+      shading_models: mechanism.shading_models,
+      stability_methods: mechanism.stability_methods,
+      engine_targets: mechanism.engine_targets,
+    };
+  });
+  learningRecords.sort((a, b) => a.learning_order - b.learning_order);
 
   const learningMap: LearningMapFile = {
     schema_version: 1,
@@ -926,6 +994,8 @@ async function main(): Promise<void> {
     taxonomy_source: 'curation/02-知识系统/learning-taxonomy-v1.json',
     override_source: 'curation/02-知识系统/learning-overrides.json',
     shader_index_source: 'curation/02-知识系统/机器索引/shader-index.json',
+    mechanism_taxonomy_source: 'curation/02-知识系统/mechanism-taxonomy-v1.json',
+    mechanism_map_source: 'curation/02-知识系统/机器索引/shader-mechanism-map.json',
     total: learningRecords.length,
     reviewed_count: learningRecords.filter((record) => record.review_status === 'manual_deep_read').length,
     reviewed_until_sequence: overrides.reviewed_until_sequence ?? 0,
@@ -1021,6 +1091,7 @@ function classifyRecord(
   return {
     schema_version: 1,
     sequence: record.sequence,
+    learning_order: record.sequence,
     id: record.id,
     name: record.name,
     zh_subtitle: record.zh_subtitle ?? '',
@@ -1035,6 +1106,21 @@ function classifyRecord(
     primary_stage_title: stage.title,
     secondary_chapters: secondary,
     secondary_chapter_titles: secondary.map((path) => chapterByPath.get(path)?.title ?? path),
+    primary_mechanism: 'complete-scene',
+    primary_mechanism_title: '完整场景与异构模块组织',
+    primary_mechanism_group: 'application-engineering',
+    primary_mechanism_group_title: '输入、应用与工程组织',
+    primary_mechanism_order: 604,
+    secondary_mechanisms: [],
+    secondary_mechanism_titles: [],
+    mechanism_confidence: 0,
+    public_logic_refs: [],
+    representations: [],
+    queries: [],
+    state_models: [],
+    shading_models: [],
+    stability_methods: [],
+    engine_targets: [],
     difficulty,
     role,
     priority,
@@ -1644,15 +1730,13 @@ function buildTechnicalClusters(records: LearningRecord[]): TechnicalCluster[] {
     .map(([key, items]) => ({
       key,
       label: key,
-      records: items.sort((a, b) => b.priority - a.priority || a.sequence - b.sequence),
+      records: items.sort((a, b) => a.learning_order - b.learning_order || b.priority - a.priority || a.sequence - b.sequence),
     }))
     .sort((a, b) => b.records.length - a.records.length || b.records[0].priority - a.records[0].priority || a.label.localeCompare(b.label));
 }
 
 function technicalSignature(record: LearningRecord): string {
-  const secondary = record.secondary_chapter_titles.slice(0, 1);
-  if (secondary.length > 0) return secondary.join(' + ');
-  return '本章核心技术';
+  return record.primary_mechanism_title || '本章核心技术';
 }
 
 function clusterCommonPoint(cluster: TechnicalCluster, chapter: TaxonomyChapter): string {

@@ -255,7 +255,8 @@ button:focus-visible {
 }
 
 .learning-map-stage-toggle,
-.learning-map-chapter-toggle {
+.learning-map-chapter-toggle,
+.learning-map-mechanism-toggle {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 18px;
@@ -285,10 +286,19 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.learning-map-mechanism-toggle {
+  color: #c8c0b2;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
 .learning-map-stage-toggle:hover,
 .learning-map-stage-toggle:focus-visible,
 .learning-map-chapter-toggle:hover,
-.learning-map-chapter-toggle:focus-visible {
+.learning-map-chapter-toggle:focus-visible,
+.learning-map-mechanism-toggle:hover,
+.learning-map-mechanism-toggle:focus-visible {
   color: #f3f0e8;
   outline: none;
 }
@@ -303,6 +313,24 @@ button:focus-visible {
 
 .learning-map-chapter-title h4 {
   margin: 0;
+}
+
+.learning-map-chapter-content {
+  display: grid;
+  gap: 12px;
+}
+
+.learning-map-mechanism {
+  min-width: 0;
+}
+
+.learning-map-mechanism-title {
+  margin: 0 0 7px;
+}
+
+.learning-map-mechanism-toggle {
+  padding: 5px 0;
+  border-bottom: 1px solid #2d302d;
 }
 
 .learning-map-group-count {
@@ -328,6 +356,7 @@ button:focus-visible {
 }
 
 .learning-map-stage-content[hidden],
+.learning-map-chapter-content[hidden],
 .learning-map-card-grid[hidden] {
   display: none;
 }

@@ -13,6 +13,10 @@ interface LearningRecord {
   role: LearningRole;
   priority: number;
   sequence: number;
+  learning_order: number;
+  primary_mechanism: string;
+  primary_mechanism_title: string;
+  primary_mechanism_order: number;
 }
 
 interface LearningMap {
@@ -67,7 +71,7 @@ function escapeMarkdown(value: string): string {
 }
 
 function sortChapter(records: LearningRecord[]): LearningRecord[] {
-  return [...records].sort((a, b) => b.priority - a.priority || a.difficulty - b.difficulty || a.sequence - b.sequence);
+  return [...records].sort((a, b) => a.learning_order - b.learning_order || a.sequence - b.sequence);
 }
 
 function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): string {
@@ -84,7 +88,7 @@ function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): strin
     `生成时间：${learningMap.generated_at}`,
     '',
     `这是唯一的全量学习树：${learningMap.total} 个 Shader 每个只放入一个主学习章节，按学习前置关系从基础语言走到完整作品。`,
-    `当前地图记录覆盖：${learningMap.reviewed_count}/${learningMap.total}。叶子只保留 Shader ID、名称、中文学习主题、难度与学习定位，并链接到深读报告。`,
+    `章节内再按主代码机制分组，机制回答“画面如何被计算”，叶子按难度、学习定位、优先级和原始热度生成独立学习顺序。当前地图记录覆盖：${learningMap.reviewed_count}/${learningMap.total}。`,
     '',
     '## 阅读顺序',
     '',
@@ -103,16 +107,29 @@ function renderTree(taxonomy: LearningTaxonomy, learningMap: LearningMap): strin
       const records = sortChapter(recordsByChapter.get(chapterPath) ?? []);
       lines.push(`### ${stage.order}.${stage.chapters.indexOf(chapter) + 1} ${chapter.title}（${records.length}）`, '', chapter.goal, '');
 
+      const mechanismGroups = new Map<string, LearningRecord[]>();
       for (const record of records) {
-        const title = escapeMarkdown(record.name);
-        const subtitle = escapeMarkdown(record.zh_subtitle);
-        lines.push(`- [\`${record.id}\` ${title}](${reportLink(record)})：${subtitle}。难度 ${record.difficulty}，${roleLabel[record.role]}`);
+        const group = mechanismGroups.get(record.primary_mechanism) ?? [];
+        group.push(record);
+        mechanismGroups.set(record.primary_mechanism, group);
       }
-      lines.push('');
+      const orderedMechanisms = [...mechanismGroups.values()]
+        .sort((a, b) => a[0].primary_mechanism_order - b[0].primary_mechanism_order || a[0].learning_order - b[0].learning_order);
+
+      for (const [mechanismIndex, mechanismRecords] of orderedMechanisms.entries()) {
+        const mechanismTitle = mechanismRecords[0].primary_mechanism_title;
+        lines.push(`#### ${stage.order}.${stage.chapters.indexOf(chapter) + 1}.${mechanismIndex + 1} ${mechanismTitle}（${mechanismRecords.length}）`, '');
+        for (const record of mechanismRecords) {
+          const title = escapeMarkdown(record.name);
+          const subtitle = escapeMarkdown(record.zh_subtitle);
+          lines.push(`- [\`${record.id}\` ${title}](${reportLink(record)})：${subtitle}。学习序 ${record.learning_order}，难度 ${record.difficulty}，${roleLabel[record.role]}`);
+        }
+        lines.push('');
+      }
     }
   }
 
-  return `${lines.join('\n')}\n`;
+  return `${lines.join('\n').trimEnd()}\n`;
 }
 
 async function main(): Promise<void> {

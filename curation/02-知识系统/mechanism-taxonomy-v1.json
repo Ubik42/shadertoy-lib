@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "name": "Shader 代码机制分类 v1",
+  "description": "独立于学习章节的代码机制分类。学习章节回答先学什么，代码机制回答画面如何被计算、状态如何推进，以及迁移到引擎时应落在哪个渲染环节。",
+  "groups": [
+    {
+      "id": "signal-2d",
+      "order": 1,
+      "title": "信号与二维构造",
+      "mechanisms": [
+        { "id": "direct-color", "order": 1, "title": "坐标、时间与直接着色", "description": "直接从屏幕坐标、时间和解析函数得到颜色。" },
+        { "id": "sdf-2d", "order": 2, "title": "2D SDF、曲线与覆盖率", "description": "用二维距离、mask、描边和解析抗锯齿构造图形。" },
+        { "id": "procedural-signal", "order": 3, "title": "Hash、噪声与多频程序信号", "description": "生成并组合随机、噪声、fBM 和域扭曲信号。" },
+        { "id": "grid-pattern", "order": 4, "title": "网格、Voronoi 与重复图案", "description": "按格元、邻域和局部坐标生成离散或重复图案。" },
+        { "id": "layer-composition", "order": 5, "title": "显式图层、文字与 NPR 合成", "description": "以明确层序、字形、线条或有限色板组织二维画面。" }
+      ]
+    },
+    {
+      "id": "spatial-query",
+      "order": 2,
+      "title": "空间表示与求交",
+      "mechanisms": [
+        { "id": "analytic-intersection", "order": 1, "title": "解析射线求交", "description": "用闭式或多项式方法求射线与基元、平面和隐式面的命中。" },
+        { "id": "sdf-raymarch", "order": 2, "title": "SDF 表面查询与光线步进", "description": "用距离场、Sphere Tracing 和命中载荷表达程序几何。" },
+        { "id": "heightfield-tracing", "order": 3, "title": "高度场求根与单值表面", "description": "沿射线求高度差零点，表达海面、地形和其他单值表面。" },
+        { "id": "voxel-traversal", "order": 4, "title": "DDA、体素与离散网格遍历", "description": "跨格推进并在命中格元内查询离散几何。" },
+        { "id": "fractal-folding", "order": 5, "title": "空间折叠与分形距离估计", "description": "通过重复、反演、折叠或 IFS 迭代构造复杂空间。" },
+        { "id": "hybrid-query", "order": 6, "title": "混合场景查询与代理加速", "description": "组合解析、SDF、网格和粗代理，调度不同精度的空间查询。" }
+      ]
+    },
+    {
+      "id": "shading-optics",
+      "order": 3,
+      "title": "表面着色与屏幕处理",
+      "mechanisms": [
+        { "id": "surface-lighting", "order": 1, "title": "法线、可见性与经验光照", "description": "计算法线、阴影、AO、轮廓和经验式表面光照。" },
+        { "id": "pbr-brdf", "order": 2, "title": "微表面 PBR 与环境光照", "description": "使用 BRDF、粗糙度、金属度、Fresnel 和 IBL 组织表面能量。" },
+        { "id": "path-tracing", "order": 3, "title": "随机路径积分与多策略采样", "description": "按路径吞吐量、PDF、MIS 和历史累积估计辐射传输。" },
+        { "id": "transparent-medium", "order": 4, "title": "反射、折射与透明介质", "description": "处理界面 Fresnel、全反射、吸收、色散和介质内外追踪。" },
+        { "id": "thickness-scattering", "order": 5, "title": "厚度、透光与次表面近似", "description": "用内部探针、厚度或背光近似薄层和有机材质。" },
+        { "id": "texture-filtering", "order": 6, "title": "纹理投影、映射与过滤", "description": "解决无 UV 投影、球面映射、导数过滤、LOD 和去平铺。" },
+        { "id": "screen-postprocess", "order": 7, "title": "屏幕空间过滤与后处理", "description": "在当前帧或场景缓冲上执行模糊、Bloom、景深、扭曲和轮廓。" }
+      ]
+    },
+    {
+      "id": "volume-energy",
+      "order": 4,
+      "title": "体积、介质与能量",
+      "mechanisms": [
+        { "id": "volume-integration", "order": 1, "title": "密度场采样与体积积分", "description": "沿射线累积密度、颜色、透射率和体积光照。" },
+        { "id": "atmospheric-scattering", "order": 2, "title": "光学深度与大气散射", "description": "沿视线和光线积分光学深度，表达天空、大气和云层受光。" },
+        { "id": "emissive-field", "order": 3, "title": "发光场、黑体色与能量线", "description": "用邻近度、温度或曲线距离累积火焰、闪电、极光和发光体。" }
+      ]
+    },
+    {
+      "id": "state-simulation",
+      "order": 5,
+      "title": "状态、模拟与时间积分",
+      "mechanisms": [
+        { "id": "feedback-state", "order": 1, "title": "反馈纹理与状态生命周期", "description": "在纹理中编码状态，处理初始化、历史读取、更新和重置。" },
+        { "id": "grid-simulation", "order": 2, "title": "网格模拟与固定子步求解", "description": "在规则网格上推进流体、反应扩散、自动机或多阶段迭代。" },
+        { "id": "particle-state", "order": 3, "title": "粒子状态、邻域与屏幕贡献", "description": "编码粒子身份、位置和速度，再做邻域更新或屏幕合成。" },
+        { "id": "temporal-integration", "order": 4, "title": "随机采样与跨帧时间积分", "description": "通过抖动、历史有效性、重投影或逐帧平均收敛。" },
+        { "id": "precompute-acceleration", "order": 5, "title": "预计算缓存与昂贵查询加速", "description": "把昂贵空间查询或辐射结果缓存为可增量更新的数据层。" }
+      ]
+    },
+    {
+      "id": "application-engineering",
+      "order": 6,
+      "title": "输入、应用与工程组织",
+      "mechanisms": [
+        { "id": "audio-reactive", "order": 1, "title": "音频采样、合成与音画同步", "description": "读取频谱和波形，或在 Sound Pass 中逐采样合成声音。" },
+        { "id": "interaction-ui", "order": 2, "title": "交互状态、GUI 与 Shader 应用", "description": "处理鼠标、键盘、文字、菜单、游戏状态和交互反馈。" },
+        { "id": "media-data-decoding", "order": 3, "title": "外部媒体与紧凑数据解码", "description": "从纹理、Cubemap、视频或着色器常量中恢复结构化数据。" },
+        { "id": "complete-scene", "order": 4, "title": "完整场景与异构模块组织", "description": "组织相机、场景、材质、角色、时间线和后处理模块。" },
+        { "id": "performance-codegolf", "order": 5, "title": "性能预算、短代码与 Demoscene", "description": "在严格指令、字符或迭代预算下压缩视觉算法。" }
+      ]
+    }
+  ],
+  "dimensions": {
+    "representations": [
+      { "id": "screen-2d", "title": "屏幕二维坐标" },
+      { "id": "procedural-signal", "title": "程序信号场" },
+      { "id": "analytic-geometry", "title": "解析几何" },
+      { "id": "sdf", "title": "有符号距离场" },
+      { "id": "heightfield", "title": "高度场" },
+      { "id": "voxel-grid", "title": "体素/规则网格" },
+      { "id": "volume-density", "title": "体积密度场" },
+      { "id": "particles", "title": "粒子集合" },
+      { "id": "state-texture", "title": "状态纹理" },
+      { "id": "external-media", "title": "外部媒体" },
+      { "id": "hybrid-scene", "title": "混合场景表示" }
+    ],
+    "queries": [
+      { "id": "direct-evaluation", "title": "直接求值" },
+      { "id": "neighborhood-sampling", "title": "邻域采样" },
+      { "id": "analytic-intersection", "title": "解析求交" },
+      { "id": "sphere-tracing", "title": "距离场步进" },
+      { "id": "heightfield-root", "title": "高度场求根" },
+      { "id": "dda-traversal", "title": "DDA 网格遍历" },
+      { "id": "volume-march", "title": "体积步进积分" },
+      { "id": "stochastic-path", "title": "随机路径采样" },
+      { "id": "feedback-readback", "title": "历史状态回读" }
+    ],
+    "state_models": [
+      { "id": "stateless", "title": "单帧无状态" },
+      { "id": "intra-frame-multipass", "title": "帧内多 Pass" },
+      { "id": "frame-feedback", "title": "跨帧反馈" },
+      { "id": "iterative-simulation", "title": "迭代模拟" },
+      { "id": "temporal-accumulation", "title": "时间累积" },
+      { "id": "precompute-cache", "title": "预计算缓存" },
+      { "id": "interactive-state", "title": "交互状态" }
+    ],
+    "shading_models": [
+      { "id": "unlit-mask", "title": "无光照/覆盖率" },
+      { "id": "empirical-surface", "title": "经验式表面光照" },
+      { "id": "microfacet-pbr", "title": "微表面 PBR" },
+      { "id": "reflective-refractive", "title": "反射折射介质" },
+      { "id": "thickness-subsurface", "title": "厚度/次表面" },
+      { "id": "participating-media", "title": "参与介质" },
+      { "id": "emissive", "title": "自发光" },
+      { "id": "npr", "title": "非真实感着色" },
+      { "id": "postprocess", "title": "屏幕后处理" }
+    ],
+    "stability_methods": [
+      { "id": "analytic-aa", "title": "解析覆盖抗锯齿" },
+      { "id": "derivative-filtering", "title": "导数过滤" },
+      { "id": "mip-lod", "title": "Mip/LOD" },
+      { "id": "adaptive-step", "title": "自适应步长" },
+      { "id": "early-exit", "title": "提前终止" },
+      { "id": "proxy-acceleration", "title": "代理/分层加速" },
+      { "id": "jitter", "title": "随机抖动" },
+      { "id": "temporal-validation", "title": "历史有效性校验" }
+    ],
+    "engine_targets": [
+      { "id": "material-pixel", "title": "材质像素阶段" },
+      { "id": "vertex-displacement", "title": "顶点位移" },
+      { "id": "fullscreen-post", "title": "全屏后处理" },
+      { "id": "custom-render-pass", "title": "自定义渲染 Pass" },
+      { "id": "compute", "title": "Compute Shader" },
+      { "id": "render-target-feedback", "title": "RenderTarget 反馈" },
+      { "id": "volume", "title": "体积渲染" },
+      { "id": "raytracing", "title": "硬件光追/路径追踪" },
+      { "id": "vfx-particles", "title": "VFX/粒子系统" },
+      { "id": "bake-precompute", "title": "离线烘焙/预计算" },
+      { "id": "audio", "title": "音频生成/驱动" }
+    ]
+  }
+}

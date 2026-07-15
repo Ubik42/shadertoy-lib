@@ -168,8 +168,7 @@ npm --prefix tooling run curation:prepare
 npm --prefix tooling run curation:batch
 npm --prefix tooling run knowledge:build
 npm --prefix tooling run knowledge:related-build
-npm --prefix tooling run learning:build
-npm --prefix tooling run learning:tree
+npm --prefix tooling run learning:all
 npm --prefix tooling run knowledge:query -- --q="liquid glass refraction" --limit=8
 npm --prefix tooling run knowledge:serve
 ```
@@ -185,6 +184,8 @@ npm --prefix tooling run knowledge:serve
 
 `npm --prefix tooling run learning:build` 会从知识索引和人工学习分类覆盖生成：
 
+- `curation/02-知识系统/机器索引/shader-mechanism-map.json`：按代码机制、空间表示、查询方式、状态模型、着色模型、稳定手段和引擎落点组织的机器索引。
+- `curation/02-知识系统/机器索引/shader-mechanism-map.jsonl`
 - `curation/02-知识系统/机器索引/shader-learning-map.json`
 - `curation/02-知识系统/机器索引/shader-learning-map.jsonl`
 - `curation/02-知识系统/机器索引/深度教学手册-manifest.json`
@@ -193,10 +194,11 @@ npm --prefix tooling run knowledge:serve
 - `curation/02-知识系统/深度教学手册/说明.md`
 - `curation/02-知识系统/深度教学手册/01-整理质量与审计路线.md`
 - `curation/02-知识系统/深度教学手册/**/*.md`
+- `artifacts/reports/shader-mechanism-audit.json` 与 `docs/生成报告/Shader机制分类审计.md`
 
-`npm --prefix tooling run learning:tree` 会生成 `curation/02-知识系统/1000个Shader学习地图与分类树.md`。
+`learning:build` 会先执行 `learning:mechanisms`，再生成课程与手册。`npm --prefix tooling run learning:all` 还会生成 `curation/02-知识系统/1000个Shader学习地图与分类树.md`。
 
-其中 `shader-learning-map` 和 `1000个Shader学习地图与分类树.md` 来自 1000 条人工深读分类覆盖，是分类与学习顺序的权威来源。`Shader学习书` 是轻量学习路线索引；`深度教学手册` 是面向人类学习的深度手册。
+其中原有 6 阶段学习章节回答“先学什么”，新增代码机制分类回答“画面如何计算、状态如何推进、迁移到引擎的哪个环节”。前端与分类树按“阶段 → 章节 → 主代码机制 → Shader”展示，并使用独立的 `learning_order`；语料原始 `sequence` 继续只表示 Shader 编号。`Shader学习书` 是轻量学习路线索引，`深度教学手册` 是面向人类学习的深度手册。
 
 常用检索方式：
 

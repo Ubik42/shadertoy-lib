@@ -79,11 +79,8 @@
 
 ### 横向比较顺序
 
-- 空间重复、镜像、折叠与分形距离估计：15 个。先读 #636 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra...、#41 Splitting DNA / 原子级 DNA 双螺旋 SDF shader、#796 ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ / 重建模量的 SDF 人物/雕塑 shader，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
-- 大型场景组织、材质 ID、模块化与镜头：12 个。先读 #82 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景、#198 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre...、#558 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景，比较场景模块、材质 ID、相机路径、层级裁剪、预算分配和最终画面如何被组织成完整作品。
-- 读 ShaderToy 工程、拆函数与调试：9 个。先读 #855 Raymarching - Primitives / SDF/raymarching 基元图鉴、#365 Ray Marching: Part 1 / SDF ray marching 入门教程 shader、#800 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
-- 法线、阴影、AO 与基础光照：7 个。先读 #293 Metaballs - Quintic / 演示 quintic falloff 的 metaballs...、#770 Echeveria / SDF 多肉植物生成器、#771 Danger Noodle / 纯 SDF 建模的近景蛇头 shader，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
-- Hash、随机、噪声与 fBM：7 个。先读 #547 Oldschool Tube / 圆柱映射的旧派隧道 shader、#560 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron...、#774 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- SDF 表面查询与光线步进：90 个。先读 #365 Ray Marching: Part 1 / SDF ray marching 入门教程 shader、#800 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架、#874 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Hash、噪声与多频程序信号：1 个。先读 #547 Oldschool Tube / 圆柱映射的旧派隧道 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
 
 ### 下一批二次审计重点
 
@@ -127,183 +124,18 @@
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 空间重复、镜像、折叠与分形距离估计（15）
+### SDF 表面查询与光线步进（90）
 
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 空间重复、镜像、折叠与分形距离估计、法线、阴影、AO 与基础光照、风格化插画、海报、笔触与非真实感渲染。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #636 UV Mapping Truchet Tiles / 重点研究 Truchet 管段 UV mapping 的 ra... | 4 | 进阶 | 对 Truchet arc 做贴图时，必须先确定最近的 arc center，否则 UV 会跳变。；atan() 可把管截面角和沿弧方向都转成连续 UV 轴。；raymarch … |
-| #41 Splitting DNA / 原子级 DNA 双螺旋 SDF shader | 5 | 参考 | 复杂分子可先拆成原子球集合，再用平滑并集得到连续球棍风格。；对重复结构，cell id 既可做空间加速，也可驱动随机碱基组合。；raymarch 中检测射线远离当前 strand… |
-| #796 ᴇ  s  ᴄ  ʜ  ᴇ  ʀ  ᴡ  ᴀ  ᴠ  ᴇ / 重建模量的 SDF 人物/雕塑 shader | 5 | 参考 | 复杂角色 SDF 可以拆成脸部器官级函数，逐段用 smin/smax 调整局部体积。；用 helix() 一类数学距离场裁剪具象模型，可以快速得到强风格化结构。；对静态或近静态昂… |
-| #943 Moebius Ants / Moebius Ants 是纯程序 SDF 场景 | 5 | 参考 | 把昆虫拆成腹部、胸部、头、触角、腿这些局部 SDF 模块，复杂度比一次写整体模型低很多。；两圆/两段长度求交可作为腿部 IK 的轻量替代，用 capsule 连接即可形成可信腿部… |
-| #90 Dual 3D Truchet Tiles / 高密度 3D Truchet 管道迷宫 | 4 | 进阶 | 3D Truchet 可以通过随机轴重排快速获得方向变化，不需要存储实际网格。；复杂装饰 tube 先做粗距离筛选，再只细算最近分支，是高密度 SDF 场景的重要优化。；同一距离… |
-| #351 Maze Lattice / 迷宫 lattice 的表面化版本 | 4 | 核心 | 重复 cell 的随机朝向可以只由 cell ID hash 决定，不需要存储拓扑。；法线采样时顺便算二阶差异，是 shader 中做几何边缘描边的实用方法。；对 cuboid/… |
-
-### 大型场景组织、材质 ID、模块化与镜头（12）
-
-合并读法：这一组先拆工程结构：场景模块、材质 ID、相机路径、包围体/裁剪和后处理如何把多个技术组织成一个完整作品。 共享技术主要是 大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、大型场景组织、材质 ID、模块化与镜头。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #82 Arlo / Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景 | 5 | 参考 | 角色建模可分为身体 ellipsoid、四肢 segment/ellipsoid、尾巴/脖子 Bezier tube、头部局部变换几个模块。；用简化 SDF 版本服务阴影查询，可… |
-| #198 Simple Greeble - Split4 / 用 Split4 shape grammar 生成科幻 gre... | 5 | 参考 | 矩形 shape grammar 不一定要写通用树结构，固定几种 split 模板并 hash 参数也能生成丰富 greeble。；对战壕这类有明确边界的场景，先用解析平面粗跳到… |
-| #558 Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景 | 5 | 参考 | 复杂角色可以先做包围球测试，减少未命中射线的高成本 map() 计算。；calcNormal() 同时估算 edge metric，可以驱动自适应 AA。；场景材质 id 用正负… |
-| #610 Mike / 高质量的 SDF 角色建模案例 | 5 | 参考 | 角色身体可以先用少数大 ellipsoid 建体块，再用 segment capsule 补四肢和手指。；map() 返回距离和材质 id，可以让单 pass 内部完成复杂材质分… |
-| #715 Flying Centipede / 单 pass 程序生物 shader | 5 | 参考 | 用一条 parametric path 描述整条脊柱，再在局部 Frenet-like 坐标系中生成每个节段，适合蛇、龙、虫类和触手。；只评估离 ray 当前点最近的少数节段，可… |
-| #248 DULL SKULL - Prometheus / 以人体骨骼和骷髅为主题的 SDF 雕刻 shader | 5 | 参考 | 复杂 SDF 角色可以先用 capsule/ellipsoid/rounded box 定大形，再用 smooth subtraction 切洞。；手指、牙齿等重复细节适合写成小… |
-
-### 读 ShaderToy 工程、拆函数与调试（9）
-
-合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、相机射线与解析几何求交。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #855 Raymarching - Primitives / SDF/raymarching 基元图鉴 | 2 | 参考 | 写新 SDF 场景时，可以直接借鉴“距离 + 材质 id”的 map 结构。；基元单独写函数，组合时用 union/min 逻辑。；软阴影、AO、法线估计和棋盘过滤是 SDF 场… |
 | #365 Ray Marching: Part 1 / SDF ray marching 入门教程 shader | 1 | 教程 | 最小可教学 ray marcher 应只保留 SDF、射线方向和距离步进。；命中阈值 EPSILON 与最大距离 MAX_DIST 是理解稳定性的第一组参数。；用纯色输出能让初学… |
 | #800 RayMarching starting point / 结构清晰的 SDF raymarch 入门骨架 | 1 | 教程 | 保持 GetDist() 独立，后续替换几何时不用动 march 和 shading。；MAX_STEPS / MAX_DIST / SURF_DIST 是调试性能和质量的核心开… |
 | #874 SDF Tutorial 1 : box & balloon / 这是一个非常适合人类学习的 SDF 教程条目 | 2 | 教程 | SDF 返回 vec2(distance, id)，可以在同一个 map 中同时做几何合并和材质分派。；初学教程里保留长变量名和分段注释，比追求短代码更利于 AI 和人类理解。；… |
-| #895 HOWTO: Ray Marching / ray marching 入门教学 shader | 3 | 教程 | 教学型 shader 可以把“场景定义”和“renderer”分离，课程只改 draw/DE。；LESSON 宏适合做可编译裁剪的示例库，避免每个例子复制完整 ray march… |
 | #425 Ray Marching: Part 2 / ray marching 教程 shader | 2 | 教程 | shortestDistanceToSurface 是最标准的 SDF march 模板，适合新 shader 从这里扩展。；estimateNormal 的三轴有限差分是 SD… |
-
-### 法线、阴影、AO 与基础光照（7）
-
-合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #293 Metaballs - Quintic / 演示 quintic falloff 的 metaballs... | 4 | 进阶 | metaballs 的 field 函数要关注导数连续性，quintic 比 cubic 更适合平滑法线。；对每个 blob 设置 bounding sphere，可在影响范围外… |
-| #770 Echeveria / SDF 多肉植物生成器 | 4 | 核心 | 植物叶序可以用极坐标 cell 和角步长控制，而不必逐片手写位置。；lightingPass 这类标记适合区分主 raymarch 的快速包围体和法线/阴影阶段的精确距离。；单片… |
-| #771 Danger Noodle / 纯 SDF 建模的近景蛇头 shader | 4 | 进阶 | 生物头部可由拉伸球体和平滑布尔组合建立基础体块。；鳞片可以在局部 UV 中生成，再反馈到距离/材质，而不是依赖贴图模型。；曲率估计能帮助鳞片和头部边缘获得更自然的高光。；鼠标视角… |
-| #546 Abstract Corridor / 抽象破碎隧道 raymarch | 3 | 核心 | 隧道中心线 path(z) 应同时作用于相机、光源和距离场。；粗几何放 SDF，细划痕放 bump map，可以控制成本。；曲率函数很适合给抽象 SDF 增加“网格/硬边”读感。 |
-| #976 Sculpture III / 单 pass 的抽象程序雕塑 shader | 4 | 核心 | 简单 SDF 基元加周期形变可以快速产生有机雕塑。；AO 对这种凹陷和薄片结构很关键，能把层次从纯反射中分离出来。；中性背景能突出高光轮廓，适合展示几何本身。；环境采样可作为材质… |
-| #588 MetaHexaBalls / 早期 metaball/hexa-ball raymarch... | 3 | 核心 | metaball 不一定要用传统势场，也可以对多个距离形状做 smooth min / smoothstep 混合。；低步数 AO 可以分别用于 ambient、diffuse … |
-
-### Hash、随机、噪声与 fBM（7）
-
-合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 Hash、随机、噪声与 fBM、法线、阴影、AO 与基础光照、空间重复、镜像、折叠与分形距离估计。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #547 Oldschool Tube / 圆柱映射的旧派隧道 shader | 3 | 核心 | 隧道类效果优先考虑解析圆柱/球面/平面交点，未必需要完整 raymarch。；圆柱 UV 是制作“贴在隧道墙上”的图案的核心。；Voronoi 的近邻差适合做蜂巢、镶嵌、裂纹和发… |
-| #560 Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron... | 4 | 核心 | 用定制 cellular tile 替代完整 Voronoi，可显著降低实时三维表面的开销。；path(z) 是隧道类 shader 的关键抽象，可同时驱动相机、灯光和 SDF … |
-| #774 Sphere FBM / 用 sphere fields 构造 FBM 距离场的 SDF 示例 | 4 | 核心 | 用包围盒求交限制 march 区间，是封闭 SDF 物体的重要优化。；多尺度球场可作为“真正有体积孔洞”的替代方案，比贴图 bump 更真实。；smax/平滑布尔决定孔洞边缘硬软… |
-| #812 Whack-A-Mole Pistons / CC0 的程序化活塞阵列 | 4 | 核心 | 通过改变 3D 镶嵌的切片高度，可以把规则空间结构变成丰富的 2D 圆阵列。；spring 型时间曲线比普通 sin 更适合机械弹跳。；cell ID 同时驱动相位、旋转、颜色和… |
-| #822 Inside the torus / 从 torus 内壁观察的 gyroid raymarch | 3 | 核心 | length(vec2(baseDistance, patternField))-radius 可以把几何外形和程序纹理场融合成真实起伏。；gyroid 函数很适合给平滑曲面增加… |
-| #747 Crypt Roots / 程序根系洞穴 raymarch | 3 | 核心 | 自然隧道不一定要真实生长模拟，坐标重复加噪声就能生成丰富根系。；moda 很适合做放射根、花瓣、触手和洞穴肋骨。；smooth min 半径越大，结构越像有机粘连；越小，越像硬管… |
-
-### 2D 形状函数、mask 与抗锯齿（6）
-
-合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期、地形、山谷、沙漠与自然场景。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #241 Extruded Bauhaus Truchet Pattern / 完整的程序材质/几何构图样本 | 5 | 参考 | 先设计 2D SDF pattern，再用 opExtrusion 变成 3D 几何，是从平面图案扩展到可打光材质的通用方法。；对 grid/cell 场景用到下一 cell b… |
-| #744 Abandoned Construction / 程序化 herringbone 建筑场景 shader | 5 | 参考 | 非正交图案可以通过 skew / unskew 转回规则网格求最近候选，减少采样数量。；图案类 2D SDF 可先做 opExtrusion，再叠加高度场和挖空逻辑，快速变成三维… |
-| #309 Truchet Tentacles / 3D Truchet 管道场景 | 4 | 核心 | 2D Truchet 的核心是“单元内连接规则”，推广到 3D 时可以让三组弧在 xyz 方向互换。；用 8 种坐标翻转/交换选择随机 cell orientation，是保持结… |
-| #718 Extruded Truchet Pattern / 挤出式 Truchet SDF shader | 3 | 核心 | 复杂 3D 装饰图案可以从 2D SDF 开始，先得到稳定局部距离，再统一挤出。；opExtrusion 是把 logo、花纹、tile、字形转成 3D relief 的常用桥接… |
-| #12 Decorated Christmas Spiral / 阿基米德螺旋装饰 SDF shader | 3 | 核心 | 复杂路径装饰可先转换到 (arcLength, crossSection) 局部坐标。；阿基米德螺旋的弧长可用于让装饰沿路径均匀分布。；材质 ID 可以用整数部分表示类别、小数部… |
-| #797 Warped Extruded Skewed Grid / 扭曲的挤出网格飞行通道 | 3 | 核心 | 纹理灰度可以直接驱动重复柱体高度，快速生成“数据城市”。；skew/unskew 坐标比直接旋转单个物体更适合生成倾斜平铺。；在 raymarch 循环里累计 glow，可以避免… |
-
-### 风格化插画、海报、笔触与非真实感渲染（4）
-
-合并读法：这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。 共享技术主要是 风格化插画、海报、笔触与非真实感渲染、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #881 [SH18] Rabbit Character / 用 SDF 平滑布尔组合搭出来的卡通角色 shader | 4 | 核心 | 角色 SDF 可以用左右对称和 smin 大幅减少形体函数数量。；对耳朵、腿、嘴巴这类部位做局部坐标旋转，比整体骨骼系统轻很多。；用全局变量记录特殊部位距离，例如 pupdist… |
-| #152 Bender / 教育用途的 SDF 卡通角色建模示例 | 4 | 核心 | 卡通角色不一定要完整建模，固定镜头作品可只做可见区域。；SDF 返回材质 id/局部参数，后续可画牙齿、缝线、眼眶等细节 mask。；邻像素 raycast 比对 id 是生成 … |
-| #423 Kirby Jump / 纯代码建模的 Kirby 角色 SDF shader | 3 | 核心 | 卡通角色可以用少量 SDF primitive 加 smooth min/smooth max 完成。；嘴巴这类凹形细节适合用 smooth max 从主体中裁切。；shoesD… |
-| #280 Trippy Triangle / 用 box SDF 和旋转坐标拼出的彩色 Penrose tr... | 3 | 案例 | 不可能物体可以不追求真实拓扑，而是为固定相机视角拼接局部 SDF。；box 梁、tip 切割和相机角度共同决定错觉是否成立。；Voronoi 纹理可作为局部破碎遮罩，不一定要完整… |
-
-### 火焰、极光、闪电、等离子与能量线（4）
-
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 火焰、极光、闪电、等离子与能量线、法线、阴影、AO 与基础光照、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #31 Hologram Boxes / 全息沙盘式 raymarch 场景 | 3 | 核心 | 低成本“全息城市”可以用平面网格中的窄 box 阵列实现，复杂度主要来自高度函数。；体积光不必真的散射，可沿视线采样并查询同一个高度场来制造光柱存在感。；圆形边界和高度四次方亮度… |
-| #34 Just another cube / 极简但完整的发光圆角立方体 raymarch shader | 2 | 核心 | Lp norm/高阶幂可以在球和盒之间得到圆角立方体感。；Raymarch 过程中累积“接近表面的程度”，可便宜地生成体积 glow。；中心差分法线足够支撑小型 SDF demo… |
-| #647 Torus Hive / 蓝紫色的环形蜂巢/扭结结构 | 2 | 案例 | 用多边形范数替换欧氏长度，可以快速改变 SDF 风格。；双层 abs 折叠适合做嵌套台阶、槽线和蜂巢边。；正交 raymarch 适合展示雕塑式几何。；小发光体可以用距离反比在 … |
-| #755 Neon Tunnel / 以 SDF 路径和 glow accumulation 为核心... | 2 | 案例 | 隧道飞行中，相机和场景共用路径函数能保持运动一致。；发光 VFX 不一定要命中表面，raymarch 近场累积也很有效。；周期重复小物体能给通道提供速度感和节奏点。；纹理可以作为… |
-
-### Bloom、景深、运动模糊、色调映射与风格化后期（3）
-
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 Bloom、景深、运动模糊、色调映射与风格化后期、反射、折射、Fresnel 与玻璃/水/晶体、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #214 Pistons with Motion Blur / 程序机械 SDF + 真实时间采样运动模糊 + sound p... | 4 | 参考 | 真实运动模糊可以用“多次重渲染同一像素的不同时间点”实现，适合强调几何在快门期间的位置变化。；机械结构适合用 SDF smooth union / subtraction / i… |
-| #369 Raymarching Antialiasing / raymarched 软管场景，用来展示距离场抗锯齿 | 4 | 参考 | SDF 抗锯齿可从“像素覆盖范围”入手，而不是只靠超采样。；cone tracing 对远处细线、管线、重复小物体尤其有价值。；map 返回材质 id，方便在同一距离场中做多色线… |
-| #36 Saturday weirdness / 极简的旋转 superquadric raymarch 练习 | 3 | 案例 | pow(dot(p*p,p*p), 0.25) 是快速得到圆角方块感的超二次体写法。；raymarch 没命中时保留最小距离位置，可作为抽象物体的轮廓 fallback。；把背景… |
-
-### PBR、BRDF、粗糙度与金属度（3）
-
-合并读法：这一组先分清材质公式和采样策略。读 D/G/F、roughness、PDF、直接光/环境光，再看多帧累积如何降低噪声。 共享技术主要是 PBR、BRDF、粗糙度与金属度、Hash、随机、噪声与 fBM、半透明、次表面散射与有机材质。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #541 Are Gee Be / 软融合 RGB SDF 球体的 raymarch 光照实验 | 4 | 核心 | Soft-min 不只融合距离，也可以同步插值材质，适合做多色 metaball。；重复 cell 场景 raymarch 时，用 cell edge distance 限制步长… |
-| #766 Phyllotaxes / Phyllotaxes 可作为“程序化植物器官 + 路径追踪摄... | 5 | 参考 | phyllotaxis 不必显式生成 mesh，角坐标 cell + 邻域遍历就能在 SDF 中排布叶片。；把“叶片几何参数”和“植物整体布局参数”分成 leaf 与 Bloom… |
-| #725 Random Subdivision Traversal / 随机细分透光方块 traversal shader | 5 | 参考 | 对随机细分结构，raymarch 时可保存 cell wall distance 和 cell-local 信息，避免每步都当作完全未知 SDF 场。；把 BRDF 函数放在 c… |
-
-### 半透明、次表面散射与有机材质（3）
-
-合并读法：这一组先判断是屏幕近似、厚度近似还是真正体积路径。半透明成立通常靠背光、吸收色、厚度和柔化法线共同完成。 共享技术主要是 半透明、次表面散射与有机材质、大型场景组织、材质 ID、模块化与镜头、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #466 Meditation for dummies / SDF 人头角色建模 shader | 5 | 参考 | 复杂有机角色可以拆成 dSkinPart、dEye、dEar、dToga 这类局部距离场函数，再由 map() 统一组合。；对称结构先 abs(p.x)，再给眼睛、耳朵、鼻孔等局… |
-| #32 Tentacle Object / 基于 spherical Fibonacci 点分布的有机触须... | 4 | 进阶 | Spherical Fibonacci 点适合在球面上均匀放置触须、刺、毛发或采样方向。；主 SDF 和法线专用 bump 场分开，可以保留稳定 marching，又得到细节表面… |
-| #24 CineShader Lava / 简洁的 CineShader raymarch 模板 | 2 | 核心 | 多球 smooth union 是生成软体、熔岩、细胞团的基础套路。；正交 raymarch 适合屏幕合成资产和体积贴片。；alpha 输出厚度对后续合成/透明混合很有用。 |
-
-### 水体与海面（3）
-
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 水体与海面、大型场景组织、材质 ID、模块化与镜头、半透明、次表面散射与有机材质。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #154 Dolphin / 无模型的程序化海豚 shader | 4 | 核心 | 有机动物可以用“中心骨架曲线 + 半径曲线 + 局部附件 SDF”构造。；用 cheap SDF 参与水面扰动，可以把角色和流体视觉联系起来。；水体真实感很大程度来自法线、反射、… |
-| #434 Puffy / SDF 河豚角色 shader | 5 | 核心 | 角色 SDF 可以在距离函数里同时记录“哪个部件命中”，让材质函数不用重新判断所有形状。；smin/smax 组合适合把生物部件柔和接入主体，避免硬拼接。；水下氛围可通过命中前的… |
-| #314 Fish swimming / 用骨架式 SDF 建模的游鱼 shader | 4 | 核心 | 生物体可以先建一条动态骨架，再用“点到骨架段距离 + 半径函数”生成主体。；身体参数 h 可以同时驱动半径、纹理、颜色和局部附属结构。；鱼鳍这类薄片结构适合在局部坐标中用 box… |
-
-### 地形、山谷、沙漠与自然场景（3）
-
-合并读法：这一组先把“射线与 y=h(x,z) 表面如何求交”读清楚，再比较波形、法线差分、远近 LOD 和水色/雾的处理。 共享技术主要是 地形、山谷、沙漠与自然场景、大型场景组织、材质 ID、模块化与镜头、法线、阴影、AO 与基础光照。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #590 Insect / 固定输入纹理驱动的程序化昆虫动画 | 5 | 进阶 | 无状态生物动画可以每帧由时间相位直接解出身体、脚点和 IK，不必保存骨骼状态。；SDF 腿部适合用两段 capsule/segment 与主体 smooth union。；tex… |
-| #801 Echeveria II / 程序化多肉莲座花 | 4 | 核心 | 用球面坐标加 phyllotaxis cell，可以生成自然的花瓣、叶序、松果和种子盘结构。；单片叶子的 SDF 不必复杂，楔形裁剪加球面切片就能形成可信的肉质叶。；对大量重复单… |
-| #522 大龙猫 - Tunnel Cable / 分段随机路径隧道 runner | 3 | 核心 | 相机和场景同时减去同一个 path，可快速构造弯曲隧道。；stepNoise 比连续噪声更像分段轨道转向，适合 runner 镜头。；用 t==h 判断最近结构，在小型 shad… |
-
-### 纹理、Cubemap、视频与外部媒体（3）
-
-合并读法：这一组要把纹理当作数据接口读：采样坐标、导数、mipmap、atlas/cubemap 打包和缺资源时的降级路径都要记录。 共享技术主要是 纹理、Cubemap、视频与外部媒体、法线、阴影、AO 与基础光照、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #526 Entangled Vines / Log-bisection 藤蔓穿行 shader | 4 | 核心 | 对交错细管结构，普通 sphere tracing 容易慢；log-bisection 可以作为薄结构命中优化参考。；三个正交平面的重复圆柱相互 smooth min，可以快速搭… |
-| #189 Steel Lattice / raymarched 钢铁晶格通道 | 4 | 核心 | length(p.xy/yz/xz) 的组合能快速构造三轴管线晶格。；三向投影纹理适合无 UV 的 SDF 金属表面。；曲率可用于控制磨损、热光或边缘反射强度。；黑体色板能把灰度… |
-| #990 Page Curl Effect on Ball / 把 2D 卷页算法嵌入 3D SDF 球体的 shader | 3 | 核心 | 2D 变形算法可以作为 3D SDF 的材质和位移输入。；Page curl 的核心是圆柱局部坐标，而不是简单旋转 UV。；纸张背面、透视区域和边缘抗锯齿要分开处理。；对 SDF… |
-
-### 反射、折射、Fresnel 与玻璃/水/晶体（2）
-
-合并读法：这一组要把视角相关项放在首位：先看 Fresnel 权重，再看反射源、折射路径、吸收色和高光如何共同决定材质。 共享技术主要是 反射、折射、Fresnel 与玻璃/水/晶体、火焰、极光、闪电、等离子与能量线、大型场景组织、材质 ID、模块化与镜头。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #736 Wait.. what? CyberTruck! / 手工 SDF 建模的 Cybertruck 霓虹展示 | 5 | 进阶 | 低多边形硬表面物体适合用半空间平面组合，尤其是 Cybertruck 这种棱角车身。；对玻璃/窗口可以二次 raymarch 内部空间，比一次性把内外全部合并更容易调。；移动霓虹… |
-| #537 Neon World / 重复 SDF 构建的霓虹通道 shader | 4 | 核心 | opRep 重复空间适合制作无限通道、柱廊和科幻走廊。；命中 id 可以把灯带和墙体材质在同一个距离场里区分开。；反射二次 raymarch 即使采样很少，也能显著增强金属/玻璃… |
-
-### 性能、压缩表达、Code Golf 与 Demoscene 技巧（2）
-
-合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 性能、压缩表达、Code Golf 与 Demoscene 技巧、法线、阴影、AO 与基础光照、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：理解距离函数、sphere tracing、法线估计、soft shadow、AO 和材质 ID。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #811 Neural Stanford Bunny (5 kb) / 用隐式神经网络压缩的 Stanford Bunny | 4 | 进阶 | 小型 SIREN 网络可以把复杂形体压成一段 shader 代码，不需要 mesh 顶点。；对隐式 SDF 做 sphere tracing 与差分法线，渲染流程仍和普通 SDF… |
-| #500 The road to Hell / 周期 tube/hole 布尔隧道 shader | 2 | 案例 | mod 加圆形距离是周期管道和孔洞的基础。；不同平面的周期结构相互布尔，会产生很高的视觉密度。；64k intro 风格常用固定步数、短公式和经验调色。；小幅半径 cosine … |
+| #524 Raymarching Basic / 极简 raymarching 基础示例 | 2 | 教程 | 入门 shader 可以只保留 map、rot、march loop 三块，便于讲清 raymarching。；mod(p.xy, period) 是快速生成无限重复管线的常用手… |
+| #855 Raymarching - Primitives / SDF/raymarching 基元图鉴 | 2 | 参考 | 写新 SDF 场景时，可以直接借鉴“距离 + 材质 id”的 map 结构。；基元单独写函数，组合时用 union/min 逻辑。；软阴影、AO、法线估计和棋盘过滤是 SDF 场… |
 
 ## 案例详解
 

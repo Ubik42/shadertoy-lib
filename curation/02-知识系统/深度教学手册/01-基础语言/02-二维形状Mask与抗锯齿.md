@@ -77,11 +77,11 @@
 
 ### 横向比较顺序
 
-- 坐标系统、时间驱动与调色：13 个。先读 #808 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#481 ice and fire / 抖动三角晶格着色器、#959 Ring Twister / 完全 2D 的扭转环带 shader，比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。
-- Hash、随机、噪声与 fBM：11 个。先读 #826 Hexagons - distance / 二维六边形距离函数演示、#219 Straight Flagstone Tiles / 非对称矩形石板 tiling shader、#313 Favela / “六边形网格里的等距城市生成器”，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
-- 读 ShaderToy 工程、拆函数与调试：5 个。先读 #54 2d signed distance functions / 2D SDF 教程型 shader、#101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#177 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
-- SDF 基元、布尔组合与 Raymarching：5 个。先读 #452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#278 Glowing Offset Triangles / 程序化发光三角裂缝 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
-- 空间重复、镜像、折叠与分形距离估计：5 个。先读 #573 Planetary gears / 2D 程序齿轮动画、#364 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader、#37 Weird Truchet / New Keyboard / log-polar Truchet 图案练习，比较坐标折叠、重复域、反演/迭代停止条件、距离估计和雾如何制造无限空间感。
+- 2D SDF、曲线与覆盖率：52 个。先读 #665 Smoothsteps / smoothstep 家族函数的可视化教材 shader、#926 Heart - 2D / 极简 2D 心形公式 shader、#464 A Spiral of Circles / 极简螺旋圆点动画 shader，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
+- Hash、噪声与多频程序信号：4 个。先读 #30 crumpledWave / 极简坐标反馈 shader、#74 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#953 70s Melt / 正弦迭代 warp 的迷幻色场，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 纹理投影、映射与过滤：2 个。先读 #962 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader、#883 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader，比较采样坐标、导数/mipmap、去重复、数据打包、纹理进入几何和缺资源时的可学习部分。
+- 坐标、时间与直接着色：2 个。先读 #808 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例、#481 ice and fire / 抖动三角晶格着色器，比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。
+- SDF 表面查询与光线步进：2 个。先读 #573 Planetary gears / 2D 程序齿轮动画、#39 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
 
 ### 下一批二次审计重点
 
@@ -122,7 +122,40 @@
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 坐标系统、时间驱动与调色（13）
+### 2D SDF、曲线与覆盖率（52）
+
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #665 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 1 | 教程 | smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。；inverse smoothstep 适合做重参数化，把输出值反推回输入空间。；一阶导数… |
+| #926 Heart - 2D / 极简 2D 心形公式 shader | 1 | 教程 | 规则 2D 图形可用“角度到半径”的极坐标函数表达，代码量比 SDF 组合更少。；心跳动画不只是 uniform scale，x/y 反向缩放更有弹性。；背景和主体都用同一坐标系… |
+| #464 A Spiral of Circles / 极简螺旋圆点动画 shader | 1 | 教程 | 多圆点图案可用单循环取 min SDF，不需要数组或纹理。；fract(indexOffset + time) 很适合做每个元素错相生命周期。；记录最近 primitive 的局… |
+| #290 cube wave 3 / 极简的线框立方体波 | 1 | 教程 | 线框几何可先把 3D 顶点投影成 2D，再用 point-segment distance 画边。；对 tile 图案，采样周围 2x2 cell 可以避免边界裁切。；tanh(… |
+| #264 Discoteq 2 / 18 行的极简发光线条 shader | 1 | 教程 | smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线条的位移幅度可以按 abs(x) 衰减，制造中心清晰、两端拖尾的镜头感。；多条… |
+| #429 Shiny Circle / 低复杂度的 2D 发光圆环 | 1 | 教程 | 用 abs(length(uv)-r) 表达圆环，比直接画圆更容易加 glow。；先做单通道强度，再统一调色，便于快速替换视觉风格。；小幅坐标旋转和时间扰动足以避免静态 UI 图… |
+
+### Hash、噪声与多频程序信号（4）
+
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 风格化插画、海报、笔触与非真实感渲染、火焰、极光、闪电、等离子与能量线、水体与海面。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #30 crumpledWave / 极简坐标反馈 shader | 1 | 案例 | 在循环中直接改写坐标，可以用很少代码制造非线性褶皱。；频率按 i*i 增长时，图案会快速获得细节密度。；用同一个标量驱动 RGB 三个偏移，可以快速得到统一色调的抽象图案。；对水… |
+| #74 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader | 2 | 教程 | 极坐标映射可以快速把 2D 噪声变成环形边缘效果。；两套不同相位的噪声图案混合，能避免 glow 看起来太静态。；颜色 ramp 比直接乘单色更容易做出电浆感。；鼠标调节参数适合… |
+| #953 70s Melt / 正弦迭代 warp 的迷幻色场 | 2 | 案例 | 递归式坐标 warp 能用很少代码生成复杂流体纹理。；多个慢速 cosRange 控制不同参数，可让纹理长期变化但不突变。；直接从 warped coordinate 取正弦颜色… |
+| #278 Glowing Offset Triangles / 程序化发光三角裂缝 shader | 3 | 核心 | 先做 skew 坐标，再在规则三角网格里求局部单元，可稳定生成三角镶嵌。；三角内心和三条边的组合很适合构造“可开合花瓣/机械板块”。；裂缝 glow 可以放在板块背后，以距离场边… |
+
+### 纹理投影、映射与过滤（2）
+
+合并读法：这一组要把纹理当作数据接口读：采样坐标、导数、mipmap、atlas/cubemap 打包和缺资源时的降级路径都要记录。 共享技术主要是 相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #962 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 3 | 教程 | 程序化纹理也需要 footprint；raytracing/raymarching 中可手动追踪邻近像素射线来估计。；对周期性线条，解析积分通常比简单 smoothstep 更稳… |
+| #883 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 3 | 教程 | 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。；Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。；… |
+
+### 坐标、时间与直接着色（2）
 
 合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 坐标系统、时间驱动与调色、Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
@@ -130,121 +163,15 @@
 |---|---:|---|---|
 | #808 Bandlimited Synthesis 1 / 余弦调色函数的带限合成示例 | 3 | 教程 | 对周期函数，先对函数本身带限，往往比渲染后模糊更干净。；sin(w/2)/(w/2) 是 box-filtered cosine 的核心衰减因子。；可以把带限看成频率 LOD：像… |
 | #481 ice and fire / 抖动三角晶格着色器 | 3 | 教程 | 三角网格可先在 lattice 坐标中定位，再映射到笛卡尔空间，邻域查找更简单。；随机顶点位置用 spline 过渡，比逐帧 hash 更适合动画。；重心坐标既能判断 insid… |
-| #959 Ring Twister / 完全 2D 的扭转环带 shader | 2 | 核心 | 极坐标不只适合画圆，也可以把环展开成一维 strip 后再做分段动画。；伪 3D 结构可以用多个 slice 的 alpha 覆盖实现，不一定需要 raymarch。；aaSiz… |
-| #199 square wave / Fourier epicycle 方波/三角波构造示意 shader | 2 | 教程 | Fourier series 可以用一串 epicycle 圆直观可视化。；奇次谐波半径 1/i 对应方波，1/i^2 对应三角波。；画教学动态图时，局部坐标逐步被每个谐波“消费… |
-| #266 Jeweled Vortex / 以复平面/极坐标幂变换为核心的 2D 数学漩涡 | 3 | 核心 | exp(log(r)/e) 比直接 pow(r,1/e) 更便于在极端指数下控制。；ceil(radius-angle) 可把连续螺旋切成有节奏的分段珠串。；鼠标控制核心指数，再… |
-| #926 Heart - 2D / 极简 2D 心形公式 shader | 1 | 教程 | 规则 2D 图形可用“角度到半径”的极坐标函数表达，代码量比 SDF 组合更少。；心跳动画不只是 uniform scale，x/y 反向缩放更有弹性。；背景和主体都用同一坐标系… |
 
-### Hash、随机、噪声与 fBM（11）
+### SDF 表面查询与光线步进（2）
 
-合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 Hash、随机、噪声与 fBM、风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #826 Hexagons - distance / 二维六边形距离函数演示 | 2 | 教程 | 六边形网格最好同时输出 cell id 和局部距离，后续颜色、噪声、动画都会更方便。；mod(pi.x + pi.y, 3) 可处理六边形格的三种错位分类。；距离到边界和距离到中… |
-| #219 Straight Flagstone Tiles / 非对称矩形石板 tiling shader | 3 | 教程 | 程序 tile 不只输出颜色，最好同时输出 id、size、local UV 和边界距离，后续材质会更好接。；从 tile id 生成颜色和随机参数，可以保证动画/滚动时每块砖的… |
-| #313 Favela / “六边形网格里的等距城市生成器” | 4 | 核心 | 六边形最近中心坐标 getHex 很适合做等距 tile world，每个 cell id 可直接作为随机种子。；用 pol.x 把一个六边形局部空间分成三个等距面，可以在纯 2… |
-| #326 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader | 3 | 教程 | fwidth 可以用来给程序化阶梯、fract、floor、grid line 做屏幕空间抗锯齿。；等高线效果应把“噪声值生成”和“值域量化/线条提取”分开写，便于替换噪声源。；… |
-| #961 Isoline triangle / fwidth 等值线三角图案 shader | 3 | 教程 | 画等值线时应对连续标量场使用 fwidth，不要对已经离散的线条再求导。；两个错相位重复采样混合，可以隐藏平铺噪声接缝。；SDF 形状不一定直接上色，也可以控制线宽/密度来影响周… |
-| #131 Smooth Voronoi Contours / 平滑 Voronoi 等值线示例 | 3 | 教程 | 平滑 Voronoi 可用 sum(1/d^falloff) 再反幂得到，比硬 min 更适合做等值线。；程序化 contour 的线宽应参考标量场梯度，否则曲率变化处会糊或闪。… |
-
-### 读 ShaderToy 工程、拆函数与调试（5）
-
-合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #54 2d signed distance functions / 2D SDF 教程型 shader | 2 | 教程 | 2D soft shadow 可以用距离场沿光线 cone marching，不需要贴图阴影。；同一个 sceneDist 可同时服务填充、边框、AO 和阴影。；形状库和组合函数… |
-| #101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 3 | 教程 | 2D 点可以把 x/y 分开做 DFT，再用同一组频率反变换重建路径。；对小点集，直接在 shader 中计算 Fourier 系数可读性很高，适合教学。；用距离到线段的 sig… |
-| #177 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例 | 2 | 教程 | 任意方向线段可以先投影到局部坐标，再当作轴对齐矩形/胶囊处理。；把圆角半径限制在 thick.y 内，可以防止圆角超过线宽导致形状翻转。；用 dFdy 做覆盖率尺度，可以让线条在… |
-| #665 Smoothsteps / smoothstep 家族函数的可视化教材 shader | 1 | 教程 | smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软边。；inverse smoothstep 适合做重参数化，把输出值反推回输入空间。；一阶导数… |
-| #651 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader | 3 | 教程 | 平滑进入匀速运动时，应对速度 easing 积分得到位置。；smoothstep 常常是速度门控，不一定能直接当位置曲线使用。；过渡期结束后的线性段需要带位移 offset，保证… |
-
-### SDF 基元、布尔组合与 Raymarching（5）
-
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试、风格化插画、海报、笔触与非真实感渲染。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现 | 3 | 教程 | 曲线 SDF 的关键不是采样，而是对距离函数导数求根，找到有限个候选最近点。；对退化控制点做微小扰动，是 shader 中避免 NaN 和不稳定分支的实用办法。；signed d… |
-| #957 2D SDF Toy / 2D SDF 调试与教学 shader | 2 | 教程 | 距离场教学应该先画出数值，而不是只画最终形体。；mod(d, interval) 可以快速绘制等距线。；鼠标 trace 是解释 sphere tracing 最直观的方式。；用… |
-| #278 Glowing Offset Triangles / 程序化发光三角裂缝 shader | 3 | 核心 | 先做 skew 坐标，再在规则三角网格里求局部单元，可稳定生成三角镶嵌。；三角内心和三条边的组合很适合构造“可开合花瓣/机械板块”。；裂缝 glow 可以放在板块背后，以距离场边… |
-| #181 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的... | 3 | 核心 | 2D tile/truchet 图案可以直接作为 height map，用很浅的 SDF 平面做成 3D 浮雕。；hex cell 的唯一中心坐标可以同时作为随机种子和局部坐标锚… |
-| #39 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 2 | 案例 | 极坐标变换适合把线性重复图案弯成漩涡、隧道或旋臂。；round 分段比 mod 更容易做居中重复块。；小体块用 sdRoundBox 能自然形成发光牌/灯珠效果。；这类 shad… |
-
-### 空间重复、镜像、折叠与分形距离估计（5）
-
-合并读法：这一组的核心不是单个物体，而是坐标被反复折叠、重复或反演后形成的空间规则。读的时候先画坐标变换，再看材质和雾。 共享技术主要是 空间重复、镜像、折叠与分形距离估计、风格化插画、海报、笔触与非真实感渲染、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 空间重复、镜像、折叠与分形距离估计、SDF 基元、布尔组合与 Raymarching。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #573 Planetary gears / 2D 程序齿轮动画 | 2 | 教程 | 规则齿形可以用 sin(teethCount*angle + time) 在极坐标里生成。；logistic 压缩能把正弦齿形变成更接近机械齿轮的平顶/圆角轮廓。；对任意隐式函数… |
-| #364 Hexagonal Maze Flow / 六边形 Truchet 迷宫 shader | 3 | 核心 | getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工具。；Truchet 图案可以通过比较多条候选弧距离来决定当前像素属于哪条路径。；对距离场做多个阈值层，可… |
-| #37 Weird Truchet / New Keyboard / log-polar Truchet 图案练习 | 3 | 核心 | Truchet tile 不必只画弧线；用 SDF box/切口组合也能产生很强的图案语言。；log(length) 加 atan 可以把普通平铺图案变成螺旋隧道。；对描边和填充… |
-| #40 Hexagon X5 / log-polar 六边形 Truchet 图案 shader | 2 | 核心 | log-polar 变换能把平面 tile 变成向中心递归的螺旋图案。；六边形网格可用两套错位矩形网格比较最近中心实现。；tile id hash 是生成 Truchet 变化的… |
-| #56 Flower of life RGB / 基于 hex 坐标和 RGB 时间偏移的六角对称图案 shader | 1 | 案例 | cube hex 坐标适合生成六边形、三角、花形和晶格类图案。；在不同距离度量之间插值，可以让图案在硬几何和柔和波纹之间变化。；RGB 通道轻微错时采样，是制造色差和光谱边缘的简… |
-
-### 性能、压缩表达、Code Golf 与 Demoscene 技巧（5）
-
-合并读法：这一组要先把短代码还原成可读结构，再判断哪些近似、变量复用和循环压缩值得迁移到正常工程里。 共享技术主要是 性能、压缩表达、Code Golf 与 Demoscene 技巧、风格化插画、海报、笔触与非真实感渲染、水体与海面。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #473 tiles, interesting patterns / 短小的旋转 tile pattern shader | 1 | 案例 | fract 和 floor 同时使用，可分别获得 tile 内形状和 tile 级相位。；用 tile id 到中心的距离驱动 sin，相位会形成径向传播。；对 RGB 使用不同… |
-| #555 rosace 3c / 短代码极坐标花结 shader | 2 | 案例 | ceil(U) 分格后把格子索引当参数，可以一屏展示大量公式变体。；K.x/K.y*a 是生成不同闭合花结/绕数的紧凑方式。；极坐标 ribbon 只需比较半径和 sin(ang… |
-| #982 wave greek frieze 5 (animated) / 极坐标螺旋饰带 shader | 2 | 案例 | 极坐标里的半径减角度可以快速生成螺旋重复。；ceil / fract 可以把任意连续参数空间切成 cell，再在 cell 内做局部图案。；dot(U, cos(angle + … |
-| #508 Snow (as shown in sweden) / 无状态的 2D 多层降雪 shader | 1 | 案例 | 无状态粒子可以由 cell hash 每帧重建，适合雪、星点、灰尘、火花等背景效果。；多个 cellSize 层叠能模拟视差和深度，不一定需要真实 3D。；用少量像素噪声叠在背景… |
-| #30 crumpledWave / 极简坐标反馈 shader | 1 | 案例 | 在循环中直接改写坐标，可以用很少代码制造非线性褶皱。；频率按 i*i 增长时，图案会快速获得细节密度。；用同一个标量驱动 RGB 三个偏移，可以快速得到统一色调的抽象图案。；对水… |
-
-### 风格化插画、海报、笔触与非真实感渲染（4）
-
-合并读法：这一组先找风格来源：轮廓、色板、笔触、纸张/屏幕材质、固定构图或后处理。不要只按题材相似度比较。 共享技术主要是 风格化插画、海报、笔触与非真实感渲染、Bloom、景深、运动模糊、色调映射与风格化后期、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #532 Isometric City 2.5D / 纯 2D 片元实现的等距城市 | 4 | 核心 | 等距 tile 可由屏幕坐标线性变换得到，不必先构建几何。；对 2.5D 元素，tile.x+tile.y 是简单可用的绘制深度排序依据。；水岸、道路和建筑 AO 都可以在 ti… |
-| #439 [SIG15] sigmoids n sines / 纯数学 2D procedural 条目 | 2 | 案例 | x/(1+abs(x)) 是便宜稳定的软限幅函数，适合把激烈函数压回可显示范围。；多个 phase 错开的 sine 叠加，可以得到比单层 sin 更复杂的流动图案。；把前一步输… |
-| #953 70s Melt / 正弦迭代 warp 的迷幻色场 | 2 | 案例 | 递归式坐标 warp 能用很少代码生成复杂流体纹理。；多个慢速 cosRange 控制不同参数，可让纹理长期变化但不突变。；直接从 warped coordinate 取正弦颜色… |
-| #829 Time Coordinates / Doctor Who 风格的时间坐标线框 shader | 2 | 案例 | 科幻 UI 可以由圆、点、线段三类 2D primitive 组合出来。；sin/cos 生成的单位圆向量是最简单的轨道/指针动画。；mod + 条件加速可以做机械式 tick，… |
-
-### 火焰、极光、闪电、等离子与能量线（4）
-
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 火焰、极光、闪电、等离子与能量线、Bloom、景深、运动模糊、色调映射与风格化后期、性能、压缩表达、Code Golf 与 Demoscene 技巧。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #738 NEON LOVE / 二次贝塞尔 SDF 霓虹心形 shader | 2 | 教程 | 复杂曲线可先采样成点，再用相邻中点组成连续 quadratic Bezier。；sdBezier 可用于高质量曲线描边，比折线距离更平滑。；霓虹 glow 可以从 pow(rad… |
-| #78 Waves / 极简发光波形 shader | 1 | 案例 | 1/abs(distanceToLine) 是生成强发光线条的最短路径之一。；多次相位不同的正弦扰动能把单线变成有厚度的波带。；背景网格可用 mod + step 快速生成，不需… |
-| #264 Discoteq 2 / 18 行的极简发光线条 shader | 1 | 教程 | smoothstep(width, 0, abs(distance)) 是画发光细线的核心模式。；线条的位移幅度可以按 abs(x) 衰减，制造中心清晰、两端拖尾的镜头感。；多条… |
-| #429 Shiny Circle / 低复杂度的 2D 发光圆环 | 1 | 教程 | 用 abs(length(uv)-r) 表达圆环，比直接画圆更容易加 glow。；先做单通道强度，再统一调色，便于快速替换视觉风格。；小幅坐标旋转和时间扰动足以避免静态 UI 图… |
-
-### Bloom、景深、运动模糊、色调映射与风格化后期（3）
-
-合并读法：这一组主体常在屏幕空间完成。先确认输入颜色/深度/亮度，再比较采样核、阈值、混合和 tonemap。 共享技术主要是 Bloom、景深、运动模糊、色调映射与风格化后期、星空、星云、行星与宇宙尺度、Hash、随机、噪声与 fBM。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #119 Bokeh Paralax / 程序化 2D bokeh 背景 | 2 | 案例 | Bokeh 背景可用 cell 随机圆形 SDF 实现，不需要输入照片。；多层速度差比单层随机点更容易产生空间感。；Circle 输出可直接作为 alpha/亮度曲线，适合调节柔… |
-| #221 Supah frosted glass / 极简 frosted glass 遮罩实验 | 1 | 教程 | 透明/玻璃感不一定要先做物理折射，简单 UI 场景可用模糊 mask + 色彩混合近似。；同一个圆形 SDF 用不同 smoothstep 宽度，可以同时获得硬裁切和软玻璃边缘。… |
-| #548 Light Circles / 19 行极简日食 halo shader | 1 | 案例 | 极简 halo 可从 1 / distanceToEdge 开始，再逐步加 clamp 或 tone mapping。；distance(normalize(uv), uv) 是… |
-
-### 相机射线与解析几何求交（2）
-
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 相机射线与解析几何求交、Bloom、景深、运动模糊、色调映射与风格化后期、法线、阴影、AO 与基础光照。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #962 Filtered grid (box, 2D) / 解析抗锯齿程序化网格教学 shader | 3 | 教程 | 程序化纹理也需要 footprint；raytracing/raymarching 中可手动追踪邻近像素射线来估计。；对周期性线条，解析积分通常比简单 smoothstep 更稳… |
-| #883 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader | 3 | 教程 | 程序 checker、stripes、grid 等高频 pattern 都需要解析过滤。；Ray traced 表面可以通过相邻像素射线和切平面估算 UV footprint。；… |
-
-### Shader 内应用、小游戏、GUI 与文字系统（2）
-
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 Shader 内应用、小游戏、GUI 与文字系统、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：用距离、step/smoothstep、局部坐标和导数过滤画出稳定的二维图形。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #414 Smiley Tutorial / 2D 卡通笑脸绘制教程 shader | 2 | 教程 | 卡通 UI/表情 shader 很适合按语义部件拆函数。；remap 和 within 这类小工具能让局部形状参数更好调。；左右对称部件可以通过坐标镜像复用同一函数。；smoot… |
-| #642 Cyberspace data warehouse / hex grid 到等距 cube 的赛博数据仓库 shader | 3 | 核心 | 六边形 tile 可通过局部坐标划分伪装成等距 cube。；用 cell hash 偏移动画相位，可以让重复网格拥有丰富局部节奏。；顶面物体与侧面反射共用同一球体函数，能低成本增… |
+| #39 Segmented spiral whirlpool / 短小的极坐标分段 SDF 漩涡 | 2 | 案例 | 极坐标变换适合把线性重复图案弯成漩涡、隧道或旋臂。；round 分段比 mod 更容易做居中重复块。；小体块用 sdRoundBox 能自然形成发光牌/灯珠效果。；这类 shad… |
 
 ## 案例详解
 
@@ -264,7 +191,7 @@
 
 **做法拆解**
 
-### 当前代码阅读 代码分得很清楚：先定义 smooth merge、union、subtract、intersect 等组合函数，再定义圆、三角、半圆、盒、线段等距离函数。sceneDist 把多个形状组合成测试场景，sceneSmooth 对周围采样做粗糙平滑，用于 AO。 shadow 是 2D cone marching：从像素向光源方向推进，用距离场估计遮挡和半影。drawLight 结合光源距离衰减、软阴影和光源实体圆。主函数先画背景/grid/AO，再叠加三盏光，最后根据距离场填充橙色物体。 ### 教学拆解建议 - 可抽一页 2D SDF 组合表：union/subtract/intersect/smooth merge。 - 可为 shadow() 画出 cone marching 示意。 - 前端源码重点跳转 sceneDist()、shadow()、drawLight()。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。难度 2，定位：教程样本。 学习说明： 一个 2D SDF 教程型 shader。它集中展示基本 2D 距离函数、布尔组合、圆角/平滑合并、填充/边框 mask、环境遮蔽和 cone-marched 软阴影，适合作为构建 2D shader UI、图标和小游戏光照的基础参考。 学习要点： - 2D SDF 的价值在统一表示：圆、盒、线段、三角形都返回 signed distance，布尔组合只需要操作距离值。 - 同一个 sce…
+### 整体流程伪代码 ### 逻辑梳理 1. 所有形状都在像素坐标中返回“内部为负、边界为零、外部为正”的距离，圆、盒、线段和三角形共享同一接口。 2. sceneDist 把上排基础形状和下排并集、交集、差集、平滑融合等演示组合成一张总距离场。 3. 主函数只查询一次当前像素距离，用它生成最终橙色填充和 1.5 像素内描边。 4. AO 另外在上下左右各偏移 10 像素查询场距离，用五点平均估计形状附近的缓慢暗化。 5. 每盏光先按到光源的距离做平方衰减，再从当前像素向光源步进总距离场，估计遮挡和半影。 6. 鼠标控制绿光，另外两盏光沿 x 方向随时间移动；三盏光贡献先加到背景，形状填充随后覆盖到最上层。 7. 光源自身的圆形遮罩会直接发亮，即使它靠近遮挡物；最终所有颜色统一钳制到 0 到 1。 ### 关键算法 **1. 距离场基元和布尔组合。** [1] 复用二维 SDF 组合与覆盖率。圆为 length(p)-r，圆角盒把 abs(p)-size 的外部分量取长度，线段把投影参数钳制在线段长度内。源码 substract(d1,d2)=max(-d1,d2) 的参数语义是“从第二个形状减去第一个”，与常见 A-B=max(dA,-dB) 顺序相反，阅读调用时必须以公式确认。 **2. 二维 cone marching 软阴影。** [2] 最多推进 64 次。sceneDist 作为安全尺度，但代码至少前进 1 像素，避免边界附近停滞；sd/dt 近似遮挡物从当前射线张开的角度，循环取最小值就是最窄的可见光锥。sd < -radius 表示采样点深入遮挡物超过光源半径，直接返回全黑；dt > dl 表示已…
 
 **独特亮点**
 
@@ -278,7 +205,7 @@
 
 **对照阅读**
 
-#883 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#181 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
+#883 filtered checker (box, 2D) / 程序棋盘格解析滤波教学 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#181 Raymarched Hexagonal Truchet / 把六边形 Truchet 图案 raymarch 成浮雕表面的...、#665 Smoothsteps / smoothstep 家族函数的可视化教材 shader
 
 **边界与注意**
 
@@ -302,7 +229,7 @@
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，核心是求点到二次 Bezier 的有符号距离。testCross 先做线段侧向测试，signBezier(A,B,C,p) 把采样点放进 Bezier 的重心/参数化关系里，得到稳定的符号判断。 距离部分由 sdBezier 完成。它先在控制点接近共线时轻微扰动 B，避免退化导致求根不稳定；随后根据二次 Bezier 到点距离的导数构造三次方程。solveCubic 分别处理判别式正负两种情况，求出候选根。候选 t 被 clamp 到 [0,1] 后，代码评估三个候选点到 p 的距离，取最小值并乘以符号。 主函数固定 A 和 C，B 由鼠标或时间控制。绘制阶段把 signed distance 映射成橙蓝两侧，用周期函数叠加 iso-lines，并用小圆点和线段显示控制多边形。 ### 教学拆解建议 - 标签建议：Bezier SDF、closest point、cubic equation、signed distance、degenerate case、iso-line debug。 - 手册中建议配公式说明“距离平方求导 -> 三次方程 -> 候选 t -> 最近点”。 - 前端可标注“算法教学型 shader”，避免被误归到普通抽象图案。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / 2D 形状函数、mask 与抗锯齿。辅助关联：SDF 基元、布尔组合与 Raymarching、读 ShaderToy 工程、拆函数与调试。难度 3，定位：教程样本。 学习说明： 一个二次 Bezier SDF 的教学实现。它完整展示了如何通过三次方程…
+### 整体流程伪代码 ### 逻辑梳理 1. 起点和终点固定，鼠标点或时间动画决定曲线经过的中间位置，再反推出真正的二次 Bezier 控制点。 2. 近共线时先微扰控制点，避免后续除以二次项长度平方时出现零除。 3. 点到曲线距离平方对参数求导后得到三次方程，求根函数返回最多三个实数候选。 4. 所有候选参数钳制到 0 到 1，分别还原曲线点并取最短距离，端点最近的情况也因此被覆盖。 5. 最近距离本身没有方向，signBezier 另用控制三角形和叉积判断点位于曲线哪一侧。 6. 有符号距离驱动橙蓝两侧、指数明暗、密集等距线和白色零等值线；控制点则提前输出在最上层。 ### 关键算法 **1. 近共线退化保护。** [1] 检查 abs(2B-A-C)；两个分量都小于 1e-6 时，B 加上 1e-4。此时二次项 b=A-2B+C 原本接近零，公式会退化成线段并在 dot(b,b) 处分母趋零。微扰保住统一求解路径，但也意味着极端退化时距离是近似值。 **2. 最近点转成三次方程。** 二次曲线写成 Q(t)=A+2at+bt²，令 D(t)=|Q(t)-p|²。最近点满足： \[ D'(t)=2(Q(t)-p)\cdot Q'(t)=0 \] 展开后是三次方程。源码把归一化系数存入 k，solveCubic 在判别式非负时用立方根求唯一实根，在判别式为负时用三角形式返回三个实根。 **3. 候选根必须限制在线段参数域。** [3] 将三个根逐个 clamp 到 [0,1]，再计算 A+(2a+bt)t。根落在区间外时会变成端点 0 或 1，因此无需另写端点分支。重复候选不影响最小值，固定评估三次也比动态根列…
 
 **独特亮点**
 
@@ -391,7 +318,7 @@
 
 **对照阅读**
 
-#54 2d signed distance functions / 2D SDF 教程型 shader、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#665 Smoothsteps / smoothstep 家族函数的可视化教材 shader
+#54 2d signed distance functions / 2D SDF 教程型 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#665 Smoothsteps / smoothstep 家族函数的可视化教材 shader、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现
 
 **边界与注意**
 
@@ -505,7 +432,7 @@
 
 **对照阅读**
 
-#651 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#54 2d signed distance functions / 2D SDF 教程型 shader、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader
+#651 Smoothstep Integral / 用蝴蝶振翅演示 smoothstep 积分的动画教学 shader、#54 2d signed distance functions / 2D SDF 教程型 shader、#101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#665 Smoothsteps / smoothstep 家族函数的可视化教材 shader
 
 **边界与注意**
 
@@ -543,7 +470,7 @@ smoothstep 家族可用于遮罩边缘、动画 easing、材质混合和 SDF 软
 
 **对照阅读**
 
-#54 2d signed distance functions / 2D SDF 教程型 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader
+#54 2d signed distance functions / 2D SDF 教程型 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#101 Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader、#177 Glorious Line Algorithm / 面向实用绘制的 2D SDF 线段库示例
 
 **边界与注意**
 
@@ -1111,7 +1038,7 @@ getHex 同时返回局部坐标和 cell ID，是做六边形图案的基础工�
 
 **对照阅读**
 
-#74 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#452 Bezier - Signed Distance / 二次 Bezier SDF 的教学实现、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#326 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader
+#74 glow shader test 2 / 极坐标噪声驱动的发光环测试 shader、#957 2D SDF Toy / 2D SDF 调试与教学 shader、#326 Smooth Noise Contours / 单 pass 的抗锯齿噪声等高线 shader、#481 ice and fire / 抖动三角晶格着色器
 
 **边界与注意**
 

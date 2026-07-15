@@ -80,11 +80,8 @@
 
 ### 横向比较顺序
 
-- 2D 形状函数、mask 与抗锯齿：15 个。先读 #583 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#824 Voronoise / Voronoi 与噪声之间的连续泛化函数、#317 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader，比较局部坐标、距离函数、填充/描边、`fwidth` 或解析过滤，以及图案如何扩展成动画或材质。
-- 读 ShaderToy 工程、拆函数与调试：8 个。先读 #61 Hash without Sine / 跨平台 hash 函数工具 shader、#891 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader、#126 Noise Lab (3D) / 3D noise lab 教学 shader，比较代码命名、函数拆分、可视化调试输出和最小可运行骨架，优先抽取可复用学习模板。
-- 法线、阴影、AO 与基础光照：3 个。先读 #116 Warping - procedural 1 / 经典二维域扭曲纹理、#388 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#878 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...，比较法线来源、shadow ray、AO 采样、环境光/直射光平衡，以及哪些近似最影响体积感。
-- 多 Pass 管线、反馈 Buffer 与时间累积：3 个。先读 #540 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#419 Noise Flow Lines / 二维噪声流线实时近似方案、#627 Dynamism / “噪声梯度的散度”可视化 shader，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
-- 火焰、极光、闪电、等离子与能量线：3 个。先读 #395 Noise animation - Lava / 基于 flow noise 的二维熔岩动画、#322 Noise animation - Electric / 二维电场噪声动画、#495 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader，比较密度场来源、步长、抖动、透射率、单次散射或 glow 累积，以及最终 tone map。
+- Hash、噪声与多频程序信号：41 个。先读 #583 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader、#379 Noise - value - 2D / 这是一个 2D value noise 教学 shader、#864 Noise - gradient - 2D / gradient noise 教学 shader，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 预计算缓存与昂贵查询加速：2 个。先读 #158 noise distributions / 随机分布教学 shader、#169 A faster triangle noise / 随机分布可视化 shader，比较主函数路径、数据流、视觉目标和可迁移技巧，避免只按画面相似度归类。
 
 ### 下一批二次审计重点
 
@@ -123,89 +120,27 @@
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 2D 形状函数、mask 与抗锯齿（15）
+### Hash、噪声与多频程序信号（41）
 
-合并读法：这一组从局部坐标和距离函数开始读，再看填充、描边、导数抗锯齿和图案重复如何让二维形状成为稳定工具。 共享技术主要是 2D 形状函数、mask 与抗锯齿、纹理、Cubemap、视频与外部媒体、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 2D 形状函数、mask 与抗锯齿、读 ShaderToy 工程、拆函数与调试、法线、阴影、AO 与基础光照。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #583 Voronoi - basic / 最小 2D Voronoi/Worley 教学 shader | 1 | 教程 | 基础 Voronoi 只需当前 cell 周围 3x3 feature points。；返回距离和 cell ID，可以同时做边界/中心效果和随机配色。；让 feature po… |
-| #824 Voronoise / Voronoi 与噪声之间的连续泛化函数 | 2 | 教程 | 遍历邻域 feature point 后不只取最近点，也可以按距离权重平均随机值。；u 控制点位 jitter，v 控制权重 sharpness，是很干净的噪声参数化方式。；鼠标… |
-| #317 Voronoi - distances / 正确计算 Voronoi 细胞内部距离和边界的教学 shader | 2 | 教程 | 普通 Worley 最近点距离不等于 cell 边界距离，做边线要二次扫描。；特征点、边界、内部等距线可以从同一组距离数据分层着色。；这是高价值基础样本，适合进入“几何距离/程序… |
-| #301 Voronoi - smooth / smooth Voronoi 教学 shader | 1 | 教程 | Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换成 smooth-min，可以改善边界连续性和 aliasing。；同一 smooth-min 权重可同时用… |
-| #507 Warping - procedural 4 / 经典 2D FBM domain warping 示例 | 3 | 教程 | 嵌套 fbm2 是生成复杂有机纹理的核心模板。；只要多采样两次邻域，就能给纯 2D 噪声加出类似法线/浮雕的方向感。；调色应独立于 warp 结构，便于把同一纹理换成岩浆、木纹、… |
-| #504 Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | 1 | 教程 | 改 Voronoi metric 可以得到完全不同的图案风格。；F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。；feature point 动画可让 cell 有流动… |
-
-### 读 ShaderToy 工程、拆函数与调试（8）
-
-合并读法：这一组的价值在可读性。优先抽取函数拆分、命名、调试显示和最小骨架，而不是追求最终画面复杂度。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、2D 形状函数、mask 与抗锯齿、火焰、极光、闪电、等离子与能量线。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #61 Hash without Sine / 跨平台 hash 函数工具 shader | 2 | 参考 | 对工具 shader，要把函数签名和命名规则写清楚。；避免 sin(dot()) 类 hash 可以减少跨平台差异。；同一套 hash 可用于图像和音频生成。 |
-| #891 Hash Functions for GPU Rendering / GPU hash 函数论文配套可视化 shader | 2 | 参考 | 随机函数评估不能只看数值范围，也要可视化低位 bitplane。；8x4 网格展示 32 位输出能快速暴露坏 hash 的结构性条纹。；PCG/xxhash/TEA 等可作为 G… |
-| #126 Noise Lab (3D) / 3D noise lab 教学 shader | 2 | 教程 | 噪声教学条目最好同时展示函数、组合方式和调色结果。；noise_sum_abs 适合火焰/脊线类效果，普通 noise_sum 更适合云。；在球体上展示 3D 噪声，比只看平面纹… |
 | #379 Noise - value - 2D / 这是一个 2D value noise 教学 shader | 1 | 教程 | 用 floor / fract 把连续 UV 分解成格点坐标和单元内局部坐标。；对四个格点 hash 值做双线性混合，再用 cubic/quintic 曲线平滑插值权重。；fBM… |
 | #864 Noise - gradient - 2D / gradient noise 教学 shader | 1 | 教程 | Gradient noise 的核心不是随机值，而是格点随机方向与局部位移的 dot product。；Perlin-style 离散梯度方向可以避免昂贵三角函数。；同一套分屏展… |
-| #952 3d simplex noise / MIT 许可的 3D simplex noise 教学 shader | 2 | 教程 | 3D simplex 的关键是 skew 到 simplex lattice，再只评估 4 个 surflet，比规则网格梯度噪声更适合高维扩展。；每个 octave 使用不同旋… |
+| #567 Noise - simplex - 2D / 二维 simplex noise 与四层分形噪声教学案例 | 1 | 教程 | Simplex noise 的核心是 skew lattice、选择 simplex 三角形、顶点梯度点乘和紧支撑权重。；单 octave 可用于高频粗糙度、扰动和细节；多 oc… |
+| #301 Voronoi - smooth / smooth Voronoi 教学 shader | 1 | 教程 | Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换成 smooth-min，可以改善边界连续性和 aliasing。；同一 smooth-min 权重可同时用… |
+| #504 Voronoi - metrics / 展示 Voronoi 距离度量影响的基础 shader | 1 | 教程 | 改 Voronoi metric 可以得到完全不同的图案风格。；F2-F1 是画 cell 边界、裂缝、泡沫膜的常用信号。；feature point 动画可让 cell 有流动… |
 
-### 法线、阴影、AO 与基础光照（3）
+### 预计算缓存与昂贵查询加速（2）
 
-合并读法：这一组把法线来源、阴影查询和 AO 拆开看。许多画面可信度来自少量方向光、环境项和接触阴影，而不来自复杂材质。 共享技术主要是 法线、阴影、AO 与基础光照、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #116 Warping - procedural 1 / 经典二维域扭曲纹理 | 3 | 教程 | domain warping 的关键是“用噪声坐标去采样另一个噪声”，而不是简单叠加噪声值。；输出 offset o 和二级位移 n 都可参与调色，能显著提升层次。；对 2D 强… |
-| #388 Warping - procedural 2 / IQ 的 domain warping 教学型 shader | 3 | 教程 | 简单噪声也能通过多级 domain warp 变复杂。；把中间 warp 向量保留下来，可以同时用于颜色分区和结构判断。；手动差分法线比直接 dFdx/dFdy 慢，但质量更稳定… |
-| #878 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s... | 3 | 核心 | Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰减，层间错相。；旋转每一层能减少缩放纹理的方向重复。；若要给程序纹理做 bump，可以在主循环内同步计… |
-
-### 多 Pass 管线、反馈 Buffer 与时间累积（3）
-
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、流体、粒子、反应扩散与元胞自动机、2D 形状函数、mask 与抗锯齿。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
+合并读法：这一组先比较主函数路径、数据流和视觉目标，再提炼可迁移技巧，避免只按画面相似度归类。 共享技术主要是 读 ShaderToy 工程、拆函数与调试、Bloom、景深、运动模糊、色调映射与风格化后期。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #540 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本 | 4 | 核心 | 对标量噪声场做中心差分，再用 vec2(dy, -dx) 得到二维 curl，可以快速得到涡旋式流向。；用 feedback buffer 积分坐标变形，比单帧 warp 更容易… |
-| #419 Noise Flow Lines / 二维噪声流线实时近似方案 | 3 | 核心 | 如果一个噪声值会被多次访问，先做 buffer 预计算，Image pass 只采样结果。；画跨 cell 的线段时，遍历邻近 cell 比遍历全局粒子便宜得多。；短线段连续推进… |
-| #627 Dynamism / “噪声梯度的散度”可视化 shader | 4 | 进阶 | 对 fbm 求梯度再求散度，是从普通噪声得到分叉/裂纹图案的强技巧。；多个相位的梯度场放在 RGBA 中，可在后续 pass 混合出复杂颜色层。；径向 blur 不只是后期，它能… |
-
-### 火焰、极光、闪电、等离子与能量线（3）
-
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 火焰、极光、闪电、等离子与能量线、2D 形状函数、mask 与抗锯齿、空间重复、镜像、折叠与分形距离估计。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #395 Noise animation - Lava / 基于 flow noise 的二维熔岩动画 | 3 | 教程 | 用噪声梯度而不是随机向量场做位移，流动方向会更贴近纹理自身结构。；每个 octave 使用不同主/次速度，可以避免噪声层同步滑动。；mix(bp,p,advection) 是控制… |
-| #322 Noise animation - Electric / 二维电场噪声动画 | 3 | 核心 | 双 fbm 位移是生成电流、云纹、能量场的高性价比方法。；对半径取 log 再周期化，可以做无限靠近中心的环形重复。；用 color / field 的倒数式调色能快速制造亮裂缝。 |
-| #495 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader | 3 | 教程 | 归一化位移向量会强化旋涡方向，但也可能牺牲噪声自然性。；对数螺旋遮罩可以把普通流动纹理变成明确的图形主题。；与 Lava 版本对照时，可以学习 flow noise 中“梯度场”… |
-
-### SDF 基元、布尔组合与 Raymarching（3）
-
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、半透明、次表面散射与有机材质、大型场景组织、材质 ID、模块化与镜头。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #299 3D Cellular Tiling / 用可重复 cellular tile 伪造 3D Vorono... | 4 | 核心 | 可重复 cellular tile 能在很多 3D 表面上替代昂贵 Voronoi，尤其适合只需要“感觉像细胞/岩泡”的材质。；距离场主体可以很简单：上下双平面 + path 扭… |
-| #616 Spherical voronoi / 球面 Voronoi 分布算法可视化 | 3 | 教程 | 球面采样可借 cube map face 做局部二维索引，再处理 face wrap。；getPT/wrapCube 是 cube-face 数据结构的关键，可复用于 cube-… |
-| #50 Noise 3D Fly Through / 三维噪声等值面飞行 raymarch shader | 3 | 核心 | 3D fbm 可以作为隐式几何场，而不只是颜色贴图。；非严格距离场 march 时使用 damping 能减少穿透风险。；smooth max/min 适合融合噪声表面和基础几何… |
-
-### 相机射线与解析几何求交（2）
-
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 相机射线与解析几何求交。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #70 1D, 2D & 3D Value Noise / value noise 教学 shader | 2 | 教程 | 同名重载让 NOISE(coord) 可以在 float、vec2、vec3 间自然切换。；教学 shader 应该同时展示原函数和使用场景，方便理解“噪声从数据到材质”的路径。… |
-| #138 Noise - value - 3D / MIT 许可的 3D value noise 教程 shader | 2 | 教程 | 3D value noise 的核心是八角点随机值加 smoothstep 三线性插值。；用一半屏显示单层、一半屏显示 fBm，是很好的噪声教学可视化。；integer hash… |
-
-### 云、雾、烟与体积积分（2）
-
-合并读法：这一组沿射线累积颜色和透射率。先看密度场从哪里来，再看步长、抖动、光照近似和色彩压缩。 共享技术主要是 云、雾、烟与体积积分、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解 shader 中没有资产时如何生成可控随机、纹理、云、山、水面和扰动。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #13 Tileable Perlin-Worley 3D / 用于体积云的 tileable 3D Perlin-Worle... | 4 | 参考 | 3D 噪声要可平铺，哈希取样点必须按频率周期 mod。；体积云 shape texture 可把低频 Perlin-Worley 和多频 Worley erosion 打包到 R… |
-| #183 2D Clouds / 轻量 2D 程序云 shader | 2 | 教程 | 用低频 fbm 扰动 uv，可以让云的整体形状更自然。；abs(noise) 的 ridged 结果很适合做云边、山脊、烟雾卷曲。；云色可以用二次噪声调制，避免白色遮罩直接盖在天… |
+| #158 noise distributions / 随机分布教学 shader | 2 | 教程 | 对噪声算法，画直方图比只看纹理更能说明分布差异。；多个独立均匀样本求平均是构造近似高斯噪声的直观方法。；这种条目应归为“随机数/分布/抖动基础”，不是普通灰度纹理。 |
+| #169 A faster triangle noise / 随机分布可视化 shader | 2 | 教程 | 多个均匀随机数平均会自然形成更集中分布。；一次随机数也可以通过非线性 remap 改变分布，但要注意 NaN 和范围。；给噪声算法配直方图，比只看纹理更能发现偏差。；Dither… |
 
 ## 案例详解
 
@@ -375,7 +310,7 @@
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，是 IQ 域扭曲教程条目。fbm4 和 fbm6 提供不同层数的噪声，fbm4_2/fbm6_2 把两个不同偏移的 fbm 组合成二维向量场。func 是核心：先轻微时间扰动坐标 q，再用低频 fbm 得到 offset o，用 o 的高频 fbm 得到二级位移 n，最后在 q + 2*n + 1 上重新采样得到强度 f。 颜色阶段不是直接显示 f，而是混合底色、f、dot(n,n)、o.y 和 abs(n.x)+abs(n.y)，再通过差分估计法线，做一个 2.5D 的光照感。最终取反、平方、调色，得到浅色浮雕般的程序纹理。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：法线、阴影、AO 与基础光照。难度 3，定位：教程样本。 学习说明： 一个经典二维域扭曲纹理。它用多层 fbm 先生成低频偏移，再用偏移后的坐标生成二级位移和最终强度场，配合差分法线与调色，把纯噪声变成类似大理石、云纹或流体褶皱的程序图案。 学习要点： - domain warping 的核心链路是 q -> o -> n -> p -> f：低频 offset、二级位移和最终采样坐标逐级生成。 - fbm4_2(q) 提供二维低频流向 o，fbm6_2(4*o) 再生成二级折皱 n，不是简单把噪声值相加。 - 颜色阶段同时使用 f、dot(n,n)、o.y、abs(n.x)+abs(n.y)，中间 warp 向量本身也是美术信息。 - 邻近采样 func(q+ex/ey) 可估计 2D 标量场法线，让平面纹理有浅浮雕光照。 -…
+### 整体流程伪代码 ### 逻辑梳理 1. 把像素坐标转换到等比例二维空间；高性能配置下，每个像素再拆成 2 x 2 子像素。 2. hash -> noise -> fBM 先生成连续标量噪声，两次错开常量的 fBM 组成二维位移向量。 3. 第一层四 octave 位移 o 决定大范围流向；第二层六 octave 位移 n 只读取 4*o，把第一层流向继续折成细褶。 4. 最终在 q + 2*n + 1 上重采样四层 fBM，再用 n.x 和规则正弦网格压出局部对比，得到最终标量场 f。 5. 调色同时读取 f、o.y、dot(n,n) 与 |n.x|+|n.y|，因此颜色能够区分大形流向、位移强度和尖锐折皱。 6. 对相邻坐标重新执行同一标量函数，差分出伪法线；固定方向光照、反相平方、子像素平均和边缘压暗共同形成浅色大理石浮雕。 这是单 Image pass，无纹理输入和跨帧状态。时间只改变当前帧函数参数，所有像素都能独立重算。 ### 关键算法 **1. 多频标量组成二维位移场。** 伪代码中的 [1] 同时复用多频信号叠加和多级域扭曲。fbm4_2 与 fbm6_2 分别对同一 fBM 使用两组常量偏移： 两个分量若采同一位置，就只会得到 (a,a)，位移始终沿对角线；错开输入后，横纵分量相关但不相等，才形成二维流向。每个 octave 的频率约乘 2，振幅依次为 1/2, 1/4, 1/8...，旋转矩阵 mtx 打散不同层的轴向网格。四层版本保留较清楚的大形，六层版本补充更细的位移变化。 **2. q -> o -> n -> p -> f 二级域扭曲。** 伪代码中的 [2] 对应 func 的…
 
 **独特亮点**
 
@@ -527,7 +462,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，无输入。noise 故意很简单，只是 sin(p.x)*sin(p.y)；复杂度来自多层 fbm 和 domain warping。func 先给坐标加轻微时间扰动，再用 fbm4_2 得到第一层 offset o，之后用 fbm6_2(3.0*o) 得到第二层扭曲 n，最后在 1.8*q + 6.0*n 上采样 fbm 并根据 n.x 调整对比度。 着色不是直接显示 f：它根据 f、on.zw 的长度和 on.y 混合多组颜色，再手动计算导数法线，用一盏斜向光给纹理加凹凸感，最后反相和平方增强柔和亮部。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：法线、阴影、AO 与基础光照。难度 3，定位：教程样本。 学习说明： 一个 IQ 的 domain warping 教学型 shader。它用多层 fbm 输出去扭曲下一层 fbm 的输入坐标，生成类似大理石、烟雾和流体颜料的连续纹理，再用手动导数法线做浅浮雕光照。适合学习程序纹理中“噪声驱动噪声”的域扭曲。 学习要点： - 这篇故意用 sin(p.x)*sin(p.y) 这种极简噪声，证明复杂感主要来自多 octave、旋转矩阵和多级 domain warp。 - func 的链路是先得到第一层 offset o，再用 fbm6_2(3*o) 得到第二层 warp n，最后在 1.8*q+6*n 上采样强度。 - ron=vec4(o,n) 保留中间 warp 向量，后续颜色分区直接读取 on.zw、on.y 和最终 f。 - 手工差分重新求 fu…
+### 整体流程伪代码 ### 逻辑梳理 1. 先把像素转换到等比例二维坐标，整个效果在单个 Image pass 内完成。 2. 最基础的信号只是 sin(x)*sin(y)；旋转坐标、倍频并衰减叠加后，它才成为四层或六层连续多频场。 3. 两次错相位采样把标量场组成二维向量：四层向量 o 控制大尺度流向，六层向量 n 在 3*o 上生成更细的褶皱。 4. 最终场在 1.8*q + 6*n 上采样，较大的 6 让等值线比 Warping 1 更强烈地拉伸和卷曲。 5. o 与 n 被一起保留到四通道中，最终颜色读取它们的分量和长度，不只读取最终标量 f。 6. 相邻位置重新执行完整扭曲函数得到伪法线，再用斜向光、反相和平方把抽象纹理塑造成柔软纸面或液态大理石。 ### 关键算法 **1. 极简周期信号也能构成复杂 fBM。** 伪代码中的 [1] 复用多频信号叠加。本例的单层函数没有 hash 或随机梯度： 单独看它只是规则方格波，但每层先用矩阵 m 旋转，再把频率约乘 2、振幅减半；多个不同方向和尺度的周期叠加后，原始网格不再对齐。这个变体相对锚点 Warping - procedural 1 的教学价值，是证明复杂纹理不依赖高级随机函数，域扭曲链本身就能制造大量非线性结构。 **2. 更强的二级位移。** 伪代码中的 [2] 复用多级域扭曲。源码链路是： 与 Warping 1 的 q+2*n+1 相比，这里保留 1.8*q 作为更明显的基础走向，同时把第二位移放大到 6。位移增大后丝状拉伸更强，局部也更容易产生高频压缩；这正是画面更像旋涡颜料、但更依赖过滤的原因。 **3. 四通道保存扭曲过程。** 伪代码…
 
 **独特亮点**
 
@@ -541,7 +476,7 @@ domain warping 的关键是“用噪声坐标去采样另一个噪声”，而�
 
 **对照阅读**
 
-#116 Warping - procedural 1 / 经典二维域扭曲纹理、#878 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...、#341 Rounded Voronoi Borders / 圆角 Voronoi 边界材质、#507 Warping - procedural 4 / 经典 2D FBM domain warping 示例
+#116 Warping - procedural 1 / 经典二维域扭曲纹理、#540 Visualizing Curl Noise / “curl 场驱动坐标反馈”的视觉化样本、#878 Quasi Infinite Zoom Voronoi / Voronoi 版 quasi infinite zoom s...、#341 Rounded Voronoi Borders / 圆角 Voronoi 边界材质
 
 **边界与注意**
 
@@ -944,7 +879,7 @@ Voronoi 的本质是“遍历邻域特征点并聚合距离”。；把 min 换�
 
 **做法拆解**
 
-### 当前代码阅读 单 Image pass，无外部资源。hash、noise 和 fbm 构建基础 value noise，fbm2 返回两个相关噪声通道。map 的核心是嵌套 domain warp：p + fbm2(2.0*(p + fbm2(4.0*p))) 一类结构让坐标被多级噪声场反复扭曲。 mainImage 对当前点和两个偏移点分别调用 map，用灰度差近似梯度/高光，从而让 2D 纹理有类似浮雕的边缘亮线。 ### 教学拆解建议 - 标签建议：domain warping、fbm2、value noise、程序纹理、伪法线、版权受限学习材料。 - 手册中应把“噪声值作为颜色”和“噪声值作为坐标偏移”分开讲。 - 可补一组层级示意：base fbm、一次 warp、嵌套 warp、差分高光。 ### 学习拆解与改写 主学习章节：基础语言：坐标、形状、随机与读代码 / Hash、随机、噪声与 fBM。辅助关联：2D 形状函数、mask 与抗锯齿、Bloom、景深、运动模糊、色调映射与风格化后期。难度 3，定位：教程样本。 学习说明： 一个经典 2D FBM domain warping 示例。它用多层噪声向量扭曲采样坐标，再通过邻域差分生成高光边缘，得到红铜色的流动程序纹理。 学习要点： - 嵌套 fbm2 是生成复杂有机纹理的核心模板：噪声不只取色，更作为坐标位移反复扭曲采样空间。 - hash -> noise -> fbm -> fbm2 -> nested warp 是完整学习链路，不能只看最后的红铜调色。 - 只要多采样两次邻域，就能给纯 2D 噪声加出类似法线/浮雕的方向感。 - 调色应…
+### 整体流程伪代码 ### 逻辑梳理 1. hash 和双线性插值先得到连续 value noise，四个 octave 经旋转、倍频和振幅衰减组成基础 fBM。 2. fbm2 用正常坐标和交换后的坐标各采一次 fBM，形成二维位移向量。 3. 内层位移在 4*p 上取样，中层再读取 2*(p+内层位移)，外层继续读取 p+中层位移；相反方向的时间项让层间缓慢错动。 4. 外层位移两个分量相减得到标量 f，它控制深色区域；未扭曲的基础 fBM 另行控制红色到金色的暖色变化。 5. 主函数对已经调色的 RGB 场采三个位置并转成灰度，一阶差构造伪法线，二阶差单独提取局部弯曲亮线。 6. 红铜亮脊、法线纵向增强和四角压暗叠加，形成金属氧化层或岩浆地图般的最终画面。 ### 关键算法 **1. 交换坐标构造最小二维位移。** 伪代码中的 [1] 复用多频信号叠加。fbm2 不再使用两组常量相位，而是交换输入分量： p.xy=(x,y)，p.yx=(y,x)；两个通道共享同一噪声函数和尺度，却沿不同轴读取，因此得到便宜、相关但不完全相同的二维位移。相比锚点 Warping - procedural 1，它更短，但位移方向的独立性也更弱。 **2. 三层紧凑嵌套域扭曲。** 伪代码中的 [2] 复用多级域扭曲，对应源码的一条压缩表达式： 从内向外读：fbm2(4p) 先制造细位移；p+内层位移 保留基础空间，再以 2 倍尺度进入中层；中层结果再次加回 p 后进入外层。内外时间项符号相反，使两层相对滑动而不是整体平移。最后 dot(v,(1,-1))=v.x-v.y 把二维位移压成有正负的标量，用两个方向的差异突出弯曲边…
 
 **独特亮点**
 
@@ -1148,7 +1083,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#388 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#507 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#116 Warping - procedural 1 / 经典二维域扭曲纹理、#627 Dynamism / “噪声梯度的散度”可视化 shader
+#507 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#116 Warping - procedural 1 / 经典二维域扭曲纹理、#388 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#627 Dynamism / “噪声梯度的散度”可视化 shader
 
 **边界与注意**
 
@@ -1224,7 +1159,7 @@ Infinite zoom 可理解为多层 fBm：频率随时间放大，振幅反向衰�
 
 **对照阅读**
 
-#388 Warping - procedural 2 / IQ 的 domain warping 教学型 shader、#507 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#495 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#401 Blocks / 纹理化二维 Voronoi 方块 shader
+#507 Warping - procedural 4 / 经典 2D FBM domain warping 示例、#495 Noise animation - Flow / 归一化向量场驱动的 flow-noise 螺旋火焰 shader、#401 Blocks / 纹理化二维 Voronoi 方块 shader、#146 Digital Brain / Voronoi 科技网络纹理
 
 **边界与注意**
 

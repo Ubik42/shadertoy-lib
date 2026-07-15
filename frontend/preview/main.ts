@@ -196,6 +196,7 @@ interface TechnicalClusterLink extends ManualLink {
 interface LearningRecord {
   schema_version: 1;
   sequence: number;
+  learning_order: number;
   id: string;
   name: string;
   zh_subtitle: string;
@@ -210,6 +211,21 @@ interface LearningRecord {
   primary_stage_title: string;
   secondary_chapters: string[];
   secondary_chapter_titles: string[];
+  primary_mechanism: string;
+  primary_mechanism_title: string;
+  primary_mechanism_group: string;
+  primary_mechanism_group_title: string;
+  primary_mechanism_order: number;
+  secondary_mechanisms: string[];
+  secondary_mechanism_titles: string[];
+  mechanism_confidence: number;
+  public_logic_refs: string[];
+  representations: string[];
+  queries: string[];
+  state_models: string[];
+  shading_models: string[];
+  stability_methods: string[];
+  engine_targets: string[];
   difficulty: number;
   role: LearningRole;
   priority: number;
@@ -233,6 +249,8 @@ interface LearningMapFile {
   override_source: string;
   shader_index_source: string;
   shader_taxonomy_source: string;
+  mechanism_taxonomy_source?: string;
+  mechanism_map_source?: string;
   total: number;
   reviewed_count: number;
   reviewed_until_sequence: number;
@@ -336,6 +354,7 @@ let sourceCopyStateId = 0;
 let sourceCopyTimer: number | undefined;
 const collapsedLearningStages = new Set<string>();
 const collapsedLearningChapters = new Set<string>();
+const collapsedLearningMechanisms = new Set<string>();
 const codeTeachingHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法'];
 const soundPlayer = new ShaderSoundPlayer({
   durationSeconds: 30,
@@ -690,6 +709,10 @@ function knowledgeFor(entry: CatalogEntry): KnowledgeRecord | undefined {
 
 function learningFor(entry: CatalogEntry): LearningRecord | undefined {
   return learningById.get(entry.id);
+}
+
+function learningOrderFor(entry: CatalogEntry): number {
+  return learningFor(entry)?.learning_order ?? Number.MAX_SAFE_INTEGER - 10_000 + shaderSequenceFor(entry);
 }
 
 function learningCategorySummaryFor(entry: CatalogEntry): string {
@@ -1218,8 +1241,19 @@ function matches(entry: CatalogEntry, query: string): boolean {
     learning?.primary_stage_title,
     learning?.primary_chapter,
     learning?.primary_chapter_title,
+    learning?.primary_mechanism,
+    learning?.primary_mechanism_title,
+    learning?.primary_mechanism_group_title,
     ...(learning?.secondary_chapters ?? []),
     ...(learning?.secondary_chapter_titles ?? []),
+    ...(learning?.secondary_mechanisms ?? []),
+    ...(learning?.secondary_mechanism_titles ?? []),
+    ...(learning?.public_logic_refs ?? []),
+    ...(learning?.representations ?? []),
+    ...(learning?.queries ?? []),
+    ...(learning?.state_models ?? []),
+    ...(learning?.shading_models ?? []),
+    ...(learning?.engine_targets ?? []),
     learning ? roleLabel(learning.role) : '',
     learning?.why_learn,
     ...(learning?.key_takeaways ?? []),
@@ -1272,8 +1306,17 @@ function matchScore(entry: CatalogEntry, query: string): number {
     ...(entry.tags ?? []),
     learning?.primary_stage_title,
     learning?.primary_chapter_title,
+    learning?.primary_mechanism_title,
+    learning?.primary_mechanism_group_title,
     learning?.why_learn,
     ...(learning?.secondary_chapter_titles ?? []),
+    ...(learning?.secondary_mechanism_titles ?? []),
+    ...(learning?.public_logic_refs ?? []),
+    ...(learning?.representations ?? []),
+    ...(learning?.queries ?? []),
+    ...(learning?.state_models ?? []),
+    ...(learning?.shading_models ?? []),
+    ...(learning?.engine_targets ?? []),
     ...(learning?.key_takeaways ?? []),
   ].join(' ').toLowerCase();
   const combined = `${name} ${summary}`;
@@ -2497,6 +2540,14 @@ function createShaderCard(entry: CatalogEntry): HTMLElement {
 interface LearningListChapter {
   id: string;
   title: string;
+  mechanisms: Map<string, LearningListMechanism>;
+  firstSequence: number;
+}
+
+interface LearningListMechanism {
+  id: string;
+  title: string;
+  order: number;
   entries: CatalogEntry[];
   firstSequence: number;
 }
@@ -2517,7 +2568,10 @@ function renderLearningMapList(): void {
     const stageTitle = learning?.primary_stage_title ?? '其他学习内容';
     const chapterId = learning?.primary_chapter ?? 'other';
     const chapterTitle = learning?.primary_chapter_title ?? '其他';
-    const sequence = shaderSequenceFor(entry);
+    const sequence = learningOrderFor(entry);
+    const mechanismId = learning?.primary_mechanism ?? 'other';
+    const mechanismTitle = learning?.primary_mechanism_title ?? '其他代码机制';
+    const mechanismOrder = learning?.primary_mechanism_order ?? Number.MAX_SAFE_INTEGER;
     let stage = stages.get(stageId);
 
     if (!stage) {
@@ -2536,14 +2590,26 @@ function renderLearningMapList(): void {
       chapter = {
         id: chapterId,
         title: chapterTitle,
-        entries: [],
+        mechanisms: new Map(),
         firstSequence: sequence,
       };
       stage.chapters.set(chapterId, chapter);
     }
 
     chapter.firstSequence = Math.min(chapter.firstSequence, sequence);
-    chapter.entries.push(entry);
+    let mechanism = chapter.mechanisms.get(mechanismId);
+    if (!mechanism) {
+      mechanism = {
+        id: mechanismId,
+        title: mechanismTitle,
+        order: mechanismOrder,
+        entries: [],
+        firstSequence: sequence,
+      };
+      chapter.mechanisms.set(mechanismId, mechanism);
+    }
+    mechanism.firstSequence = Math.min(mechanism.firstSequence, sequence);
+    mechanism.entries.push(entry);
   }
 
   for (const stage of [...stages.values()].sort((a, b) => {
@@ -2564,7 +2630,10 @@ function renderLearningMapList(): void {
     stageName.textContent = stage.title;
     const stageCount = document.createElement('span');
     stageCount.className = 'learning-map-group-count';
-    stageCount.textContent = String([...stage.chapters.values()].reduce((count, chapter) => count + chapter.entries.length, 0));
+    stageCount.textContent = String([...stage.chapters.values()].reduce(
+      (count, chapter) => count + [...chapter.mechanisms.values()].reduce((sum, mechanism) => sum + mechanism.entries.length, 0),
+      0,
+    ));
     const stageIndicator = document.createElement('span');
     stageIndicator.className = 'learning-map-toggle-indicator';
     stageToggle.append(stageName, stageCount, stageIndicator);
@@ -2604,30 +2673,71 @@ function renderLearningMapList(): void {
       chapterLabel.textContent = chapter.title;
       const chapterCount = document.createElement('span');
       chapterCount.className = 'learning-map-group-count';
-      chapterCount.textContent = `${chapter.entries.length}`;
+      chapterCount.textContent = String([...chapter.mechanisms.values()].reduce((count, mechanism) => count + mechanism.entries.length, 0));
       const chapterIndicator = document.createElement('span');
       chapterIndicator.className = 'learning-map-toggle-indicator';
       chapterToggle.append(chapterLabel, chapterCount, chapterIndicator);
       chapterName.appendChild(chapterToggle);
       chapterHeading.appendChild(chapterName);
 
-      const cards = document.createElement('div');
-      cards.className = 'learning-map-card-grid';
+      const chapterContent = document.createElement('div');
+      chapterContent.className = 'learning-map-chapter-content';
       const chapterKey = `${stage.id}:${chapter.id}`;
       const chapterCollapsed = collapsedLearningChapters.has(chapterKey);
-      cards.hidden = chapterCollapsed;
+      chapterContent.hidden = chapterCollapsed;
       chapterToggle.setAttribute('aria-expanded', String(!chapterCollapsed));
       chapterIndicator.textContent = chapterCollapsed ? '+' : '-';
       chapterToggle.addEventListener('click', () => {
         const collapsed = !collapsedLearningChapters.has(chapterKey);
-        cards.hidden = collapsed;
+        chapterContent.hidden = collapsed;
         chapterToggle.setAttribute('aria-expanded', String(!collapsed));
         chapterIndicator.textContent = collapsed ? '+' : '-';
         if (collapsed) collapsedLearningChapters.add(chapterKey);
         else collapsedLearningChapters.delete(chapterKey);
       });
-      for (const chapterEntry of chapter.entries) cards.appendChild(createShaderCard(chapterEntry));
-      chapterSection.append(chapterHeading, cards);
+
+      const mechanisms = [...chapter.mechanisms.values()].sort((a, b) => a.order - b.order || a.firstSequence - b.firstSequence);
+      for (const mechanism of mechanisms) {
+        const mechanismSection = document.createElement('section');
+        mechanismSection.className = 'learning-map-mechanism';
+        const mechanismHeading = document.createElement('h5');
+        mechanismHeading.className = 'learning-map-mechanism-title';
+        const mechanismToggle = document.createElement('button');
+        mechanismToggle.type = 'button';
+        mechanismToggle.className = 'learning-map-mechanism-toggle';
+        const mechanismLabel = document.createElement('span');
+        mechanismLabel.textContent = mechanism.title;
+        const mechanismCount = document.createElement('span');
+        mechanismCount.className = 'learning-map-group-count';
+        mechanismCount.textContent = String(mechanism.entries.length);
+        const mechanismIndicator = document.createElement('span');
+        mechanismIndicator.className = 'learning-map-toggle-indicator';
+        mechanismToggle.append(mechanismLabel, mechanismCount, mechanismIndicator);
+        mechanismHeading.appendChild(mechanismToggle);
+
+        const cards = document.createElement('div');
+        cards.className = 'learning-map-card-grid';
+        const mechanismKey = `${chapterKey}:${mechanism.id}`;
+        const mechanismCollapsed = collapsedLearningMechanisms.has(mechanismKey);
+        cards.hidden = mechanismCollapsed;
+        mechanismToggle.setAttribute('aria-expanded', String(!mechanismCollapsed));
+        mechanismIndicator.textContent = mechanismCollapsed ? '+' : '-';
+        mechanismToggle.addEventListener('click', () => {
+          const collapsed = !collapsedLearningMechanisms.has(mechanismKey);
+          cards.hidden = collapsed;
+          mechanismToggle.setAttribute('aria-expanded', String(!collapsed));
+          mechanismIndicator.textContent = collapsed ? '+' : '-';
+          if (collapsed) collapsedLearningMechanisms.add(mechanismKey);
+          else collapsedLearningMechanisms.delete(mechanismKey);
+        });
+        for (const chapterEntry of mechanism.entries.sort((a, b) => learningOrderFor(a) - learningOrderFor(b))) {
+          cards.appendChild(createShaderCard(chapterEntry));
+        }
+        mechanismSection.append(mechanismHeading, cards);
+        chapterContent.appendChild(mechanismSection);
+      }
+
+      chapterSection.append(chapterHeading, chapterContent);
       stageContent.appendChild(chapterSection);
     }
 
@@ -2759,7 +2869,7 @@ function updateFilter(): void {
   );
   if (shaderListOrder === 'learning') {
     filtered.sort((a, b) => {
-      const sequenceDelta = shaderSequenceFor(a) - shaderSequenceFor(b);
+      const sequenceDelta = learningOrderFor(a) - learningOrderFor(b);
       return sequenceDelta || b.likes - a.likes;
     });
   } else if (query.trim()) {

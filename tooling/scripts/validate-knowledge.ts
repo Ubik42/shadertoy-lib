@@ -61,6 +61,56 @@ interface TeachingManualManifestFile {
   files: Array<{ path: string; title: string }>;
 }
 
+interface MechanismTaxonomyFile {
+  schema_version: 1;
+  groups: Array<{
+    id: string;
+    mechanisms: Array<{ id: string; title: string }>;
+  }>;
+  dimensions: Record<string, Array<{ id: string; title: string }>>;
+}
+
+interface MechanismMapRecord {
+  learning_order: number;
+  id: string;
+  document_path: string;
+  primary_mechanism: string;
+  primary_mechanism_title: string;
+  secondary_mechanisms: string[];
+  confidence: number;
+  public_logic_refs: string[];
+  representations: string[];
+  queries: string[];
+  state_models: string[];
+  shading_models: string[];
+  stability_methods: string[];
+  engine_targets: string[];
+}
+
+interface MechanismMapFile {
+  schema_version: 1;
+  total: number;
+  records: MechanismMapRecord[];
+  groups: Array<{
+    id: string;
+    count: number;
+    mechanisms: Array<{ id: string; count: number }>;
+  }>;
+}
+
+interface LearningMapFile {
+  total: number;
+  mechanism_taxonomy_source?: string;
+  mechanism_map_source?: string;
+  records: Array<{
+    id: string;
+    learning_order: number;
+    primary_mechanism: string;
+    mechanism_confidence: number;
+    public_logic_refs: string[];
+  }>;
+}
+
 const repoRoot = resolve(process.cwd());
 const generatedDir = 'curation/02-知识系统/机器索引';
 const errors: string[] = [];
@@ -229,6 +279,94 @@ function validateTeachingManual(file: TeachingManualManifestFile | undefined, re
   }
 }
 
+function validateMechanismClassification(
+  taxonomy: MechanismTaxonomyFile,
+  mechanismMap: MechanismMapFile,
+  learningMap: LearningMapFile,
+  recordIds: Set<string>,
+  recordCount: number,
+): void {
+  requireCondition(taxonomy.schema_version === 1, 'mechanism-taxonomy: unsupported schema_version');
+  const mechanismIds = new Set<string>();
+  for (const group of taxonomy.groups) {
+    requireCondition(Boolean(group.id), 'mechanism-taxonomy: group missing id');
+    requireCondition(group.mechanisms.length > 0, `mechanism-taxonomy: ${group.id} has no mechanisms`);
+    for (const mechanism of group.mechanisms) {
+      requireCondition(Boolean(mechanism.id), `mechanism-taxonomy: ${group.id} mechanism missing id`);
+      requireCondition(Boolean(mechanism.title), `mechanism-taxonomy: ${mechanism.id} missing title`);
+      requireCondition(!mechanismIds.has(mechanism.id), `mechanism-taxonomy: duplicate mechanism ${mechanism.id}`);
+      mechanismIds.add(mechanism.id);
+    }
+  }
+
+  const dimensionIds = new Map<string, Set<string>>();
+  for (const [dimension, definitions] of Object.entries(taxonomy.dimensions)) {
+    const ids = new Set(definitions.map((item) => item.id));
+    requireCondition(ids.size === definitions.length, `mechanism-taxonomy: duplicate values in ${dimension}`);
+    dimensionIds.set(dimension, ids);
+  }
+
+  requireCondition(mechanismMap.schema_version === 1, 'shader-mechanism-map: unsupported schema_version');
+  requireCondition(mechanismMap.total === recordCount, `shader-mechanism-map: total ${mechanismMap.total} != ${recordCount}`);
+  requireCondition(mechanismMap.records.length === recordCount, `shader-mechanism-map: records ${mechanismMap.records.length} != ${recordCount}`);
+  const seenIds = new Set<string>();
+  const learningOrders = new Set<number>();
+  const mechanismByShader = new Map<string, MechanismMapRecord>();
+  const dimensions: Array<keyof Pick<MechanismMapRecord, 'representations' | 'queries' | 'state_models' | 'shading_models' | 'stability_methods' | 'engine_targets'>> = [
+    'representations',
+    'queries',
+    'state_models',
+    'shading_models',
+    'stability_methods',
+    'engine_targets',
+  ];
+
+  mechanismMap.records.forEach((record, index) => {
+    const prefix = `shader-mechanism-map: ${record.id}`;
+    requireCondition(recordIds.has(record.id), `${prefix} unknown shader id`);
+    requireCondition(!seenIds.has(record.id), `${prefix} duplicate shader id`);
+    seenIds.add(record.id);
+    mechanismByShader.set(record.id, record);
+    requireCondition(record.learning_order === index + 1, `${prefix} learning_order ${record.learning_order} is not contiguous`);
+    requireCondition(!learningOrders.has(record.learning_order), `${prefix} duplicate learning_order ${record.learning_order}`);
+    learningOrders.add(record.learning_order);
+    requireCondition(existsRepo(record.document_path), `${prefix} document missing`);
+    requireCondition(mechanismIds.has(record.primary_mechanism), `${prefix} unknown primary mechanism ${record.primary_mechanism}`);
+    requireCondition(Boolean(record.primary_mechanism_title), `${prefix} missing primary mechanism title`);
+    requireCondition(record.secondary_mechanisms.every((id) => mechanismIds.has(id)), `${prefix} has unknown secondary mechanism`);
+    requireCondition(record.confidence >= 0.5 && record.confidence <= 1, `${prefix} confidence ${record.confidence} outside [0.5, 1]`);
+    for (const reference of record.public_logic_refs) {
+      requireCondition(existsRepo(`curation/01-深读源文档/公共逻辑/${reference}.md`), `${prefix} missing public logic ${reference}`);
+    }
+    for (const dimension of dimensions) {
+      const allowed = dimensionIds.get(dimension);
+      requireCondition(Array.isArray(record[dimension]), `${prefix} ${dimension} is not an array`);
+      requireCondition(record[dimension].every((id) => allowed?.has(id)), `${prefix} has unknown ${dimension} value`);
+    }
+  });
+
+  const groupCount = mechanismMap.groups.reduce((sum, group) => sum + group.count, 0);
+  requireCondition(groupCount === recordCount, `shader-mechanism-map: group count ${groupCount} != ${recordCount}`);
+  for (const group of mechanismMap.groups) {
+    const mechanismCount = group.mechanisms.reduce((sum, mechanism) => sum + mechanism.count, 0);
+    requireCondition(mechanismCount === group.count, `shader-mechanism-map: ${group.id} mechanism count ${mechanismCount} != ${group.count}`);
+  }
+
+  requireCondition(learningMap.total === recordCount, `shader-learning-map: total ${learningMap.total} != ${recordCount}`);
+  requireCondition(existsRepo(learningMap.mechanism_taxonomy_source), 'shader-learning-map: mechanism taxonomy source missing');
+  requireCondition(existsRepo(learningMap.mechanism_map_source), 'shader-learning-map: mechanism map source missing');
+  requireCondition(learningMap.records.length === recordCount, `shader-learning-map: records ${learningMap.records.length} != ${recordCount}`);
+  for (const record of learningMap.records) {
+    const mechanism = mechanismByShader.get(record.id);
+    requireCondition(Boolean(mechanism), `shader-learning-map: ${record.id} missing mechanism record`);
+    if (!mechanism) continue;
+    requireCondition(record.learning_order === mechanism.learning_order, `shader-learning-map: ${record.id} learning_order mismatch`);
+    requireCondition(record.primary_mechanism === mechanism.primary_mechanism, `shader-learning-map: ${record.id} primary mechanism mismatch`);
+    requireCondition(record.mechanism_confidence === mechanism.confidence, `shader-learning-map: ${record.id} confidence mismatch`);
+    requireCondition(JSON.stringify(record.public_logic_refs) === JSON.stringify(mechanism.public_logic_refs), `shader-learning-map: ${record.id} public logic mismatch`);
+  }
+}
+
 function main(): void {
   const records = readJson<KnowledgeRecord[]>(`${generatedDir}/shader-index.json`);
   const searchIndex = readJson<SearchIndex>(`${generatedDir}/search-index.json`);
@@ -241,6 +379,9 @@ function main(): void {
   const teachingManual = existsRepo(`${generatedDir}/深度教学手册-manifest.json`)
     ? readJson<TeachingManualManifestFile>(`${generatedDir}/深度教学手册-manifest.json`)
     : undefined;
+  const mechanismTaxonomy = readJson<MechanismTaxonomyFile>('curation/02-知识系统/mechanism-taxonomy-v1.json');
+  const mechanismMap = readJson<MechanismMapFile>(`${generatedDir}/shader-mechanism-map.json`);
+  const learningMap = readJson<LearningMapFile>(`${generatedDir}/shader-learning-map.json`);
 
   const recordIds = validateRecords(records);
   validateSearchIndex(searchIndex, recordIds, records.length);
@@ -249,6 +390,7 @@ function main(): void {
   validateRelatedIndex(relatedIndex, recordIds, records.length);
   validateManifest(manifest, records);
   validateTeachingManual(teachingManual, records.length);
+  validateMechanismClassification(mechanismTaxonomy, mechanismMap, learningMap, recordIds, records.length);
 
   console.log(`[knowledge:validate] records=${records.length} topics=${topics.length} warnings=${warnings.length}`);
   for (const warning of warnings.slice(0, 20)) console.warn(`[knowledge:validate:warn] ${warning}`);

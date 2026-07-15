@@ -60,11 +60,9 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 ### 横向比较顺序
 
-- 多 Pass 管线、反馈 Buffer 与时间累积：7 个。先读 #28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas...、#230 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader、#121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验，比较 pass 图、状态纹理布局、初始化条件、上一帧读取、衰减/注入规则和最终合成。
-- 相机射线与解析几何求交：5 个。先读 #159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer、#98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#188 Simple path tracer / 教学型单 pass path tracer，比较相机射线构造、解析求交公式、命中信息返回方式，以及解析几何何时比 raymarch 更稳定。
-- SDF 基元、布尔组合与 Raymarching：4 个。先读 #893 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例、#375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader、#310 Area lights / raymarched 场景中的面积光和 glossy refl...，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
-- Shader 内应用、小游戏、GUI 与文字系统：2 个。先读 #156 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较输入、状态、控件绘制、字体编码、碰撞/规则和图形输出之间的职责划分。
-- 水体与海面：1 个。先读 #245 RiverScape / 水体峡湾 progressive path tracer，比较高度来源、求交方式、法线差分、远近 LOD、雾和水色/地表材质如何共同成立。
+- 随机路径积分与多策略采样：12 个。先读 #98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader、#188 Simple path tracer / 教学型单 pass path tracer、#134 GLSL smallpt / GLSL 版 smallpt path tracer，比较随机源、插值方式、octave 累积、域扭曲、阈值/量化，以及噪声最后被转成什么视觉语义。
+- 微表面 PBR 与环境光照：5 个。先读 #156 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件、#310 Area lights / raymarched 场景中的面积光和 glossy refl...、#893 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例，比较 BRDF lobe、PDF、直接光/环境光、roughness 映射、累积采样和噪声控制。
+- SDF 表面查询与光线步进：4 个。先读 #474 Geomechanical / 工程化的距离场六边形柱阵、#463 Fake glints / 伪 glints 材质 demo、#298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验，比较 `map` 返回结构、march loop、法线/阴影/AO、材质 ID 和几何复杂度的组织方式。
 
 本章学习目标：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
@@ -97,50 +95,41 @@ PBR 章节里要区分三类问题：材质响应、光源采样和完整路径�
 
 同一技术簇内的 shader 不需要孤立阅读。先读优先级最高的代表案例，再横向比较它们在几何、材质、状态或后处理上的差异。
 
-### 多 Pass 管线、反馈 Buffer 与时间累积（7）
+### 随机路径积分与多策略采样（12）
 
-合并读法：这一组不能只读 Image pass。先画清楚 buffer 写入、上一帧读取、初始化条件和衰减/注入规则，再回到最终画面。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas... | 5 | 参考 | 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。；spherical harmonics … |
-| #230 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader | 5 | 参考 | 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。；把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 through… |
-| #121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 5 | 参考 | 光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。；交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。；玻璃色散可… |
-| #259 Path Tracing (Disney BSDF) / Disney BSDF 茶具 path tracing shader | 5 | 参考 | 把 BSDF 公式、SDF 场景、pathtrace loop、累积 buffer 和 tonemapping 分 pass/模块管理，复杂度会低很多。；透明材质需要维护 ref… |
-| #408 Veach 1997 Fig 9.4 / MIS 教学实验 shader | 5 | 参考 | 用单像素状态 buffer 管理采样模式，比把 UI 状态塞进主渲染 pass 更清晰。；同一场景同时实现 sample_light()、sample_brdf()、light_… |
-| #608 Path Tracer MIS (progressive) / 本地截图是黑屏，只显示画布边框和预览遮罩 | 5 | 参考 | Shadertoy buffer 的前几个像素可以保存相机状态、累积起点等小型持久状态。；MIS 结构要把 light sampling PDF 和 BSDF PDF 都写清楚，… |
-
-### 相机射线与解析几何求交（5）
-
-合并读法：这一组先把相机射线和解析命中公式读清楚。解析求交通常没有步进误差，适合球、盒、平面、圆柱和简单二次曲面。 共享技术主要是 相机射线与解析几何求交、读 ShaderToy 工程、拆函数与调试、反射、折射、Fresnel 与玻璃/水/晶体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组不要停在“用了噪声”。先看随机源和连续性，再看 octave、域扭曲、阈值和量化怎样把信号变成云、水、岩石、纸层或粒子。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、反射、折射、Fresnel 与玻璃/水/晶体、相机射线与解析几何求交。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
-| #159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 参考 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
 | #98 Path tracing cornellbox with MIS / Cornell Box MIS 路径追踪 shader | 4 | 进阶 | 用 Cornell Box 做 path tracing 教学时，先手写 plane / box / light 求交，能避免场景加载和 BVH 分散注意力。；在每个 bounc… |
 | #188 Simple path tracer / 教学型单 pass path tracer | 4 | 进阶 | 用左右分屏展示算法开关，是解释渲染技术差异的有效方式。；Direct light sampling 可在漫反射 bounce 上显著降低小光源场景的噪声。；用 inout see… |
 | #134 GLSL smallpt / GLSL 版 smallpt path tracer | 4 | 进阶 | 用大球模拟平面是 smallpt 经典技巧，能用统一 sphere intersection 表达 Cornell box。；自反馈 buffer 的 alpha 可保存累计样本… |
-| #955 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 进阶 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
+| #159 Direct Light using MIS / 在 shader 内实现的直接光 MIS 教学 renderer | 5 | 参考 | 用屏幕分区同时渲染多个算法版本，是讲解采样策略差异的好方式。；做光源采样时要明确 PDF 的测度：面积 PDF 和立体角 PDF 不能直接混用。；MIS 权重只在两种策略都可能生… |
+| #230 Path Tracing (Disney BRDF) / 教育向 PBR 路径追踪 shader | 5 | 参考 | 用 SDF 提供轻量可求交场景，再把主要复杂度放在材质和采样策略上。；把 BRDF 采样函数设计成“返回贡献 + pdf”，方便 path tracer 用统一的 through… |
+| #121 Spectral Path Tracer Test / Shadertoy 上的光谱路径追踪实验 | 5 | 参考 | 光谱渲染可先按波长追踪标量能量，再通过 CIE observer 转回 XYZ/sRGB。；交互相机和累积计数适合放到独立 Buffer，渲染 pass 只读取状态。；玻璃色散可… |
 
-### SDF 基元、布尔组合与 Raymarching（4）
+### 微表面 PBR 与环境光照（5）
 
-合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 SDF 基元、布尔组合与 Raymarching、纹理、Cubemap、视频与外部媒体、多 Pass 管线、反馈 Buffer 与时间累积。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
-
-| 代表 Shader | 难度 | 角色 | 差异看点 |
-|---|---:|---|---|
-| #893 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 4 | 参考 | 复杂 PBR 可以先在最简单的 sphere/plane 场景里验证，不必一开始做复杂模型。；BRDF 函数应拆成 D、V、F、diffuse、indirect、tone map… |
-| #375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | 5 | 封顶 | 复杂静物适合把 geometry/material 放 Common，把 BRDF LUT 和贴图生成放 buffer。；SDF map 中用 bounding/条件开关可减少无… |
-| #310 Area lights / raymarched 场景中的面积光和 glossy refl... | 3 | 教程 | 面积光高光可以通过“光源形体上最接近反射方向的点”来近似。；光源半径可折算到有效 roughness，形成更宽的 specular lobe。；球灯和管灯作为 SDF 几何渲染，… |
-| #474 Geomechanical / 工程化的距离场六边形柱阵 | 4 | 参考 | 把 camera、trace、material、postprocess 分层，是复杂单 pass shader 可维护的关键。；圆角六边形柱体适合构造蜂窝、机械地貌和 sci-f… |
-
-### Shader 内应用、小游戏、GUI 与文字系统（2）
-
-合并读法：这一组要按“输入/状态/绘制”三块读：输入如何编码，状态如何保存，最终图形或文字如何从函数生成。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、Shader 内应用、小游戏、GUI 与文字系统、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+合并读法：这一组先分清材质公式和采样策略。读 D/G/F、roughness、PDF、直接光/环境光，再看多帧累积如何降低噪声。 共享技术主要是 反射、折射、Fresnel 与玻璃/水/晶体、多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
 
 | 代表 Shader | 难度 | 角色 | 差异看点 |
 |---|---:|---|---|
 | #156 [SH17C] Physically Based Shading / 完整的 PBR 教学 shader/课件 | 3 | 教程 | 用极少 buffer 像素保存 UI 状态，可以在 Shadertoy 中做交互应用。；SDF 字体/按钮/滑块让 shader 自己成为完整课件界面。；PBR 公式拆成 D/V… |
+| #310 Area lights / raymarched 场景中的面积光和 glossy refl... | 3 | 教程 | 面积光高光可以通过“光源形体上最接近反射方向的点”来近似。；光源半径可折算到有效 roughness，形成更宽的 specular lobe。；球灯和管灯作为 SDF 几何渲染，… |
+| #893 Physically-based SDF / 极简 SDF 场景上的 PBR 管线示例 | 4 | 参考 | 复杂 PBR 可以先在最简单的 sphere/plane 场景里验证，不必一开始做复杂模型。；BRDF 函数应拆成 D、V、F、diffuse、indirect、tone map… |
+| #955 Cook-Torrance / Cook-Torrance 材质教学 ray tracer | 4 | 进阶 | 材质教学场景适合用参数网格：横纵轴分别变化 roughness 和 density。；Cook-Torrance 的 specular 项由 Fresnel、geometry、n… |
+| #28 PBR + IBL / 在 Shadertoy 中实现完整 PBR/image-bas... | 5 | 参考 | 把 diffuse IBL 和 specular IBL 预计算拆进独立 buffer，可避免 Image pass 每帧重复昂贵积分。；spherical harmonics … |
+
+### SDF 表面查询与光线步进（4）
+
+合并读法：这一组要把 `map`、march loop、法线估计和材质 ID 放在一起读，重点比较几何复杂度如何被距离函数组织起来。 共享技术主要是 多 Pass 管线、反馈 Buffer 与时间累积、纹理、Cubemap、视频与外部媒体、SDF 基元、布尔组合与 Raymarching。 本章目标仍然是：理解 microfacet、GGX、Schlick Fresnel、roughness/metallic 和 IBL 的结构。
+
+| 代表 Shader | 难度 | 角色 | 差异看点 |
+|---|---:|---|---|
+| #474 Geomechanical / 工程化的距离场六边形柱阵 | 4 | 参考 | 把 camera、trace、material、postprocess 分层，是复杂单 pass shader 可维护的关键。；圆角六边形柱体适合构造蜂窝、机械地貌和 sci-f… |
+| #463 Fake glints / 伪 glints 材质 demo | 4 | 核心 | 微闪点不一定要真实求解微表面分布，可用噪声切向方向和高次幂高光近似。；fwidth(pos) 参与噪声坐标偏移，可以让 glints 与像素覆盖和视角变化绑定。；用两层频率和集中… |
 | #298 Image Based PBR Material / Shadertoy 版 image based PBR 材质实验 | 5 | 参考 | 没有预滤波 cubemap 时，可用 importance sampling 近似粗糙反射。；材质控制 UI 可以单独放在 buffer，并用第一个像素持久化滑杆值。；rough… |
+| #375 Old watch (IBL) / 多 pass 的 PBR 怀表静物 shader | 5 | 封顶 | 复杂静物适合把 geometry/material 放 Common，把 BRDF LUT 和贴图生成放 buffer。；SDF map 中用 bounding/条件开关可减少无… |
 
 ## 案例详解
 

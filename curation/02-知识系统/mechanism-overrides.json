@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "description": "对自动机制分类中低置信度或顶层语义被基础设施信号遮蔽的 Shader 做人工覆盖。",
+  "entries": [
+    {
+      "id": "7tKGRc",
+      "primary_mechanism": "grid-pattern",
+      "secondary_mechanisms": ["sdf-2d", "texture-filtering"],
+      "reason": "核心是共享格点跨度、稳定石板编号和局部坐标重建；边界距离与纹理只是格元材质的后续步骤。"
+    },
+    {
+      "id": "4s23DG",
+      "primary_mechanism": "grid-pattern",
+      "secondary_mechanisms": ["sdf-2d", "direct-color"],
+      "reason": "先在固定像素格心离散采样向量场，再在每格绘制箭头，是典型网格语义可视化。"
+    },
+    {
+      "id": "dlcXR4",
+      "primary_mechanism": "analytic-intersection",
+      "secondary_mechanisms": ["surface-lighting", "feedback-state"],
+      "reason": "主算法按端点极角分段，并以解析射线线段首交计算二维可见性；反馈仅保存可拖拽控制点。"
+    },
+    {
+      "id": "4slGz4",
+      "primary_mechanism": "emissive-field",
+      "secondary_mechanisms": ["audio-reactive", "analytic-intersection"],
+      "reason": "视觉主干是射线到 128 条程序折线的解析距离与双指数发光核，音频负责段落和局部能量。"
+    },
+    {
+      "id": "Xdl3D2",
+      "primary_mechanism": "voxel-traversal",
+      "secondary_mechanisms": ["grid-pattern", "media-data-decoding"],
+      "reason": "射线按最大横向分量归一并固定跨越二维格元，每格只恢复一个随机深度星点。"
+    },
+    {
+      "id": "tsBXW3",
+      "primary_mechanism": "hybrid-query",
+      "secondary_mechanisms": ["volume-integration", "emissive-field"],
+      "reason": "固定步积分曲线射线路径，同时调度事件视界、吸积盘分层采样、沿程辉光和逃逸背景。"
+    },
+    {
+      "id": "MllSDX",
+      "primary_mechanism": "analytic-intersection",
+      "secondary_mechanisms": ["direct-color", "surface-lighting"],
+      "reason": "星点由射线到解析点光的最近距离生成，地面使用平面求交和廉价反射；musicstream 未被采样。"
+    },
+    {
+      "id": "XdjXDy",
+      "primary_mechanism": "volume-integration",
+      "secondary_mechanisms": ["hybrid-query", "emissive-field"],
+      "reason": "沿弯曲路径固定推进 200 步，累计压扁 torus 盘色和反平方辉光，事件视界只门控贡献。"
+    },
+    {
+      "id": "llcXRl",
+      "primary_mechanism": "sdf-raymarch",
+      "secondary_mechanisms": ["media-data-decoding", "texture-filtering"],
+      "reason": "字体 atlas 的距离场与薄盒相交形成三维字柱，再用最多 160 步 Sphere Tracing 命中。"
+    },
+    {
+      "id": "Ndc3zl",
+      "primary_mechanism": "layer-composition",
+      "secondary_mechanisms": ["feedback-state", "temporal-integration"],
+      "reason": "背景云、前景云、列车、烟和桥按显式遮挡层序合成，反馈与五样本时间滤波只负责稳定边缘。"
+    },
+    {
+      "id": "Xlf3Rj",
+      "primary_mechanism": "layer-composition",
+      "secondary_mechanisms": ["procedural-signal", "screen-postprocess"],
+      "reason": "山、树、鸟先构成二维开放遮罩，再做 50 次多尺度重采样和云雾叠层。"
+    },
+    {
+      "id": "4tVcWR",
+      "primary_mechanism": "screen-postprocess",
+      "secondary_mechanisms": ["sdf-raymarch", "layer-composition"],
+      "reason": "Buffer A 先渲染 SDF 场景，Image 再以 198 个随机圆做点描重绘、纤维和轮廓恢复。"
+    },
+    {
+      "id": "Xsd3zf",
+      "primary_mechanism": "sdf-raymarch",
+      "secondary_mechanisms": ["layer-composition", "emissive-field"],
+      "reason": "主画面在固定深度层中对雪花薄片做有界场推进和三射线法线；Sound Pass 的有效返回严格静音。"
+    },
+    {
+      "id": "ts2cWD",
+      "primary_mechanism": "path-tracing",
+      "secondary_mechanisms": ["temporal-integration", "sdf-raymarch", "texture-filtering"],
+      "reason": "每个样本执行最多四次命中和粗糙反弹，并把 RGB 与样本数跨帧累积，十条带轮流收敛。"
+    },
+    {
+      "id": "MtdSWS",
+      "primary_mechanism": "sdf-raymarch",
+      "secondary_mechanisms": ["complete-scene", "texture-filtering"],
+      "reason": "主干是多尺度周期格架距离场的 80 步追踪，完整工程组织与三平面材质位于命中之后。"
+    },
+    {
+      "id": "4df3DS",
+      "primary_mechanism": "sdf-raymarch",
+      "secondary_mechanisms": ["grid-pattern", "complete-scene"],
+      "reason": "每次场查询在 3x3 邻域重建 Voronoi 城市，再用最多 300 步距离推进命中楼体。"
+    },
+    {
+      "id": "cdlyWr",
+      "primary_mechanism": "atmospheric-scattering",
+      "secondary_mechanisms": ["heightfield-tracing", "volume-integration", "complete-scene"],
+      "reason": "天空主干是视线与多光路光学深度积分，随后组合极光、星月和 Seascape 高度场海面。"
+    }
+  ]
+}

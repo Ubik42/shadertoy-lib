@@ -169,7 +169,7 @@
 | 163 | Lens Flare Example / 可复用的程序化镜头光斑 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | reference | 90 | [doc](../../01-深读源文档/逐篇分析/4sX3Rs-Lens_Flare_Example.md) |
 | 164 | Luminescence / 程序深海水母群渲染器 | 半透明、次表面散射与有机材质 | 4 | case-study | 86 | [doc](../../01-深读源文档/逐篇分析/4sXBRn-Luminescence.md) |
 | 165 | Oceanic / 早期 Shadertoy 程序海洋场景 | 水体与海面 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/4sXGRM-Oceanic.md) |
-| 166 | Jump Flooding / 多 buffer 的 2D 距离场生成演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) |
+| 166 | Jump Flooding / 这是一个把二维 mask 变成近似距离场的多 Pass 算法演示 | 多 Pass 管线、反馈 Buffer 与时间累积 | 4 | advanced | 95 | [doc](../../01-深读源文档/逐篇分析/4syGWK-Jump_Flooding.md) |
 | 167 | Toon Cloud / 纯 2D 卡通云 shader | 风格化插画、海报、笔触与非真实感渲染 | 2 | tutorial | 88 | [doc](../../01-深读源文档/逐篇分析/4t23RR-Toon_Cloud.md) |
 | 168 | ♫ Sailing Beyond - Hyper Tunnel / demoscene 风格的音乐隧道 shader | 音频、鼠标、键盘与交互控制 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md) |
 | 169 | A faster triangle noise / 随机分布可视化 shader | Hash、随机、噪声与 fBM | 2 | tutorial | 94 | [doc](../../01-深读源文档/逐篇分析/4t2SDh-A_faster_triangle_noise.md) |
@@ -564,7 +564,7 @@
 | 558 | Shadering Chameleon V2.0 / 很完整的 SDF 角色小场景 | SDF 基元、布尔组合与 Raymarching | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/Msc3z8-Shadering_Chameleon_V2.0.md) |
 | 559 | Outline #1: Voxel tunnel / live-coding 风格的体素隧道 shader | 体素、网格遍历与离散空间 | 2 | case-study | 87 | [doc](../../01-深读源文档/逐篇分析/MscBRs-Outline_1_Voxel_tunnel.md) |
 | 560 | Cellular Tiled Tunnel / 以廉价 3D cellular tile 近似二阶 Voron... | SDF 基元、布尔组合与 Raymarching | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/MscSDB-Cellular_Tiled_Tunnel.md) |
-| 561 | Noise Contour / 多 pass 非真实感轮廓渲染 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/MscSzf-Noise_Contour.md) |
+| 561 | Noise Contour / 这是一个三 Pass 的非真实感轮廓渲染案例 | 风格化插画、海报、笔触与非真实感渲染 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/MscSzf-Noise_Contour.md) |
 | 562 | IcePrimitives / 可调参数的 SDF 冰材质基元展示 | 反射、折射、Fresnel 与玻璃/水/晶体 | 5 | reference | 94 | [doc](../../01-深读源文档/逐篇分析/MscXzn-IcePrimitives.md) |
 | 563 | One Sample Blur / 利用硬件双线性过滤做 2x2 box blur 的教学 shader | Bloom、景深、运动模糊、色调映射与风格化后期 | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/MsdGD2-One_Sample_Blur.md) |
 | 564 | Alien cocoons / 外星生物茧 raymarch shader | 半透明、次表面散射与有机材质 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/MsdGz2-Alien_cocoons.md) |
