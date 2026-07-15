@@ -23,72 +23,116 @@ deep_status: reviewed_visual_and_code_crt_screen_pipeline_preview_issue
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是一个完整的“屏幕内容模拟 + 三维 CRT 渲染 + 摄影后处理”系统。它没有外部模型；电视外壳、屏幕曲率、玻璃边框、环境、显示像素结构和后处理都在 GLSL 中组合。外部资源主要是纹理、cubemap 和键盘输入。
+```text
+引用 公共逻辑::昂贵场查询的预计算加速层
+引用 公共逻辑::距离场几何与材质载荷同步合并
+引用 公共逻辑::固定纹素结构化反馈状态表
 
-Common 提供基础设施：Hash、固定 texel 数据存取、相机状态结构、相机加载/存储、世界到屏幕投影、深度编码/解码。这里的相机状态不是临时变量，而是被写进 buffer 的固定像素里，给 TAA 和 motion blur 使用。
+fBufferBActiveScreen()
+  当前只启用 SHADERTOY 宏；C64、SPECTRUM、ELITE、MANDELBROT 均为编译期关闭分支
+  以 2 x 2 子像素做固定 4 次抗锯齿
+  每 5 秒切换一组 UV 布局和表面风格，并在段首段尾淡入淡出
+  用曲线、三角形和四边形生成 Shadertoy 字标
+  Stamp/Wood 风格读取 iChannel2 纹理
+  输出当前可见的屏幕内容；不读取 Buffer A [1]
 
-Buffer A 是 C64/BASIC 风格的文本屏幕和命令行状态机。它把字符、前景色、背景色和 cursor 写进 RGBA texel，`init_screen` 生成开机文字，`screen_pos` 把 40 列文本坐标映射到线性位置，`print`、`list`、`parse`、`run`、`goto` 等函数模拟极简 BASIC 命令。键盘输入通过 keyboard texture 读取，回车触发解析，光标用高位字符值闪烁。学习上它展示了“shader buffer 可以像低端电脑内存一样工作”。
+fBufferAOptionalC64State()
+  以自反馈纹理保存 40 x 20 字符显存和 y >= 30 的程序行
+  前 3 帧初始化；每帧最多扫描 50 行程序、33 个 PRINT 字符和 64 个键位
+  解析 LIST、RUN、GOTO、PRINT 和带行号程序
+  输出字符/颜色/光标状态
+  当前 SHADERTOY 分支不消费该输出 [2]
 
-Buffer B 生成低分辨率屏幕内容。源码里能看到 Spectrum/C64 风格的多套实现和切换宏。当前主线包含 loading 阶段、像素地址 `PixelAddress`、属性地址 `AttributeAddress`、字符字节 `GetCharByte`、`GetCharPixel`、loading/program text 和最终运行时的 plasma/crosshatch 图案。也就是说屏幕上显示的不是一张贴图，而是由低分辨率像素坐标、字符 ROM、加载相位和程序图案实时生成的图像。
+fCubeA()
+  读取外部 LDR cubemap
+  color = color * color
+  color = -log2(1 - 0.999 * color)
+  iFrame > 120 时 discard，保留预计算结果 [3]
 
-Buffer C 是三维 CRT 场景。`Scene_GetCRT` 构造有弧面深度的屏幕 SDF，`Scene_GetDistance` 组合桌面/底座、电视外壳、屏幕凹槽、屏幕面和一个 chrome 球体；`Scene_GetSurfaceInfo` 按材质 id 赋予外壳、黑色 trim、屏幕 emissive 和 chrome 反射。屏幕发光来自 `SampleScreen`：它采样 Buffer B 的低分辨率内容，再叠加 RGB pixel matrix、scanline、interference noise、黑电平和环境发光，最后把它作为屏幕材质的 emissive。
+fBufferCCRTScene(ray)
+  构造桌面、底座、电视外壳、屏幕凹槽、弧面 CRT 和 chrome 球体
+  距离、对象 id、局部 UVW 作为一个 SceneResult 同步做并、差运算
+  最多执行 3 次反射：
+    fTraceScene 最多 128 步
+    abs(dist) < 0.0001 * t 或 t > 10 时停止
+    命中后以 4 次场查询估算法线
+    方向光和点光阴影各最多 16 步，AO 固定 5 次
+    屏幕材质调用 fSampleScreen
+  把首个命中的深度写 alpha
+  将当前相机状态写入输出的 0..2 号 texel [4]
 
-CRT 质感的关键在 `SampleScreen`，不是普通 scanline 一项。`GetPixelMatrix` 用 Bayer-like 子像素结构制造 RGB 元素，`GetScanline` 按像素 y 产生扫描线衰减，`GetInterference` 用逐扫描线噪声制造模拟信号干扰，屏幕 UV 还被离散到半分辨率网格，避免过于干净的连续采样。弧面屏幕 SDF 再让这些像素结构贴到一个真的曲面上。
+fSampleScreen(screenUVW)
+  读取 Buffer B 的程序屏幕
+  叠加 RGB Bayer 子像素矩阵、扫描线、逐行干扰、黑电平和 emissive
+  仅在 CRT 局部 UV 边界内发光 [5]
 
-Buffer C 同时负责相机动画。`GetCameraPosition` 定义一组固定镜头，主函数按 5 秒段落在镜头之间平滑过渡；鼠标按下时可以改成 orbit 相机。启用 `ENABLE_TAA_JITTER` 后，相机会加入每帧 jitter，并把当前相机状态写进输出 buffer。
+fBufferDTAA()
+  从 Buffer C 的 0..2 texel 读当前相机，从自身 0..2 texel 读上一帧相机
+  去掉当前 jitter，按当前深度重建世界位置，并投影到历史 UV
+  读取当前 3 x 3 邻域，在 tonemap 空间计算颜色 min/max
+  历史颜色落在包围盒内时：0.9 * history + 0.1 * current
+  否则只用 current；再加幅度 0.03 的时间噪声
+  写回当前相机 0..2 与上一相机 3..5 [6]
 
-Buffer D 是 TAA pass。它读取当前 Buffer C 和上一帧历史，解码当前深度，用当前相机重建 world position，再用上一帧相机投影到历史 UV。为了避免鬼影，它把当前 3 x 3 邻域在 tonemap 后颜色空间中求 min/max，只有历史颜色落在这个包围盒内才以 0.9 权重混合。最后还加一点时间噪声，并把当前/上一帧相机状态继续存进 buffer。
+fImage()
+  读取 Buffer D 的当前/上一相机和中心颜色深度
+  固定循环 64 taps：
+    第 0 tap 为中心
+    其余 63 tap 按 golden angle 分布
+    由焦外 CoC 决定半径，并沿上一帧投影方向混入运动模糊
+    仅累计 depth > 0 的 tap，权重为 max(0.001, CoC)
+  加暗角并 tonemap [7]
+```
 
-Image pass 做摄影后处理：读取 Buffer D 的颜色和深度，计算当前像素 world position，投影到上一帧得到 motion blur 方向；用 `GetCoC` 根据焦平面计算景深 circle of confusion；用 64 个 golden angle tap 同时采样 DOF 和 motion blur；最后加 vignette 和自定义 tonemap。缩略图里那种真实镜头拍摄感，主要来自这个最终 pass。
+### 逻辑梳理
 
-Cube A 把 Shadertoy LDR cubemap 预处理成 HDR-like 过滤环境：读取 cubemap，平方转线性，再用 `-log2(1.0 - color * exposure)` 扩展动态范围。它给 CRT 外壳、chrome 和背景反射提供环境光。
+1. 当前可见管线不是旧说明中的 C64/BASIC：Buffer B 顶部实际只定义 `SHADERTOY`，所以它独立生成 Shadertoy 字标；Buffer A 虽持续运行字符状态机，但默认 Buffer B 不读取它。
+2. 默认依赖链为 `Buffer B 屏幕内容 + Cube A 环境 -> Buffer C 三维 CRT -> Buffer D TAA -> Image 景深/运动模糊`。Buffer D 自反馈保存历史，Buffer C/D 的保留 texel共同传递相机。
+3. Buffer A 的 BASIC 分支仍是完整的可选系统：40 x 20 字符显存、程序区和两个状态 texel共享一张纹理；`GOTO` 识别条件重复检查 `c2` 且未检查 `c4`，因此源码实现会接受比注释预期更宽的 `GOT*`。
+4. Buffer B 的 Spectrum、C64、Elite 和 Mandelbrot 均为编译期替代分支；其中 Mandelbrot 最多 512 次迭代、Elite 有 30 顶点线框，但默认运行时不承担这些成本。
+5. Buffer C 把距离、对象 id 和局部 UVW 绑在 `SceneResult` 中传播，确保布尔组合选中几何时也选中对应材质坐标。它最多做 3 次反射，每次均可能触发 128 步主追踪、法线、双阴影和 AO。
+6. Cube A 是有限帧预计算层：前 120 帧将 LDR 环境扩展为 HDR-like 数据，之后 `discard` 保持反馈结果，供玻璃、chrome 和背景反射采样。
+7. Buffer D 通过世界位置重投影历史，并只在历史颜色落入当前 3 x 3 tonemap 包围盒时采用 0.9 历史权重；这降低鬼影，但保留相机状态的像素必须避开普通画面采样。
+8. 消融时，将 Buffer B 宏改为 C64 才会使 Buffer A 进入可见链路；关闭 `SampleScreen` 的子像素/扫描线/干扰仍保留弧面 CRT；去掉 Buffer D 历史混合会暴露相机 jitter；去掉 Image 的其余 63 tap 会移除景深和运动模糊。
 
-### 教学拆解
+### 关键算法
 
-建议按六层学习：
+**1. 编译期屏幕内容路由 [1]**
 
-1. 先读 Common 的相机状态存储。TAA 和 motion blur 依赖当前/上一帧相机，理解固定 texel 里的 camera data 是入口。
-2. 再读 Buffer A。它把 texel 当字符显存和 BASIC 内存，说明 shader 不只可以做图像，也能做小型状态机。
-3. 再读 Buffer B。这里把字符、loading 相位、像素地址和程序图案转换成一张低分辨率屏幕纹理，是 CRT 屏幕的“内容层”。
-4. 再读 Buffer C 的 `Scene_GetCRT` 和 `SampleScreen`。前者给屏幕真实弧面和外壳，后者给屏幕 scanline、RGB 元素、干扰和发光。
-5. 再读 Buffer D 的 TAA。历史重投影和颜色包围盒裁剪解决的是 jitter 后的稳定性与鬼影取舍。
-6. 最后读 Image pass。DOF、motion blur、vignette、tonemap 把技术 demo 包装成像真实镜头拍摄的 CRT 物体。
+Buffer B 用互斥宏选择整个屏幕生成器，当前 `SHADERTOY` 分支以 2 x 2 固定 4 样本绘制程序字标，每 5 秒切换 UV 布局和材质风格。输入只有时间与纹理 iChannel2，输出是低分辨率屏幕内容；它与 Buffer A 没有运行时依赖。边界是切换宏会同时改变资源需求和最坏循环成本，不能把注释中的所有分支当作同帧执行。
 
-练习时可以先让 Buffer B 输出纯色格子，确认屏幕内容链路；再单独渲染 Buffer C 并关闭 TAA/DOF，看 CRT 几何和材质；然后打开 `GetPixelMatrix` / `GetScanline`，比较屏幕微结构；最后恢复 Buffer D 和 Image，观察时域稳定、景深和运动模糊怎样改变“真实感”。
+**2. 反馈纹理中的字符机状态 [2]**
 
-### 学习拆解与改写
+Buffer A 把字符、前景色、背景色、光标和程序行编码进 RGBA texel，并用固定坐标保存解释器状态，是[固定纹素结构化反馈状态表](../公共逻辑/固定纹素结构化反馈状态表.md)与二维字符显存共存的版本。每帧只扫描有限数量的程序行、字符串字符和键位，使解释器成本有界。输入是键盘与上一帧显存，输出是更新后的显存；边界包括至少 41 texel 的行宽、首帧初始化和固定地址冲突。默认作品不会显示它，只有启用 C64 分支才形成 `A -> B` 依赖。
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：Shader 内应用、小游戏、GUI 与文字系统、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积。难度 5，定位：综合案例。
+**3. 有限帧环境预计算 [3]**
 
-学习说明：
+Cube A 先平方近似线性化，再用 `-log2(1-0.999c)` 扩展高光动态范围。前 120 帧输出预处理 cubemap，之后丢弃写入以复用旧结果。输入是外部 LDR cubemap，输出是过滤环境；成本从持续采样降为初始化期成本。边界是反馈内容必须被宿主保留，重置时间或分辨率后需要重新预热。这是[昂贵场查询的预计算加速层](../公共逻辑/昂贵场查询的预计算加速层.md)在环境纹理上的有限帧版本。
 
-一个把复古屏幕内容、三维 CRT 电视材质和电影级后处理打包在 Shadertoy 里的系统案例。Buffer A 模拟 C64/BASIC 文本内存和命令行，Buffer B 生成低分辨率加载/程序画面，Buffer C 把画面贴到弧面 CRT 屏幕并渲染外壳、玻璃、scanline、RGB 子像素和环境反射，Buffer D 做带历史重投影和颜色夹取的 TAA，Image pass 再叠加景深、运动模糊、暗角和 tonemap。适合学习复杂 shader 如何拆成“内容、物体、时域、镜头”四层。
+**4. 几何与材质载荷同步的 CRT 场 [4]**
 
-学习要点：
-- 这是“内容层、物体层、时域层、镜头层”四层系统：Buffer A/B 生成屏幕内容，Buffer C 渲染 CRT 物体，Buffer D 做 TAA，Image 做 DOF/motion blur。
-- 反馈 buffer 在这里同时扮演字符显存、BASIC 命令状态和相机历史，说明 Shadertoy texel 可以组织成多种小型内存结构。
-- CRT 质感不等于 scanline：低分辨率内容、弧面屏幕、RGB 子像素、黑电平、干扰噪声、玻璃/外壳和 cubemap 反射要一起读。
-- Buffer D 的历史重投影用当前 3x3 邻域颜色 min/max clamp 控制鬼影，是复杂多 pass shader 里非常实用的 TAA 稳定策略。
-- Image pass 把景深和运动模糊放在同一个 golden angle tap loop 中采样，把技术 demo 变成真实镜头拍摄感；当前本地黑屏应按初始化/历史链路受限处理。
+`SceneResult` 同时携带距离、对象 id 和局部 UVW；并集和差集决定哪个表面获胜时，整份载荷一起替换。输入是世界点，输出可直接进入材质分派和屏幕 UV 计算，避免命中后重新猜测对象。边界是每个组合算子都必须保留同一载荷语义，尤其差集翻转距离时不能丢失 id。该组织直接符合[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)的约束。
 
-练习方向：
-- 第一阶段画五层数据流图。把字符显存、低分辨率屏幕内容、CRT 几何/材质、TAA 历史、最终镜头后期分开，并在图上标出每个 pass 读写的 buffer、初始化条件和反馈依赖。
-- 第二阶段写字符显存实验。用 buffer texel 存字符码、前景色、背景色和光标状态，先只实现 `print/list` 这类文本状态机的最小版本。这个阶段学习 Shadertoy texel 如何当小型内存。
-- 第三阶段生成低分辨率屏幕内容。让 Buffer B 先输出纯色格子、棋盘格、滚动文本和 BASIC 风格文本四种内容，再接入 Buffer C 的弧面屏幕，确认内容层和三维电视物体层可以独立替换。
-- 第四阶段拆 CRT 几何与材质。先渲染 CRT 外壳和弧面屏幕白模，再逐层开 RGB pixel matrix、scanline、interference、黑电平、玻璃反射和 cubemap 环境，记录每层对真实 CRT 观感的贡献。
-- 第五阶段做屏幕采样调试。显示原始低分辨率内容、弧面 UV、子像素 mask、scanline mask 和最终 emissive，理解 CRT 质感不等于在图像上叠横线。
-- 第六阶段做最小 TAA 重投影实验。存当前/上一帧相机，投回历史颜色，并加入当前 3x3 邻域颜色 clamp，对比有无 clamp 的鬼影、闪烁和过度模糊。
-- 第七阶段复刻镜头后期。用 golden angle taps 做 DOF/motion blur 采样，使用固定相机运动回归景深、运动模糊、暗角和 tonemap。这个案例是完整屏幕系统，不是单层 scanline 滤镜。
-- 第八阶段记录预览风险。当前本地近黑应按初始化/历史链路受限处理；学习时优先看中间 pass、缩略图和源码分层，前端展示应标注 cubemap 预处理、屏幕初始化和 TAA 历史依赖。
+**5. 曲面 CRT 的显示微结构 [5]**
 
-- 增加五层 pass 数据流图。显示 Buffer A 字符显存/BASIC、Buffer B 低分辨率屏幕内容、Buffer C CRT 几何材质、Buffer D TAA、Image DOF/motion blur、Cube A 环境预处理。
-- 做屏幕内容/显存 inspector。展示字符码、前景色、背景色、cursor、`PixelAddress`、`AttributeAddress`、字符像素和 loading/program 图案。
-- 建 CRT 材质拆层。显示弧面屏幕 UV、RGB 子像素矩阵、scanline、interference、黑电平、emissive、玻璃/外壳、cubemap 反射。
-- 做 TAA/镜头后期调试。展示当前/上一帧相机状态像素、历史重投影、3x3 颜色 clamp、ghosting、CoC、motion vector、golden-angle DOF/MB taps 和近黑预览诊断。
-- 前端展示建议：提供 CRT-system pass graph、text-memory viewer、screen-material microscope、TAA history debugger、DOF/motion-blur sampler、preview-chain diagnostic badge 和“完整三维 CRT 系统非单层 scanline 滤镜”提示。
+屏幕采样先从 Buffer B 取得内容，再乘 RGB 子像素矩阵和扫描线，并加入逐扫描线干扰与黑电平。CRT 局部 UVW 同时决定曲面位置和有效边界，因此发光内容贴合真实弧面而不是全屏滤镜。输入是局部屏幕坐标与内容纹理，输出是 emissive；边界是高频矩阵在低分辨率或远距离会混叠，依赖 TAA 和最终镜头采样稳定。
 
+**6. 颜色包围盒约束的历史重投影 [6]**
+
+当前深度经当前相机还原为世界点，再用上一帧相机得到历史 UV。当前 3 x 3 邻域在 tonemap 空间形成颜色包围盒；只有历史颜色位于盒内才以 0.9 权重复用，否则拒绝历史。输入为当前颜色/深度、历史颜色和两帧相机，输出为抗抖动颜色。边界是反遮挡、无效深度、越界 UV 和保留 texel；简单包围盒也可能在细线处过度拒绝历史。
+
+**7. 同循环合并景深与运动模糊 [7]**
+
+64 个 golden-angle tap 以 CoC 控制空间半径，同时把 UV 沿当前点到上一帧投影的方向偏移。这样同一批采样同时覆盖景深圆盘和相机运动轨迹，成本固定为中心加 63 次邻域读取。输入为颜色深度、焦距参数与前后相机，输出为镜头模糊颜色；边界是无效深度会被跳过，CoC 权重下限 `0.001` 防止零权重，但大模糊半径仍可能跨越前后景边缘。
+
+### 难点效果怎样形成
+
+- **内容层：** 默认 Buffer B 用解析字形、4-tap AA 和每 5 秒风格切换生成屏幕；Buffer A 的 BASIC 机是编译期备用内容。切换到 C64 宏可验证 A 到 B 的显存链路，默认画面则应在断开 A 后保持不变。
+- **物体层：** 弧面 CRT、外壳凹槽、底座和 chrome 球由带 id/UVW 的场记录组合，屏幕 emissive 再叠子像素、扫描线和干扰。关闭微结构会留下完整电视白模和屏幕内容，便于区分几何错误与显示材质错误。
+- **环境层：** Cube A 前 120 帧扩展 cubemap 动态范围，之后复用结果。替换为直接 LDR cubemap 不改变反射方向，却会压缩玻璃与 chrome 高光，可单独验证预计算贡献。
+- **时域与镜头层：** Buffer D 的 3 x 3 clamp 稳定相机 jitter，Image 的 64 taps 再合并 CoC 和运动方向。先关闭 Image 模糊可检查 TAA，再关闭历史混合可暴露 jitter，按层消融才能定位黑屏、鬼影或过度模糊来自哪一段。
 ## 其他信息
 
 ### 可复用技巧

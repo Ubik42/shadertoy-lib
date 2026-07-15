@@ -27,87 +27,108 @@ ValleyRace 是 Star Wars pod-racing 风格的峡谷高速追逐场景：低机�
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构为 Buffer A 主渲染 + Buffer B 运动模糊/稳定 + Image 调色，复杂度为 medium-high。Buffer A 负责场景几何、相机、天空和部分运动数据；Buffer B 根据上一帧/当前相机方向做多点采样；Image 做 smoothstep、噪声和 gamma。
+```text
+引用 公共逻辑::路径函数同步相机与场景局部坐标
+引用 公共逻辑::固定纹素结构化反馈状态表
 
-主要技术归类为：procedural canyon terrain、SDF spaceship、raymarching/height-field hybrid、texture-driven fbm terrain、triplanar texture、cubemap reflection、camera path choreography、motion blur buffer、postprocess grading。
+函数 f路径中心(行程X):
+    [1] 返回 1.7 * (2*sin(0.1*行程X) + 3*sin(0.05*行程X) + cos(0.2*行程X))
 
-- GLSL 行数：886
-- GLSL 字节数：24839
-- 主要函数名：`_mapEnv`, `checkCamStill`, `doEnv`, `doShip`, `doSky`, `fbm`, `fbmHI`, `fbmLO`, `getCamCurvature`, `getCamDirection`, `getCamPos`, `getCamRotation`, `getCurvature`, `getMapHeight`, `getPathOffset`, `getShipDirection`, `getShipPos`, `getShipRoll`, `getShipRotation`, `getShipVelocity`, `getTexColor`, `grad`, `gradEnv`, `groundDetail`, `lobe`, `lookat`, `mainImage`, `map`, `mapEnv`, `mapEnvLO`, `pmin`, `polar`, `rand`, `repeatPolarAngle`, `rotx`, `roty`, `rotz`, `sdBox`, `shadowEnv`, `smin`, `tex3D`, `traceBox`, `traceQuad`, `traceShip`, `transpose`
+函数 f查询峡谷低精度(世界点):
+    低频高度 = f地形高度(世界点.x)
+    纹理扰动 = f单层纹理噪声(abs(世界点.xz) * 0.05)
+    局部点 = 世界点
+    局部点.xy += 纹理扰动
+    局部点.z += f路径中心(局部点.x)
+    返回 f分层峡谷截面与地面盒(局部点, 低频高度)
 
-- bufferReads: 0
-- textureSamples: 18
-- loops: 6
-- noiseMentions: 5
-- raymarchMentions: 0
-- sdfMentions: 14
-- lightingMentions: 2
-- derivativeMentions: 5
+函数 f追踪峡谷(射线起点, 射线方向):
+    点 = 射线起点; 路程 = 0
+    [2] 固定循环最多 45 次:
+        距离 = f查询峡谷低精度(点)
+        如果 距离 < 0 或 路程 > 150: 结束循环
+        步长 = f随路程放大的保守步长(距离, 路程)
+        点 += 步长 * 射线方向; 路程 += 步长
+    固定循环 35 次:
+        修正步长 = 0.5 * 距离 * log2(1 + 路程)
+        点 += sign(修正步长) * max(abs(修正步长), 0.001) * 射线方向
+        距离 = f查询峡谷高精度(点)
+    返回 点, 路程, f由最近距离生成的边缘覆盖率()
 
-Pass 结构如下：
+函数 f追踪飞船(射线起点, 射线方向):
+    入点, 出点 = f与旋转包围盒求交()
+    如果 没有正向入点: 返回 未命中
+    点 = 射线起点 + 0.3 * 射线方向
+    [3] 固定循环最多 25 次:
+        距离 = f极坐标重复飞船距离(点)
+        记录最小距离与最近点
+        如果 距离 <= 0 或 离开允许距离: 结束循环
+        点 += max(0.85 * 距离, 0.005) * 射线方向
+    如果 最近距离大于像素导数阈值: 返回 未命中
+    固定执行 3 次正负距离修正
+    返回 f按局部角区材质纹理环境反射与地形阴影着色()
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png | 0:4dfGRr |
-| Buf A | buffer | `buffer_a.glsl` | 2:texture /media/a/0a40562379b63dfb89227e6d172f39fdce9022cba76623f1054a2c83d6c0ba5d.png<br>3:cubemap /media/a/94284d43be78f00eb6b298e6d78656a1b34e2b91b34940d02f1ca8b22310e8a0.png<br>1:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buf B | buffer | `buffer_b.glsl` | 0:buffer /media/previz/buffer00.png | 0:XsXGR8 |
+函数 f写入主缓冲(像素, 时间):
+    行程 = 100 + 10 * (时间 mod 900)
+    相机位置 = f把相机局部锚点放到路径世界()
+    飞船位置 = f把飞船局部锚点放到路径世界()
+    射线 = f由相机朝飞船方向和弯道滚转构造()
+    颜色深度 = f天空背景()
+    颜色深度 = f追踪峡谷(相机位置, 射线)
+    颜色深度 = f按深度测试合成飞船(颜色深度, f追踪飞船())
+    如果主场景均未命中且射线向上: 叠加程序云
+    [4] 底行像素0复制上一帧像素1，像素1写当前前向和帧戳，像素2到4写当前相机矩阵
+    输出 颜色深度或底行状态
 
-核心链路：
+函数 f运动模糊(当前主缓冲, 像素):
+    当前颜色深度 = f读取主缓冲(像素)
+    前帧前向 = f读取底行像素0()
+    当前相机矩阵 = f读取底行像素2到4()
+    偏移 = f把前帧前向变换到当前相机空间()
+    深度权重 = f由当前alpha深度对数压缩()
+    累计 = 当前颜色; 权重和 = 1
+    [5] 固定循环样本号1到9:
+        偏移坐标 = 像素 - 偏移.xy * 深度权重 * 样本号 * fwidth(像素) * 0.35
+        如果坐标仍在屏幕内: 按 1/(样本号+1) 读取并累加主缓冲
+    返回 累计 / 权重和
 
-- 飞船部分：`map` 用极坐标和 `repeatPolarAngle` 重复楔形空间，再用 box/sphere-like SDF 混合出飞碟主体；`traceBox` 先做包围盒求交，`traceShip` 再在盒内少量步进。
-- 飞船材质：`traceShip` 根据局部坐标划分玻璃、黄色条纹、底部和引擎区域，采样 `iChannel2` 做 bump/磨损，采样 cubemap `iChannel3` 做反射。
-- 峡谷部分：`getPathOffset(x)` 控制弯曲路径，`getMapHeight(x)` 控制高度起伏，`mapEnv`/`mapEnvLO` 用纹理 fbm 和 `groundDetail` 扭曲地形，再交给 `doEnv` raymarch。
-- 地面材质：`tex3D(iChannel1, closestPos * 0.15, g)` 做三平面贴图，叠加 sand tint、层纹、阴影和曲率亮化，形成峡谷岩壁/沙地层次。
-- 相机/飞船编排：`g_camT = 100 + mod(iTime,900)*10`，`getCamPos`、`getShipPos`、`getCamDirection` 让相机沿路径追随飞船；`checkCamStill` 在序列中切换固定/驾驶镜头。
-- 天空：`doSky` 在高空平面上采样噪声纹理做云，只有没有命中地形/飞船且 ray 朝上时才绘制。
-- 运动模糊：Buffer A 在底部像素存上一帧/当前帧相机方向和 look-at 矩阵；Buffer B 读取这些数据，把当前图像沿方向差做多次偏移采样；Image pass 再做最终调色、颗粒和 gamma。
+函数 f最终输出(像素):
+    模糊色 = f运动模糊(BufferA, 像素)
+    [6] 输出 f平滑对比噪声颗粒与2.2伽马(模糊色)
+```
 
-### 教学拆解建议
+### 逻辑梳理
 
-- 前端分类应改为 terrain/flythrough/vehicle，而不是 space 或 architecture。
-- 本地预览要确认 Buffer B 的 motion blur 是否生效；静态截图无法完全体现这篇的速度感。
-- 可和 Desert Passage II 对照：两者都是路径 flythrough，但一个重 cubemap 预计算岩洞，一个重实时峡谷+飞船+运动模糊。
+1. Buffer A 的行程轴是世界 `x`；`getPathOffset(x)` 同时把峡谷截面沿 `z` 局部化，并以相反符号放置相机和飞船，使三者沿同一弯曲赛道前进。
+2. 峡谷先由 `mapEnvLO()` 做最多 45 步低频追踪，遇到负距离或累计路程超过 150 停止；随后无条件执行 35 次 `mapEnv()` 细化，没有第二个收敛条件。
+3. `doEnv()` 由像素导数和追踪中记录的最近距离生成边缘覆盖率，再用六次高精度场查询求法线、三平面岩石纹理、曲率和地形软阴影着色。
+4. 飞船先对旋转包围盒的六个面求交，只有正向命中才进入最多 25 步的局部 SDF；三次正负修正后，局部极角、高度和纹理决定玻璃、黄漆、底部、引擎与反射。
+5. Buffer A 的 alpha 是深度，同时底行 0–4 像素被改作跨帧相机状态；自反馈通道只为像素 0 取得上一帧像素 1，不累积整幅颜色。
+6. Buffer B 读取当前 Buffer A 颜色、深度和底行状态，以前后相机方向差做当前帧屏幕回采样，中心读取加循环中的最多 9 次偏移读取后归一化。
+7. Image 只使用 `iChannel1` 的 Buffer B，执行 `smoothstep` 对比、两次哈希颗粒和 2.2 伽马；声明的 `iChannel0` Buffer A 在该 pass 中没有被读取。
 
-### 学习拆解与改写
+### 关键算法
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：地形、山谷、沙漠与自然场景、Bloom、景深、运动模糊、色调映射与风格化后期、多 Pass 管线、反馈 Buffer 与时间累积、SDF 基元、布尔组合与 Raymarching。难度 5，定位：参考样本。
+**1. 路径同步协议。** 本例是[路径函数同步相机与场景局部坐标](../公共逻辑/路径函数同步相机与场景局部坐标.md)的换轴版本：公共骨架以 `z` 为行程，本例以 `x` 为行程并让 `z += getPathOffset(x)` 把峡谷搬回局部截面；`getCamPos()` 与 `getShipPos()` 则写 `z -= getPathOffset(x)`。相机在每 250 行程单位的前 50 单位冻结位置，飞船仍继续取当前行程，因此该段变成固定机位追拍，而不是全场景暂停。
 
-学习说明：
+**2. 低精度穿越加固定高精度修正。** `doEnv()` 的第一阶段最多 45 次调用 `mapEnvLO()`，步长是 `max(0.01*log2(1+15*travelled), dist*(0.9+log2(...)))`，负距离或 150 视距结束。第二阶段固定 35 次调用 `mapEnv()`，按距离正负前后修正但不检查误差是否收敛；`groundDetail()` 在 `mapEnvLO()` 中的返回值保存到死变量 `d`，低精度阶段实际不使用这层细节。
 
-ValleyRace 是一个面向速度感的多 pass 程序场景。它把峡谷地形、UFO SDF、相机追逐路径和 motion blur 拆成主渲染/模糊/后处理三层。相比“单张峡谷图”，它更值得学习的是镜头编排和后处理如何放大飞行速度。
+**3. 包围盒限定的局部飞船 SDF。** `traceBox()` 对六个旋转四边形求交，`doShip()` 无正向入点便退出。局部追踪最多 25 次，步长下限 0.005，命中条件是 `dist<=0`，再固定三次修正；法线需要六次 `map()`。源码把 `g_rayExitDistance` 设为 `max(hitBox.y,2.5)`，因此它不是严格使用包围盒出点，而是至少允许 2.5 单位的追踪距离。
 
-学习要点：
-- 速度感来自路径同步：`getPathOffset` 同时影响峡谷、相机和飞船位置，让追逐镜头、地形弯曲和目标物运动一致。
-- 飞船是局部 SDF：先 `traceBox` 做包围盒求交，再在盒内 `traceShip` 少量步进，避免把全场景都做高精度 SDF。
-- 极坐标重复和局部坐标适合构造 UFO 圆盘、涡轮、黄色条纹和径向部件。
-- 峡谷用纹理 fBM、三平面贴图、层纹和曲率亮边构造，属于路径驱动地形而非通用物理地形。
-- Buffer A 底部像素保存相机方向/矩阵，Buffer B 据此做屏幕空间 motion blur；本地渲染不能裁掉这些数据像素。
+**4. 底行像素状态协议。** 这是[固定纹素结构化反馈状态表](../公共逻辑/固定纹素结构化反馈状态表.md)与全屏颜色/深度共用一张纹理的变体。Buffer A 像素 1 写当前相机前向和 `iFrame mod 100`，像素 0 从自反馈的像素 1 复制前值，像素 2–4 写当前 `lkAtMat` 三列。帧戳比较避免同一帧错误覆盖；任何裁剪底行、缩放中间缓冲或线性过滤状态像素的实现都会破坏这套协议。
 
-练习方向：
-- 第一阶段写 `getPathOffset` 曲线，让地形中心线、相机位置和目标物都读同一个 offset。验证路径同步：地形弯曲、飞船飞行和镜头追随应该像同一个赛道上的三个系统。
-- 第二阶段做局部 UFO：box/capsule/sphere 组合后用极坐标重复生成圆盘细节。先在局部坐标里输出部件 id，再加条纹、玻璃和引擎色。
-- 第三阶段给 UFO 加包围盒预检，只有 ray 进入盒内才做局部 SDF march。小目标在大地形场景里不应拖慢整屏，包围盒求交是实用局部物体优化。
-- 第四阶段给峡谷写低频高度和高频层纹两级 map，先快速接近，再做 detail steps。对比只用高精度 map 和分层 map 的步数、aliasing 和速度感差异。
-- 第五阶段在 Buffer A 底部像素写当前/上一帧相机方向，再在 Buffer B 用方向差做多次偏移采样。调试时要把这些数据像素可视化。
-- 第六阶段分别关闭 motion blur、飞船、峡谷层纹、三平面贴图和后期颗粒，观察速度感来自哪几层。
-- 第七阶段做本地 renderer 约束测试：确认底部数据像素没有被裁剪、缩放或覆盖，否则 motion blur 会读错相机状态。
-- 第八阶段写清它是路径驱动飞行场景，不是通用飞行物理或真实峡谷模拟；核心是路径同步、局部 SDF 物体和后期速度感。
-- 增加路径同步示意。把峡谷中心线、相机位置、飞船位置、目标 look-at 和地形 offset 画在同一张俯视图里，验证所有系统确实共享 `getPathOffset`。
-- 做局部飞船 SDF 部件表。列出圆盘、玻璃、黄色条纹、底部、引擎和反射材质的局部坐标、SDF primitive、material id 与 cubemap/纹理依赖。
-- 做峡谷分层采样图。分别输出低频 `mapEnvLO`、高频 `mapEnv`、groundDetail、triplanar texture、curvature highlight 和 shadow，解释多级地形为何比单一噪声更像高速峡谷。
-- 做 motion blur 数据像素检查器。直接显示 Buffer A 底部存储的当前/上一帧方向、look-at 矩阵和深度 alpha，再展示 Buffer B 的采样偏移向量。
-- 前端学习页建议把它放在“路径 flythrough 场景”而不是普通地形：同步展示 path debug、ship local SDF、terrain layer、motion blur 和 final racing shot。
+**5. 相机方向驱动的屏幕模糊。** Buffer B 用 `prevCamD * transpose(lkAt)` 得到前向差，乘 `log2(1+1000*dot(dif,dif))` 放大，再由当前 alpha 深度的 `log2(1+200*depth)-4` 控制采样跨度。循环固定 9 次、权重为 `1/(i+1)`，越界样本跳过并按实际权重归一化。它没有物体速度，飞船自身运动和遮挡显露只能被相机位移近似。
 
-### 学习拆解与前端展示补充
+**6. 最终显示变换。** Image 对 Buffer B 做逐通道 `smoothstep(0,1)`，加入两个随时间变化的哈希噪声，再执行 `pow(color,1/2.2)`。这一步不读取主缓冲，也没有额外时间历史；颗粒与模糊完全是两个独立层。
 
-- 这篇应作为路径驱动 flythrough 场景。前端要用俯视图同时显示峡谷中心线、相机、飞船、look-at、地形 offset 和当前时间。
-- 飞船局部 SDF 要单独拆：包围盒命中、局部坐标、极坐标重复、圆盘/玻璃/条纹/引擎部件、cubemap 反射和纹理 bump。
-- 峡谷要分层显示：`mapEnvLO`、`mapEnv`、groundDetail、triplanar texture、层纹、曲率亮边、shadow 和最终地形。
-- Motion blur 必须有数据像素检查器：Buffer A 底部像素、当前/上一帧相机方向、look-at 矩阵、深度 alpha、Buffer B 采样偏移。
-- 前端展示建议：做成“ValleyRace 路径竞速场景页”，包含 path 同步图、ship local SDF、terrain layer、motion blur 状态像素、关闭层对照和纹理/cubemap 依赖提示。
+### 难点效果怎样形成
 
+- **赛道一致性层：** 峡谷、相机和飞船共享 `getPathOffset()`，相机方向又由相机点到飞船点计算，所以弯道、目标和追拍方向始终对应。删除峡谷中的路径局部化而保留相机路径后，镜头仍弯行，但岩壁留在直线坐标中，会出现撞墙或偏离谷底。
+- **地形层：** 低频纹理控制大体峡谷，分层 `fract(y/layerSize)`、倾斜和三平面材质制造横向岩层；35 次细化与导数覆盖率补足近景边缘。把 `mapEnv()` 替换成 `mapEnvLO()` 后，大轮廓仍在，但地面掩码、细岩层法线和近景轮廓会变平。
+- **飞船层：** 极坐标切片把少量盒/球混合复制成圆盘，局部角区再分配玻璃、黄条和引擎。关闭 `doShip()` 不影响峡谷追踪，却会失去画面的追逐目标和地面上的飞船暗化。
+- **速度层：** 固定机位段、弯道滚转、前后相机方向差和深度放大的 9 抽头回采样共同产生速度感。删除 Buffer B 循环后仍保留完整清晰主渲染，但峡谷边缘的方向性拖影消失；这也验证它是屏幕空间相机模糊，不是场景时间超采样。
 ## 其他信息
 
 ### 可复用技巧

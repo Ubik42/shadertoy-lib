@@ -21,45 +21,75 @@ deep_status: reviewed_visual_and_code_elephant_sdf_restricted_runtime_issue
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是四 pass 作品。Common 提供 IQ 常见 SDF 工具：smooth min/max、segment、ellipsoid、Bezier 距离、三平面采样、hash、球面采样、camera basis 等。Common 顶部是 MIT 工具代码，但 Buffer A、Buffer B 和 Image 顶部都有更严格的教育展示/不可分发限制，Image 还明确禁止用于训练 AI 模型。
+```text
+引用 公共逻辑::粗代理筛选后的局部高精度距离查询
+引用 公共逻辑::距离场几何与材质载荷同步合并
+函数 f渲染背景层(像素):
+    抖动当前像素并构造固定构图相机射线
+    [1] 最多 110 步追踪地面、灌木、树和叶片；超过上下界或 100 距离停止
+    对阴影/AO 查询额外并入两只简化大象
+    另用最多 100 步追踪远山
+    输出 背景颜色和最近深度
 
-Buffer A 是背景和预累积 pass。它用简化大象 SDF 参与阴影/AO，同时渲染地面、灌木、树、远山和天空。`USE_REPROJECTION` 开启后，Buffer A 在左下角几个像素写入上一帧相机矩阵，再把当前帧世界点重投影到上一帧做 temporal averaging。
+函数 f重投影背景(当前颜色, 当前深度):
+    从上一帧 Buffer A 的前三个像素读取相机矩阵
+    由当前命中点投影到上一帧屏幕
+    [2] 排除状态像素后，以 0.13 当前帧权重混合历史颜色
+    把当前相机矩阵写回前三个像素
+    输出 稳定背景
 
-Image pass 负责高细节前景象。`mapElephant` 和 `mapSmallElephant` 用 ellipsoid、Bezier trunk/tusk、segment legs、ear cut、eye cut 和 smooth union 组合象体。`matInfo` 同时记录鼻子位置、耳朵位置和材质局部参数。着色时按材质 id 分 body、teeth、eyeball，用三平面纹理、ray differentials、AO、软阴影、树叶 dapples、Fresnel/SSS/specular 做近景材质。
+函数 f景深背景(像素, 背景):
+    [3] 遍历 11x11 邻域
+    对每个样本计算 coc=max(0.001,0.005*abs(depth-7)/depth)
+    如果偏移落在该样本 CoC 内: 以 1/coc² 累加
+    输出 景深背景和中心深度
 
-Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深度，围绕当前像素采样 11x11 邻域，根据与 `focus=7.0` 的深度差计算 circle of confusion，只累积落在半径内的样本。
+函数 f渲染前景大象(像素, 景深背景):
+    读取景深背景颜色和深度上限
+    构造主射线及 x/y 相邻射线微分
+    [4] 先与相机定制的 Y 轴包围圆柱求交；不相交则返回背景
+    从 max(4,圆柱近端) 开始，最多 128 步且不超过 min(背景深度,10)
+    每步查询大象详细距离、材质编号和 matInfo
+    命中后计算四点法线、32 步阴影、32 点 AO、ray differential 纹理和光照
+    输出 前景覆盖后的最终画面
 
-### 学习拆解与改写
+函数 f查询详细大象(世界点):
+    [5] 始终计算大象的椭球、Bezier 鼻/牙、分段腿、耳壳与眼部
+    如果进入小象包围球: 再计算小象详细场
+    返回 最近距离、body/teeth/eye 编号和对应局部载荷
+```
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、多 Pass 管线、反馈 Buffer 与时间累积、法线、阴影、AO 与基础光照。难度 5，定位：综合案例。
+### 逻辑梳理
 
-学习说明：
+1. `Common` 只提供 smooth min/max、segment、ellipsoid、Bezier、三平面采样、hash、球面采样和相机基底；三张纹理分别被不同几何/材质路径采样。
+2. `Buffer A` 自反馈渲染背景。主 `map` 包含地面、两组叶片、网格灌木和两棵远树；简化大象不直接成为主命中，只进入 `mapWithElephants`，供阴影和 AO 遮挡。
+3. `Buffer A` 把相机矩阵写进 `(0..2,0)`，每帧把当前世界命中点重投影后按 `mix(old,current,0.13)` 累积。
+4. `Buffer B` 只读取 `Buffer A`，对背景做固定 `focus=7` 的 121 样本 gather；它不读取 Image，也不模糊前景详细大象。
+5. `Image.iChannel3` 读取 `Buffer B` 作为背景与深度上限，再对同一固定相机追加大象细节；详细大象因此保持清晰，而背景已经景深化。
+6. 前景追踪最多 128 步，阈值为 `distance < 0.0001*t`，起点至少为 4，最远为 `min(backgroundDepth,10)`；相机定制包围圆柱只给起点，不启用远端裁剪。
+7. 命中后 `matInfo` 与材质编号驱动 body、teeth、eyeball 分支；最终加太阳盘、gamma、轻微红色偏置和暗角。
 
-一个复杂的 procedural SDF 象群场景。它把作品拆成背景/重投影、前景大象细节和景深 gather 三层，用大量 ellipsoid/Bezier/segment 组合动物形体，再用材质 id、ray differentials 和多种光照项完成写实渲染。
+### 关键算法
 
-学习要点：
-- 这是受限源码的复杂程序角色案例，教学重点是结构分析：`mapElephant/mapSmallElephant` 如何把动物解剖拆成 SDF 部件。
-- 象体由 ellipsoid 躯干、Bezier 鼻子/象牙、segment 四肢、耳朵薄壳和眼部 cut 组合，再用 smooth boolean 保持连续体积。
-- `matInfo` 在 distance 计算时顺带记录鼻子、耳朵和局部材质参数，让着色阶段能做鼻纹、牙齿渐变、眼部等细节。
-- Buffer A 渲染背景、简化象、地形、树和重投影，Image 渲染高细节前景象，Buffer B 再做 11x11 景深 gather。
-- ray differentials、triplanar、AO、软阴影、树叶 dapples、Fresnel/SSS/specular 一起支撑写实材质，但当前本地样张要按运行受限处理。
+**1. 背景层把昂贵角色降级为遮挡代理。** `raycast` 的 110 步只查询自然场景；`calcSoftShadow` 最多 24 步、`calcAO` 8 点才调用 `mapWithElephants`，并使用简化大小象。这样角色能在背景地面留下遮挡关系，却不会让背景主追踪承担完整解剖成本。
 
-练习方向：
-- 第一阶段只做结构阅读，先画一张角色 SDF 拆解图。把躯干、头部、四肢、鼻子、耳朵、象牙、眼睛和皮肤褶皱分别标到 ellipsoid、Bezier tube、segment、thin shell、局部 cut 或程序纹理上。目标是理解复杂动物不是一个巨大的距离函数，而是解剖部件分层组合。
-- 第二阶段重写一个低细节原创动物 silhouette，只用 5 到 8 个基础 SDF 部件和 smooth union。先不要加入皮肤纹理和写实光照，只输出材质 ID 和法线，观察哪些比例特征能让观众认出动物：大体块、头身关系、四肢落点和鼻子/耳朵这类标志性部件。
-- 第三阶段练习局部参数随 distance 返回。比如在鼻子 Bezier 管道上输出沿曲线的 `t` 值，在耳朵薄壳上输出边缘距离，在象牙上输出根部到尖端的渐变；再用这些参数驱动皱褶、颜色、粗糙度或条纹。这个练习能解释为什么复杂角色常在求距阶段顺带携带材质信息。
-- 第四阶段做前景高细节体与背景简化体对比。为同一个动物准备 high/detail 和 low/proxy 两套 SDF，在固定构图下逐项关闭鼻纹、眼部、脚趾、耳缘、远处四肢细节，记录哪些细节对画面识别最重要，哪些可以在背景或重投影 pass 中降级。
-- 第五阶段按 pass 拆工程：Buffer A 负责背景、简化象、地形、树和重投影累积；Image 负责高细节前景主体；Buffer B 负责 11x11 景深 gather。练习时可以用颜色条标出各 pass 的职责，理解大型 Shadertoy 如何避免把所有复杂度塞进 Image pass。
-- 第六阶段做运行排查笔记：单独显示 Buffer A，确认背景和相机矩阵角落写入；绕开 Buffer B，确认前景象能命中；最后恢复 DOF，检查是否因为深度或 CoC 使画面过暗。本文只做教育阅读和结构分析，前端展示应优先链接、缩略图、分层图和源码定位。
+**2. 重投影是带状态像素的时间平均。** 前三 texel 保存 `ca` 三列及 `-dot(axis,ro)`，下一帧由世界点反投影取旧色；第一帧以当前色代替历史。它没有深度一致性检查，固定镜头小幅运动可稳定噪声，快速换镜则会拖影。
 
-- 增加角色解剖 SDF 图。显示躯干 ellipsoid、头、四肢 segment、Bezier 鼻子/象牙、耳朵薄壳、眼部 cut、smooth boolean 和材质 ID。
-- 做 `matInfo` 局部参数面板。显示鼻子曲线 t、耳朵边缘距离、牙齿根尖渐变、局部纹理坐标、body/teeth/eye 材质切换和着色输入。
-- 建多 pass 职责图。Buffer A 背景/简化象/地形/树/重投影、Image 高细节前景象、Buffer B 11x11 DOF gather、左下角相机矩阵状态像素逐层展示。
-- 做运行受限排查视图。列出 Buffer A 是否有背景/深度、Image 前景象是否命中、Buffer B 景深是否冲黑、纹理输入、rights-risk 和本地黑屏状态。
-- 前端展示建议：提供 elephant-anatomy SDF layer viewer、material-info inspector、pass-dependency/reprojection diagram、DOF gather debug strip、thumbnail-first fallback、restricted-license badge 和“受限复杂程序角色结构分析非复用/训练素材”提示。
+**3. Buffer B 是散射半径反向 gather。** 对 121 个邻域样本读取其深度并计算 CoC，只有当前偏移落入样本圆盘才累加，权重为 \(1/coc^2\)。删除此 Pass 后自然背景更锐利，前景大象几何不变；深度接近零时公式存在放大边界。
 
+**4. 包围圆柱先拒绝昂贵前景。** `iCylinderY` 未命中立即返回；命中后把详细 march 起点推到圆柱近端，符合[粗代理筛选后的局部高精度距离查询](../公共逻辑/粗代理筛选后的局部高精度距离查询.md)。源码明确该圆柱只包前半身，依赖当前相机投影遮住背侧，换相机并不保守。
+
+**5. 几何选择与局部载荷同步。** `mapElephant/mapSmallElephant` 返回 `(distance,material)`，并在鼻子、耳朵或牙齿候选获胜时同步更新 `matInfo`；小象代理内的结果也连同 `mi2` 整体替换。这对应[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)。若只更新距离，鼻纹、耳缘或牙齿渐变会落到错误部件。
+
+### 难点效果怎样形成
+
+- **解剖体块**：椭球建立头身，segment/Bezier 建腿、鼻和牙，薄耳壳与眼部负形切出识别特征。删鼻子或耳朵比删皮肤纹理更先破坏“大象”辨识。
+- **尺度分层**：背景自然场、简化遮挡象、前景详细象分开求值。把详细象塞入 Buffer A 的所有阴影/AO 查询会显著放大成本。
+- **皮肤与部件**：ray differentials 驱动三平面纹理，`matInfo` 调整鼻部与耳部，body/teeth/eye 使用不同反射参数。关闭纹理后轮廓仍成立，但皮肤厚重感消失。
+- **林下光照**：软阴影、32 点 AO、解析椭球遮挡与叶片 dapples 共同制造斑驳光。删除 dapples 后材质仍写实，却失去林下环境线索。
+- **摄影层**：背景先重投影再 11×11 景深，前景最后覆盖。若把前景也送进 Buffer B，大象轮廓会按深度一起散焦，改变原作的清晰主体构图。
 ## 其他信息
 
 ### 可复用技巧
@@ -79,7 +109,7 @@ Buffer B 是景深 gather。它从 Buffer A/Image 合成结果读取颜色和深
 
 - 复查日期：2026-07-02
 - 入库理由：高优先级，原因包括旧本地预览受限、多 pass 反馈、Top 200 深读和受限源码风险；静态能力为 `complete`，但历史截图黑屏仍需要重跑。
-- Pass / 输入：Common + Buffer A + Buffer B + Image。Image 读三张 texture 和 Buffer A；Buffer A 读三张 texture 并 self-feedback；Buffer B 读 Buffer A 做景深 gather。未发现 mesh/model 资源。
+- Pass / 输入：Common + Buffer A + Buffer B + Image。Image 的通道 0..2 读三张 texture、通道 3 读 Buffer B；Buffer A 的通道 0 self-feedback、通道 1..3 读三张 texture；Buffer B 的通道 0 读 Buffer A 做景深 gather。未发现 mesh/model 资源。
 - 源码确认：Buffer A 用简化象、地形、树、远山和天空构成背景，并在左下角写相机矩阵做重投影累积；Image 用 `mapElephant` / `mapSmallElephant` 组合 ellipsoid、Bezier trunk/tusk、segment legs、耳朵薄壳和眼部 cut；Buffer B 以 `focus=7.0` 和 11x11 gather 计算景深。
 - 复用边界：这条只作为教育阅读、链接引用和结构分析；知识库可以记录“复杂角色 SDF 拆层、重投影、DOF gather”这些架构经验，但不抽取原源码作为训练或可复用片段。
 - 教学补充：重渲染时分别查看 Buffer A、Image、Buffer B，先确认 Buffer A 是否有背景/深度，再看 Image 前景象是否命中，最后看景深 pass 是否把画面冲黑。

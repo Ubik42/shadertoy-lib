@@ -25,66 +25,81 @@ Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构初判为 multi-buffer feedback renderer，复杂度为 high。
+```text
+引用 公共逻辑::昂贵场查询的预计算加速层
+函数 f更新状态BufferA(像素):
+    前两帧初始化固定数据、行星/飞行器/游戏状态和地址表
+    读取键盘、上一帧 A、地形 B 与主画面 D
+    [1] 推进行星 Kepler 状态、起点选择/转场/运行状态、相机和自动曝光
+    按时间加速选择最多 100 个子帧；每子帧推进飞行器动力学
+    更新 sphere-map 基准、场景对象排序、消息/成就和调试图
+    把状态写回固定地址区域
 
-主要技术归类为：procedural-noise-fbm: procedural noise / fbm；fractal-iteration: fractal iteration / folding；volumetric-rendering: volumetric rendering；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；temporal-feedback: temporal feedback / accumulation；simulation: simulation / iterative state；postprocess: postprocess / screen filter；texture-sampling: texture / media sampling；interaction-state: keyboard / VR / shader state machine。
+函数 f构建地形BufferB(像素):
+    读取 A 中状态与上一帧 B
+    根据像素地址选择相机/航点采样、主地形页、阴影页、地图或文字区
+    [2] 把像素映射到球面位置并计算程序地形高度、法线、区域编号或 AO
+    稳定页未到重建帧时保留上一帧
+    输出 地形缓存与辅助数据
 
-- GLSL 行数：11456
-- GLSL 字节数：408937
-- 主要函数名：`B2bearing`, `Linfinity`, `NDF`, `NDFdisk`, `NDFintegral`, `NDFphase`, `aaa_box`, `aaa_cov`, `aaa_disk`, `aaa_hline`, `aaa_interval`, `aaa_interval2`, `aaa_line`, `aaa_rect`, `aaa_ring`, `aaa_step`, `aaa_step2`, `aaa_stipple`, `aaa_stipple2`, `aaa_vline`, `abs_d`, `ac_addr`, `ac_airmass_layer_a`, `ac_cvt_layer_shape`, `ac_eddington_lambda`, `ac_store`, `ac_tau50`, `ac_tau50_params`, `ac_transmittance`, `ac_transmittance_finite`, `ad_pace`, `ad_store`, `am_store`, `ap_store`, `arc_distance`, `asin2_d`, `asin_d`, `atan2_d`, `atan_d`, `atanh_d`, `atm_airmass_correction`, `atm_airmass_to_light`, `atm_box_skylight`, `atm_chapman50_h`, `atm_cloudbeta_d`, `atm_cloudnoise1`, `atm_cloudnoise1_d`, `atm_cloudnoise1_offs`
+函数 f构建大气BufferC(像素):
+    读取 A 状态、B 地形、上一帧 C 和三维噪声纹理
+    按屏幕区域选择视线散射、海面反射、天空光或对象光照样本
+    [3] 最多 90 步积分大气/云透射和入射光
+    如果走完整区间或云光学厚度达到 12: 停止
+    不需更新的天空光区域复制上一帧 C
+    输出 散射、云透射、天空光和对象采样缓存
 
-- bufferReads: 47
-- textureSamples: 39
-- loops: 38
-- noiseMentions: 30
-- raymarchMentions: 0
-- sdfMentions: 0
-- lightingMentions: 53
-- derivativeMentions: 43
+函数 f渲染BufferD(像素):
+    读取 A 状态、B 地形和 C 大气缓存
+    构造普通或 VR 射线
+    [4] 最多 450 步查询 B 中球面地形；命中、越过区间或二次水面射线超限时停止
+    解析遍历最多 40 个场景 primitive 并选最近命中
+    [5] 用 C 的散射/天空光及 B 的地形/阴影着色陆地、海面、水下、对象、星空和太阳
+    写主画面，并在保留行/列写太阳可见性和文字比例
 
-Pass 结构如下：
+函数 f输出Image(像素):
+    读取 A 状态、D 主画面和蓝噪声纹理
+    [6] 聚合 10 个 mip glare、4 个 lens ghost、曝光、暗视觉、tone map 和色域映射
+    叠加 HMD、地图、控制台、文字及调试图
+    做量化抖动并输出普通或 VR 画面
+```
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 2:texture /media/a/08b42b43ae9d3c0605da11d0eac86618ea888e62cdd9518ee8b9097488b31560.png<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer03.png<br>3:texture /media/a/cb49c003b454385aa9975733aff4571c62182ccdda480aaba9a8d250014f00ec.png | 0:4dfGRr |
-| Common | common | `common.glsl` | - | - |
-| Buffer A | buffer | `buffer_a.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer03.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 3:keyboard /presets/tex00.jpg<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer03.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 3:volume /media/a/aea6b99da1d53055107966b59ac5444fc8bc7b3ce2d0bbb6a4a3cbae1d97f3aa.bin<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 3:volume /media/a/aea6b99da1d53055107966b59ac5444fc8bc7b3ce2d0bbb6a4a3cbae1d97f3aa.bin<br>0:buffer /media/previz/buffer00.png<br>1:buffer /media/previz/buffer01.png<br>2:buffer /media/previz/buffer02.png | 0:XdfGR8 |
+### 逻辑梳理
 
-### 学习拆解与改写
+1. `Common` 定义固定 RGBA 内存图：A 保存 `GameState/VehicleState/PlanetState/SphereMap/AtmContext` 等，B/D 还保留底部或顶部数据条；所有 Pass 通过地址协议解释 texel。
+2. `Buffer A` 是自反馈模拟层，同时读取 B 的地形样本和 D 的曝光/VR 信息。阶段从初始化、地点选择、镜头转场进入运行；F1..F4 可把时间加速到 10/100/1000/10000 倍。
+3. 飞行器每帧先按时间加速拆为最多 100 个子帧，内部 `vs_pace_halfstep` 又把流体/刚体步长限制到 4..32 次，之后写回位置、速度、姿态、控制面、热环境和相机。
+4. `Buffer B` 是球面地形缓存与数据加工层：主 elevation/normal 页按 `SphereMap.age` 仅在需要时重建，阴影页按光向、分辨率和周期标志更新，其余帧直接保留历史。
+5. `Buffer C` 把屏幕分成低分辨率视线散射、反射、地形天空光和最右对象采样带；质量等级 4 对应 `ATM_SCATTER_MAX_ITER=90`、云 cutoff 12。
+6. `Buffer D` 才生成主图：地形来自 B 的查表，空气透射/入射光来自 C，场景对象来自 A 展开的最多 40 个解析 primitive；海面命中还可能反射或进入水下二次段。
+7. `Image` 读取 D 做摄影后期和 HUD；`mainVR` 只改变射线/HMD 坐标构造，仍复用同一状态、地形、大气和主着色协议。
+8. 四个 Buffer 的上一帧依赖不同：A/B/C 自反馈，D 无自反馈；Image 的 iChannel2 是普通纹理、iChannel3 是抖动纹理，C/D 的 iChannel3 是三维噪声资源。
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：星空、星云、行星与宇宙尺度、云、雾、烟与体积积分、Shader 内应用、小游戏、GUI 与文字系统、多 Pass 管线、反馈 Buffer 与时间累积、地形、山谷、沙漠与自然场景。难度 5，定位：综合案例。
+### 关键算法
 
-学习说明：
+**1. Buffer A 把模拟状态当显式内存布局。** `memload/memstore` 只在指定 texel 地址读写结构字段，`pace_game` 在初始化、地点选择、转场和运行阶段确定性更新。`load_or_init` 中 `GS.stage == GS_STAGE_STORE;` 是无副作用比较而非赋值，但前两帧的 `*_load_or_init` 与 `store_const_data` 仍承担初始化；这是实现与意图冲突的真实死表达式。
 
-Space Glider 2020 VR 是一个把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。Common 定义飞行器、行星、轨道、大气和地形数据结构；Buffer A 维护飞行/输入/状态逻辑；后续 buffer 缓存地形、大气和云层采样；Image pass 合成地形、海面、天体、座舱、夜视和 VR 视角。它适合作为“复杂 shader 工程组织 / 行星飞行模拟 / 多 buffer 状态系统”的高阶案例。
+**2. Buffer B 将昂贵程序地形变成局部球面页。** `SphereMap` 把屏幕地址反解为球面方向和 LOD，缓存高度、法线、zone 与阴影；相机/光向稳定时直接复制旧页。它符合[昂贵场查询的预计算加速层](../公共逻辑/昂贵场查询的预计算加速层.md)：输入是程序地形与当前局部球域，输出是 D 可重复查询的地形/阴影页，边界是相机基准、分辨率或太阳方向变化后必须重建。
 
-学习要点：
-- `VehicleState`、`PlanetState`、Kepler 轨道、大气和地形结构体是大型 shader 工程可维护性的核心。
-- Buffer A 维护飞行器、输入和状态机，后续 buffer 缓存地形、大气与云层，Image/HMD 只负责最终呈现。
-- 体积噪声和大气采样是行星渲染的资源层，不能把整个工程简化成普通云/地形 shader。
-- VR、座舱、夜视和文字 overlay 属于最终渲染层，应和底层模拟状态分开阅读。
+**3. Buffer C 预计算的是多种光输运查询，不是单张云图。** `atm_compute_scatter` 自适应限制步长，累计 `T` 与 `I`，最多 90 次；走完整大气区间或云光学厚度 `CT50s>=12` 停止。低分辨率视线散射还把深度对数打包供 D 双边采样，对象带则按对象位置预计算散射与三方向天空光。
 
-练习方向：
-- 第一阶段画 pass 架构图。把 Common、Buffer A、Buffer B、Buffer C、Buffer D、Image 和 mainVR/HMD 路径画成数据流，标清状态、地形、大气、主渲染、后期、文字 overlay 和 VR 入口的职责。
-- 第二阶段只读 Buffer A 的模拟层。追 `VehicleState`、起点选择、键盘输入、地图/调试模式、Kepler/轨道推进和状态写回，先理解这个 shader 如何把持久状态塞进固定地址 buffer。
-- 第三阶段只读地形/大气缓存层。分别标出 terrain elevation、cloud/atmosphere sample、transmittance、skylight、terrain/object atmosphere sample 的生成和消费关系，避免把 volume 噪声误认为单纯云贴图。
-- 第四阶段进入最终渲染层。对比普通 Image 输出、VR/HMD 输出、座舱、夜视、文字 overlay 和调试 buffer 显示路径，记录哪些是底层模拟，哪些只是最终显示模式。
-- 第五阶段做一个小型状态 buffer 原型。保存位置、速度、姿态、当前模式和时间戳，由渲染 pass 读取显示一个简化飞行器；这个原型能把大型工程里的状态机思想抽出来练习。
-- 最后写清预览边界：默认单帧不能代表起飞点选择、自由飞行、地图模式、键盘控制和 VR 体验。它是大型 Shadertoy 工程架构案例，不是普通行星背景或云层 shader。
+**4. 地形追踪消费缓存但仍有明确停止条件。** D 的 `scene_raycast_terrain` 最多 450 次 `trn_sample_baserel`，按安全坡度和最小推进量前进；符号跨越后线性插值命中，离开球面区间返回 `SCN_ZFAR`。水下射线穿出水面后更新方向并继续，二次段超过约 12 km 也停止。
 
-### 学习拆解与前端展示补充
+**5. 主着色组合解析对象与缓存介质。** 对象循环上限由 A 写入的 primitive 数决定，最多 40；地形/海洋读取 B 的细化法线与阴影，天空、有限/无限视线散射和对象 skylight 读取 C。移除 C 并只保留解析太阳会让几何仍可见，但地平线、云、大气透视和对象环境光全部失配。
 
-- 这篇应作为大型 Shadertoy 工程架构案例。前端要先给 Common、Buffer A、Buffer B、Buffer C、Buffer D、Image、mainVR/HMD 的数据流图，而不是从某个云层或行星截图开始。
-- 状态层要单独展示：`VehicleState`、`PlanetState`、Kepler 轨道、起点选择、键盘输入、地图/调试模式、状态写回地址。Buffer A 是 simulation/update layer，不是渲染 pass。
-- 地形/大气缓存层要分清：terrain elevation、cloud/atmosphere sample、transmittance、skylight、terrain/object atmosphere sample 的生成和消费关系。体积噪声是资源层，不是单纯云贴图。
-- 最终渲染层要对照普通 Image、VR/HMD、座舱、夜视、文字 overlay 和调试 buffer 显示。前端应标注默认单帧不能代表起飞点选择、转移序列、自由飞行和 VR 体验。
-- 前端展示建议：做成“Space Glider 大型工程拆解页”，包含 pass 架构图、状态 buffer 原型、地形/大气缓存、最终渲染路径、VR/HMD 输出、交互预览边界和体积资源状态。
+**6. Image 是显示系统而非场景生成器。** `post_get_image` 最多读取 D 的 10 个 mip 并加 4 个 lens lookup，之后叠加 HMD/地图/文字、暗视觉、shot noise、动态 gamma、色域和量化抖动。关闭 overlay 不影响飞行模拟；关闭曝光和 glare 则直接改变昼夜与太阳观感。
 
+### 难点效果怎样形成
+
+- **模拟层**：Kepler 行星、局部/轨道坐标转换、飞控和流体环境共同决定飞行器状态。删去子步进后高时间加速与高速大气段会先失稳。
+- **行星尺度层**：局部 `SphereMap` 基准避免直接在巨大世界坐标上反复求地形。绕过 B 现场求所有噪声，结果可相似但每条主射线和阴影都会重复付费。
+- **大气层**：C 分离视线散射、反射、天空光和对象样本。只保留雾颜色会丢失太阳方向、云透射和有限/无限光程差异。
+- **地表/海洋层**：D 将缓存地形、解析 runway/object、海面微法线、水下吸收与大气透视合成。禁用海洋分支后陆地和飞行仍工作，但低空/入水状态缺少核心反馈。
+- **仪表与视觉适应层**：HMD、夜视、地图、自动曝光、rod vision、glare 和抖动让它成为可操作模拟器。删 HUD 不伤底图，删自动曝光则从日照到夜侧时会出现不可读亮度跨度。
+- **VR 层**：`mainVR` 重建眼内方向和 HMD frame，而不是另写一套世界渲染。用普通 `mainImage` 代替仍能看场景，但头显投影、裁剪和 overlay 对齐会错误。
 ## 其他信息
 
 ### 可复用技巧

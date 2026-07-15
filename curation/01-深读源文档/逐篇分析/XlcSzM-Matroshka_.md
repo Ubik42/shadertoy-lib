@@ -25,54 +25,95 @@ Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。`M
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-代码结构初判为 single image pass，复杂度为 high。
+```text
+引用 公共逻辑::规则网格DDA与体素边界遍历
+引用 公共逻辑::单元边界约束的距离场步进
+引用 公共逻辑::距离场几何与材质载荷同步合并
 
-主要技术归类为：raymarching: raymarching / sphere tracing；sdf-distance-field: SDF / distance field；procedural-noise-fbm: procedural noise / fbm；lighting-materials: lighting / material shading；path-ray-tracing: path tracing / ray tracing；postprocess: postprocess / screen filter；audio-reactive: audio / sound reactive。
+函数 f封闭套娃距离(局部点):
+    头 = f缩放球距离(局部点-(0,2.4,0), (0.9,0.8,0.9), 0.7)
+    身 = f缩放球距离(局部点-(0,1,0), (0.95,1.48,0.95), 0.9)
+    距离 = f平滑并集(头, 身, 0.4)
+    距离 = f平滑交集(距离, y>=0半空间, 0.05)
+    [1] 加入细横纹和开合凹槽后返回距离
 
-- GLSL 行数：1160
-- GLSL 字节数：37065
-- 主要函数名：`CameraSetup`, `Eyes`, `Face`, `Flower`, `GetStoneTiles`, `Ground`, `GroundAO`, `GroundMat`, `GroundNormal`, `Hair`, `Kremlin`, `L2`, `Leaf`, `MatroshkaBottom`, `MatroshkaDist`, `MatroshkaMat`, `MatroshkaNormal`, `MatroshkaTex`, `MatroshkaTop`, `Mouth`, `N1`, `N2`, `N21`, `N31`, `Noise`, `NoiseTex`, `PointFlower`, `PolarCoords`, `RoseTex`, `RotY`, `RotZ`, `Scarf`, `SpiralCoords`, `SplitMatroshkaAO`, `SplitMatroshkaDist`, `TowerMask`, `X2`, `background`, `circ`, `mainImage`, `remap01`, `render`, `sSph`, `sdCappedCylinder`, `sdSphere`, `smax`, `smin`, `square`
+函数 f分裂套娃查询(世界点, 开合距离, 内娃缩放):
+    内娃记录 = (f封闭套娃距离(世界点*缩放)/缩放, 内娃, 外表面)
+    下壳 = f切去上部并挖空下壳(世界点+(0,开合距离,0))
+    上壳 = f切去下部并挖空上壳(世界点-(0,开合距离,0))
+    [2] 按最近距离同步返回距离、内娃/上壳/下壳标志与内外表面混合量
 
-- bufferReads: 0
-- textureSamples: 0
-- loops: 6
-- noiseMentions: 5
-- raymarchMentions: 5
-- sdfMentions: 5
-- lightingMentions: 26
-- derivativeMentions: 1
+函数 f行进队列套娃(射线):
+    行进距离 = 0.1
+    最多循环 150 次:
+        世界点 = 射线起点 + 行进距离 * 射线方向
+        重复点, 格编号, 半格尺寸 = f按(5,10,5)重复(世界点 - 时间前移)
+        对重复点施加弹跳、摇摆和格编号缩放
+        套娃距离 = f封闭套娃距离(重复点*缩放)/缩放
+        到格边距离 = f当前重复格最近出射边界(重复点, 射线方向) + 0.01
+        [3] 步长 = min(套娃距离, 到格边距离)
+        行进距离 += 步长
+        如果 步长 < 0.002 或 行进距离 > 100 或 射线已越过上下场景界: 结束
+    如果命中: 返回套娃距离、格内点、缩放和格种子
+    如果未命中且射线向下: 从解析地平面距离开始，最多 150 步追踪石板地面
 
-Pass 结构如下：
+函数 f行进分裂套娃(射线):
+    时间相位 = fract(iTime*0.4)
+    开合距离 = (1-(1-时间相位)^2)*3.5
+    内娃缩放 = mix(1.2,1,时间相位)
+    [4] 最多循环 150 次调用 f分裂套娃查询，命中误差0.002，最远100
+    命中后保存内娃/外壳、开合距离、局部点、种子和内外表面权重
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 0:musicstream https://soundcloud.com/officialskorge/skorge-tetris-theme | 0:4dfGRr |
+函数 f套娃着色(命中记录, 屏幕坐标):
+    表面UV = (0.5-atan(x,z)/(2PI), y/2.96)
+    法线 = f封闭套娃中心差分法线(局部点)
+    主色和副色 = f由种子哈希生成()
+    [5] 依次合成围巾、藤蔓、叶、花、脸、眼、头发和嘴的程序贴花
+    加入漫反射、菲涅耳背景反射、镜面、凹槽遮罩和开壳内部AO
+    返回颜色
 
-### 学习拆解与改写
+函数 f主图像(像素坐标):
+    由鼠标设置环绕相机，未输入时使用默认鼠标位置
+    [6] 按269秒时间表选择队列模式或分裂独奏模式
+    背景 = f程序天空与克里姆林宫剪影(相机射线)
+    命中 = 队列模式 ? f行进队列套娃() : f行进分裂套娃()
+    命中地面则 f石板材质()，命中套娃则 f套娃着色()，否则使用背景
+    乘屏幕暗角并输出
+```
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：SDF 基元、布尔组合与 Raymarching、音频、鼠标、键盘与交互控制、风格化插画、海报、笔触与非真实感渲染。难度 5，定位：参考样本。
+### 逻辑梳理
 
-学习说明：
+1. 这是单 Image pass；`shader.json` 虽把 SoundCloud `musicstream` 绑定到 `iChannel0`，源码完全没有 `iChannel` 或纹理采样，画面只按 `iTime` 预设节拍运行，并非音频频谱驱动。
+2. `mainImage` 用鼠标控制绕 y 轴的观察角和相机高度，随后按 269 秒循环中的五段时间窗切换 `SOLO`。非独奏模式显示向前行进、弹跳和摇摆的重复套娃队列，独奏模式展示上下壳打开和内部新娃。
+3. 队列模式把世界点沿时间移动后折叠进 `(5,10,5)` 规则格，格编号同时控制尺寸和花纹种子；每次 sphere-tracing 步长还被当前格的最近边界截断，避免跨格漏掉尺寸不同的相邻套娃。
+4. 若队列未命中且射线向下，代码先解析跳到 `y=0.08` 附近，再追踪程序石板；地面着色使用中心差分法线、两组噪声、5 次 AO 和按当前格套娃局部点绘制的假投影。
+5. 独奏模式的距离记录同时比较内部封闭娃、上壳与下壳，并携带壳方向、内外表面混合量、开合距离、缩放和种子，供内部颜色、AO 和淡出使用。
+6. 命中点经方位角和高度映射到表面 UV；所有脸、眼、头发、围巾、叶片、花纹和 Kremlin 都是解析二维图案，没有外部贴图。最后只做简单暗角，没有多 pass、反馈或后处理纹理。
+7. 未命中时 `de` 结构只有 `m=-1` 被初始化，`render` 内部仍会读取未初始化的 `o.rd/o.d` 计算一遍背景混合；`mainImage` 随后因 `info.w==-1` 强制改用已算好的 `bg`，所以最终背景路径规避了该值，但这仍是源码中的未定义中间计算。`vec3 P=p` 和 `RoseTex` 的 `uv2` 是死变量。
 
-Matroshka! 是一个复杂程序化俄罗斯套娃 SDF 角色/物件 shader。`MatroshkaDist`、`MatroshkaTop`、`MatroshkaBottom` 和 `SplitMatroshkaDist` 用 sphere、capped cylinder、smooth min/max 构造外壳、上下分离和内部小套娃；`Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin` 负责全部程序贴花和民俗装饰。它适合学习复杂对象程序建模与程序贴花。
+### 关键算法
 
-学习要点：
-- `MatroshkaDist/Top/Bottom/SplitMatroshkaDist` 将外壳、上下分离和内部小套娃拆成可维护的几何层。
-- sphere、capped cylinder 与 smooth min/max 适合处理套娃圆润轮廓、分离边界和凹槽。
-- `Face/Eyes/Hair/Scarf/Flower/RoseTex/Kremlin` 等程序贴花负责民俗装饰，不依赖外部贴图。
-- 音乐节奏通过固定时间缩放贴合原曲，不等于可泛化 FFT 音频响应；复用时先拆几何和贴花。
+**1. 封闭壳体用平滑布尔建立可开合母形。** `MatroshkaDist` 平滑合并头身，和 `-p.y` 平滑取最大以压平底部，再按归一化高度加入 `sin(y*100)*0.001` 细纹及约 `y=0.4` 的接缝。`MatroshkaTop/Bottom` 从同一母形切半、挖空，Bottom 另并入圆柱口沿，因此闭合轮廓与开壳轮廓共享同一参数基础。
 
-练习方向：
-- 第一阶段实现圆润外壳。只写 `MatroshkaTop` 和 `MatroshkaBottom`，用 sphere、capped cylinder、smooth min/max 构造外形，并输出上下半身距离和合并结果。
-- 第二阶段加入分离结构。实现 `SplitMatroshkaDist`，调试上下分离边界、凹槽、开合遮罩和内部小套娃层级，对比硬切割与 smooth 过渡。
-- 第三阶段建立局部表面坐标。把命中点转换到套娃表面坐标，显示极角、高度、左右镜像和局部 mask，为脸、围巾、花纹和建筑装饰提供统一坐标。
-- 第四阶段逐层打开程序贴花。分别开启 `Face`、`Eyes`、`Hair`、`Scarf`、`Flower/RoseTex`、`Kremlin`，观察装饰层如何叠加、遮挡和共享局部坐标。
-- 第五阶段拆材质层。单独调外壳颜色、边缘 AO、内部遮蔽、花纹颜色和高光，确认贴花负责图案，材质负责体积感和读图性。
-- 第六阶段处理内外层级。打开内部小套娃和上下开合动画，检查遮挡、法线、材质和 AO 是否让“套娃里还有套娃”的层级成立。
-- 第七阶段区分时间同步与音频响应。将 `iTime*.96` 的节奏同步与真正 FFT 音频响应区分开：它是按时间贴合原曲的演出节奏，不是从音频纹理采样驱动画面。
-- 第八阶段写阅读策略。按几何层、贴花层、材质层、演出节奏分段阅读；复杂角色/物件完全程序建模时，应从结构入口读起，而不是从 `mainImage` 线性硬读。
+**2. 分裂查询把几何身份和内外权重一起返回。** `SplitMatroshkaDist` 每次调用包含 3 次 `MatroshkaDist`：内部娃一次，上壳和下壳各一次；随后按[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)选择 `(distance, shellSign, transition)`。独奏主追踪最坏 150 步，即最多 450 次母形距离查询，还未计命中后的法线和 AO。
+
+**3. 格边截断是 sphere tracing 与规则格遍历的混合。** 代码由重复局部点 `q.p`、半格 `q.h` 和射线方向解析三个轴的出格距离，取最小值加 `0.01`，再与套娃距离取小，直接对应[单元边界约束的距离场步进](../公共逻辑/单元边界约束的距离场步进.md)。它也与[规则网格DDA与体素边界遍历](../公共逻辑/规则网格DDA与体素边界遍历.md)共享“推进到最近格面”的骨架，但没有维护持久 `tNext/deltaT`，而是每次 SDF 查询后重算当前格边界。删去边界截断会在不同尺寸和倾斜格之间越步产生缺口；源码注释给出的可验证替代是把套娃步长乘 `0.6`，画面更稳但追踪更慢。
+
+**4. 两种模式有不同停止和成本。** 队列套娃最多 150 步，遇 `dS<0.002`、`dO>100`、向上超过局部 y=6.5 或向下低于地面就停；未命中后地面还可能再走 150 步。独奏每步算内娃和两片壳，以 `m.x<0.002` 或 `dO>100` 停。地面先做解析平面跳转，因此不会从相机处浪费空程。
+
+**5. 程序贴花完全由命中载荷驱动。** `MatroshkaMat` 从局部点生成圆柱 UV，以 seed 生成主/副色，再按 alpha 顺序合成 `Scarf`、`RoseTex` 和 `Face`；这些子层继续生成眼、头发、嘴、花、叶和螺旋藤。删除全部贴花、仅保留 `mainCol` 后，套娃几何、开合和光照仍成立，但民俗识别和每格随机个性消失，证明纹理层与壳体层解耦。
+
+**6. 269 秒时间表只选择演出段落。** `SOLO` 是五个平滑窗口之和；队列位移用 `iTime*0.96` 人工贴合节拍，独奏开合用 `fract(iTime*0.4)`，音乐纹理从未读取。移除 `musicstream` 绑定不会改变任何像素；把 `SOLO` 固定为 0 会保留队列和地面，但完全失去开壳、内娃和换色段落。
+
+### 难点效果怎样形成
+
+- **无缝重复队列。** 世界空间先随时间平移，再折叠到规则格；格编号决定 0.8 到 1.8 的缩放，统一摇摆矩阵和弹跳让队列有节拍。格边截断保证当前格的距离估计不会跨过下一格，缺少它时缝隙最先出现在倾斜大娃旁。
+- **“套娃里还有套娃”的读感。** 上下壳分别平移，内部娃随相位从 1.2 缩回 1.0；内外表面 transition 改成米白内部材质，5 次 `SplitMatroshkaAO` 加深壳内，再按开合程度淡出外壳。只保留几何开合、不做内部材质与 AO 时，画面更像两个实心零件分开。
+- **法线是有意的近似。** `MatroshkaNormal` 对封闭母形做 x/y/z 六次中心差分，即使独奏命中的是切开的壳内壁也没有对 `SplitMatroshkaDist` 求梯度；轮廓稳定但切口和内壁法线并非严格对应实际距离。`SplitMatroshkaAO` 才使用分裂场补充内部层次。
+- **石板地面连接队列与镜头。** `Ground` 用扭曲网格、每格随机高度和正弦细节造表面，`GroundMat` 再用当前套娃格内点画两个廉价阴影。删除地面仍能看见套娃和背景，但脚底接触、速度参照和前后空间会明显减弱。
+- **二维装饰建立物件身份。** 几何只提供圆润壳体，Face/Scarf/RoseTex 通过统一方位角-高度 UV 叠出脸、花和围巾，Kremlin 只在背景方向域中出现。固定 seed 会保留全部细节却让队列重复感暴露，说明随机载荷负责实例差异。
 
 ## 其他信息
 

@@ -20,6 +20,77 @@ deep_status: reviewed_visual_and_code
 
 ## 代码理解与教学拆解
 
+### 整体流程伪代码
+
+```text
+引用 公共逻辑::距离场几何与材质载荷同步合并
+函数 f不透明场查询(世界点):
+    当前记录 = f土块减圆角水坑距离(世界点, 材质=地面)
+    [1] 当前记录 = f按距离同步合并(当前记录, 水下底面、草层、树干、树冠、石头的距离与材质编号)
+    返回 当前记录
+函数 f渲染BufferA(像素坐标):
+    全局水体时间 = 时间; 相机 = f绕场景旋转并响应鼠标(时间, 鼠标)
+    射线 = f相机射线(像素坐标, 相机)
+    [2] 命中 = f不透明球面追踪(射线, 起距=1, 最大距离=20, 最大步数=120, 命中阈值=0.0001*行进距离)
+    如果 命中: 法线 = f四面体差分(f不透明场查询, 查询次数=4); 遮蔽 = f五点AO(); 阴影 = f最多22步软阴影(); 颜色 = f按材质编号着色()
+    否则: 颜色 = f天空颜色(射线方向); 不透明深度 = 极大值
+    [3] 颜色 = f水体二次求交并后混合(射线, 不透明深度, 颜色, 最大步数=70)
+    输出 BufferA = (颜色.rgb, 不透明命中距离或天空alpha)
+函数 f渲染BufferB(像素坐标, 当前BufferA, 上一帧BufferB):
+    上一帧值 = f采样(上一帧BufferB, 像素坐标)
+    Bloom = 0
+    对 LOD 2,3,4,5,6:
+        [4] Bloom += f六乘六高斯阈值卷积(BufferA, 对应图集偏移, LOD)
+    输出 BufferB = f线性插值(上一帧值, Bloom, 0.2)
+函数 f最终图像(像素坐标, BufferA, BufferB):
+    主颜色 = f采样(BufferA, 像素坐标)
+    [5] Bloom = f从BufferB五个图集区块各采样一次并按LOD增权()
+    输出 = fACES色调映射(主颜色 + 0.3*Bloom)
+```
+
+### 逻辑梳理
+
+1. Common 不产生纹理，而是向 Buffer A、Buffer B 和 Image 注入同一组常量与函数；真正的数据流是 Buffer A 主图、Buffer B 自反馈 bloom、Image 合成。
+2. `map` 用 `(distance, materialId)` 记录土块、水坑底、草、树干、树冠和石头；圆角差集塑造水坑，极坐标重复只用于树根与三瓣树冠。
+3. Buffer A 的相机绕原点转动并受鼠标控制；计算出的 `rdx/rdy` 传给 `render` 但从未使用，主射线最多 120 步后按材质 ID 着色。
+4. 命中后固定 4 次场查询求法线、5 次求 AO，太阳软阴影最多 22 次；不透明颜色与深度先完成，再进入独立水体链路。
+5. `applyWaterVolume` 最多 70 步查 `mapWaterVolume`，遇到水面、越过不透明深度、超过 20 或耗尽预算即停止，然后以蓝色、Fresnel、阴影和高光后混合；它没有真正累计体积厚度。
+6. Buffer B 的 `iChannel1` 是当前 Buffer A，`iChannel0` 是上一帧自身；五个 LOD 每个固定做 6×6 次主图采样，共 180 次，再以 0.2 混合到历史值。
+7. Image 每像素读取一次 Buffer A 和五次 Buffer B 图集，按 LOD 增强 bloom 后做 ACES 矩阵/曲线和 gamma，输出不保留 Buffer A 的深度 alpha。
+
+### 关键算法
+
+**1. 距离与材质编号同步获胜。** 复用[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)。`opMin(v,m)` 只有在候选距离更小时才把 `res` 整体替换为 `(v,m)`；地面、水下底面、草、木、叶和石头因此能在命中后稳定进入 `calcColor`。水下分支用 `underWater=max(res.x,waterCavity-0.03)` 与 `res.x+0.0001` 的偏置比较，故意让水坑底材质覆盖接近的土块表面；果实函数始终返回 `1e10`，是当前无贡献分支。
+
+**2. 不透明主 marcher 及命中后成本。** `castRay` 从 1 开始，最多 120 轮调用 `map`；`abs(h.x)<0.0001*t` 立即返回，循环条件 `t<20` 是距离停止条件。命中判定在 `render` 又放宽为 `res.y<0.002`。之后法线固定 4 次 `map`、AO 固定 5 次、阴影最多 22 次，因此一个命中像素最坏是 `120+4+5+22=151` 次不透明场查询；水体阶段还会额外调用一次 `map(pos)` 估计邻近表面。
+
+**3. 水体是二次表面查询，不是体积积分。** `applyWaterVolume` 从 `t=1` 最多推进 70 次 `mapWaterVolume`，以 `t+=h` 行进；命中阈值为 `abs(h)<0.0001*t`，另在即将越过不透明深度时退出。`hit` 只在首次近表面时置 1 并立即 break，`distInsideWater += h` 只累加近零命中值，真正按厚度消光的代码被注释掉。因此蓝色混合、中心距离、最近不透明表面、Fresnel 与高光是艺术化后层，不能称为前到后 alpha 体积合成。水面法线固定 4 次水场查询，水面阴影最多再做 22 次不透明场查询。
+
+**4. 图集式多 LOD bloom 与帧反馈。** `makeBloom` 对每个 LOD 固定遍历 `i,j=-3..2`，即 36 次 `textureLod(iChannel1, ..., lod)`；五级合计 180 次 Buffer A 读取。只有任一 RGB 分量超过 `1.01` 的样本才以 `BLOOM_SIZE=0.5` 进入卷积。Buffer B 最后 `mix(previous, currentBloom, 0.2)`，意味着静止亮区约按指数响应收敛而非单帧完成；初始化或镜头运动时会留下短暂历史拖尾。
+
+**5. 最终五块读取与 ACES。** Image 的 `getBloom` 从 Buffer B 图集的五个偏移各读取一次，分别乘 1、1.3、1.6、1.9、2.2，再整体乘 `BLOOM_RANGE=0.3`。主图只读取一次，然后相加后进入 ACES 输入矩阵、分式曲线、输出矩阵和 `1/2.2` gamma。Buffer A 的 alpha 是不透明命中距离，但 Buffer B 的历史混合和 Image 最终输出都只把它当普通附带通道，不再用于水体或景深。
+
+### 难点效果怎样形成
+
+玩具模型感由三组层次形成：圆角盒/差集和低复杂度树石保证剪影干净，材质 ID 配合 AO、软阴影、天空反照和手调色让部件像统一 clay 材质，独立水面高光与跨帧 bloom 再给湿润亮点和柔和亮边。水体后层不要求把透明材质塞进主 SDF，因而保留了水下不透明表面。
+
+具体删层验证：删除 `applyWaterVolume` 后，土块、水坑凹槽、树、草、石头、主光照和 bloom 都仍存在，但坑中只显示 `MAT_UNDERWATER` 的黄褐底面，蓝色水面、高光和 Fresnel 全部消失。把 Buffer B 的历史混合替换为直接输出当前 bloom，亮区位置不变，但启动与运动时不再有 0.2 系数形成的时间平滑。
+
+## 其他信息
+
+### 可复用技巧
+
+- 小型场景可以用材质 id 贯穿 `map -> shade`，避免每个物体单独渲染。
+- Diorama 地块适合用 box 减去 ellipsoid 水坑，再用 rounded difference 做软边。
+- 水体可独立于主 SDF marching，作为体积/透明层后混合。
+- Bloom 单独放 Buffer B，Image pass 只负责合成和 tonemap，结构清晰。
+
+### 局限
+
+- 代码量较大，树、草、水和后期强耦合在同一 Common 文件里。
+- stylized 材质依赖手调颜色，不是可复用 PBR 材质库。
+- 自动截图只覆盖一个相机时刻，不能展示水面动画和鼠标视角控制。
+
 ### 当前代码阅读
 
 三类 pass：Common 放 SDF、材质、raymarch 与水体逻辑；Buffer A 是主渲染；Buffer B 生成金字塔 bloom；Image pass 读取主图和 bloom 后做 ACES tonemap。
@@ -64,21 +135,6 @@ Common 中 `map` 用材质 id 组合地块、挖出的水坑、草层、树干�
 - 建 water-post-volume panel。单独展示 `mapWaterVolume`、主 SDF 命中后水体再检测、蓝色吸收、Fresnel、高光和与普通 opaque 水面的对照。
 - 做 rounded-diorama builder。逐步开关 rounded box 地块、ellipsoid 水坑差集、草层软边、树/石头 primitive 和玩具感色彩。
 - 前端展示建议：提供 Common/BufferA/BufferB/Image graph、material-id debug tabs、water volume overlay、bloom/ACES toggles、rounded boolean controls、stylized palette presets、license-unknown badge 和“多 pass SDF diorama 小场景非单一 primitive”提示。
-
-## 其他信息
-
-### 可复用技巧
-
-- 小型场景可以用材质 id 贯穿 `map -> shade`，避免每个物体单独渲染。
-- Diorama 地块适合用 box 减去 ellipsoid 水坑，再用 rounded difference 做软边。
-- 水体可独立于主 SDF marching，作为体积/透明层后混合。
-- Bloom 单独放 Buffer B，Image pass 只负责合成和 tonemap，结构清晰。
-
-### 局限
-
-- 代码量较大，树、草、水和后期强耦合在同一 Common 文件里。
-- stylized 材质依赖手调颜色，不是可复用 PBR 材质库。
-- 自动截图只覆盖一个相机时刻，不能展示水面动画和鼠标视角控制。
 
 ### 二次复查记录
 

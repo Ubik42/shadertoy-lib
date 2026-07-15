@@ -23,58 +23,94 @@ deep_status: reviewed_visual_and_code_mach1_shortfilm_sound
 
 ## 代码理解与教学拆解
 
-### 当前代码阅读
+### 整体流程伪代码
 
-这是一个 cubemap + 四个 buffer + image + sound 的大型 shader 工程，GLSL 总量约 4k 行。Cube A 先生成环境贴图；Buffer B 是主场景，`Scene_GetDistance`、`Scene_Trace`、`Scene_GetSurfaceInfo` 和 `Scene_GetColorAndDepth` 负责车辆、沙漠、天空、反射和尾尘；Buffer C 根据当前/上一帧相机状态做 reprojection、motion blur 和 CoC 景深；Buffer D 做低分辨率 bloom 并带历史衰减；Image pass 合成主画面、bloom、蓝图过场、tone map、暗角和轻微 RGB 偏移。
+```text
+引用 公共逻辑::昂贵场查询的预计算加速层
+引用 公共逻辑::距离场几何与材质载荷同步合并
+函数 f生成环境立方图(立方图射线):
+    [1] 从固定世界点追踪沙地与天空
+    返回 环境颜色和深度
 
-`GetSceneState` 是全片核心调度器。它用 `Sequence_Next` 把时间切成多个镜头段，`CarInt_Update`、`CarInt_GetDisplacement` 和 `CarInt_GetVelocity` 维护车辆位置与速度，再同步设置 `fThruster`、`fDustTrail`、相机位置、FOV、光圈和抖动。也就是说，车辆运动、镜头剪辑、尾尘和声音不是彼此独立的特效，而是由同一份时间轴状态驱动。
+函数 f求镜头状态(时间, 时间偏移):
+    初始化车辆、推进器、尘尾、相机、FOV 与光圈
+    依次测试 8,4,5,5,5,3,5,5,15,5,17,1000 秒镜头段
+    [2] 在命中段积分车辆位移/速度，并同步写相机与特效
+    返回 场景状态和相机状态
 
-Sound pass 是程序音频。`GetMixerValues` 根据摄像机、声源和耳朵位置计算距离衰减、左右声道 pan 和每耳 Doppler offset；`GetSource0Sample` 用车速调制发动机噪声与锯齿波，`GetSource1Sample` 用推进器强度调制喷射噪声，`FBoom(time - 61.85)` 生成音爆。metadata 里有 music 输入槽，但当前 GLSL 没有把它作为视觉 FFT 驱动；实际要学习的是 Sound pass 合成与音画同步。
+函数 f渲染主场景(像素):
+    当前状态 = f求镜头状态(iTime, 0)
+    上一相机 = f求镜头状态(iTime, -1/60)
+    如果 iTime < 8: 生成车辆三视图射线
+    否则: 生成透视相机射线
+    最多循环 3 个反射层:
+        [3] 最多 128 步追踪携带距离、对象编号和局部坐标的场记录
+        如果未命中: 结束
+        计算材质、四点法线、最多 16 步阴影、5 点 AO 与 Fresnel
+        最多 64 步积分喷焰和尘尾，超过表面深度即停止
+        累加颜色并反射射线
+    写当前/上一相机到像素 (0..3,0)，车速到 (4,0)
+    输出 线性颜色和带前景符号的深度
 
-Pass 结构如下：
+函数 f重投影景深运动模糊(像素):
+    由深度重建世界点并投影到上一相机
+    前景对象按车速补偿上一相机 z
+    [4] 循环 31 个采样，把时间方向与 CoC 圆盘偏移合并
+    仅累加深度符号与中心一致的样本
+    输出 模糊颜色和原深度
 
-| Pass | Type | File | Inputs | Outputs |
-|---|---|---|---|---|
-| Image | image | `image.glsl` | 2:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>3:buffer /media/previz/buffer00.png<br>0:buffer /media/previz/buffer02.png<br>1:buffer /media/previz/buffer03.png | 0:4dfGRr |
-| Buffer A | buffer | `buffer_a.glsl` | 2:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>3:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>0:buffer /media/previz/buffer00.png | 0:4dXGR8 |
-| Buffer B | buffer | `buffer_b.glsl` | 1:texture /media/a/f735bee5b64ef98879dc618b016ecf7939a5756040c2cde21ccb15e69a6e1cfb.png<br>3:cubemap /media/a//media/previz/cubemap00.png<br>0:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg<br>2:buffer /media/previz/buffer01.png | 0:XsXGR8 |
-| Buffer C | buffer | `buffer_c.glsl` | 0:buffer /media/previz/buffer01.png | 0:4sXGR8 |
-| Buffer D | buffer | `buffer_d.glsl` | 2:music /media/a/894a09f482fb9b2822c093630fc37f0ce6cfec02b652e4e341323e4b6e4a4543.mp3<br>0:buffer /media/previz/buffer02.png<br>1:buffer /media/previz/buffer03.png | 0:XdfGR8 |
-| Sound | sound | `sound.glsl` | - | 0:XsfGRr |
-| Cube A | cubemap | `cubemap.glsl` | 2:texture /media/a/cd4c518bc6ef165c39d4405b347b51ba40f8d7a065ab0e8d2e4f422cbc1e8a43.jpg<br>1:texture /media/a/fb918796edc3d2221218db0811e240e72e340350008338b0c07a52bd353666a6.jpg<br>3:texture /media/a/3871e838723dd6b166e490664eead8ec60aedd6b8d95bc8e2fe3f882f0fd90f0.jpg | 0:4dX3Rr |
+函数 f更新Bloom(像素):
+    只处理 min(320x240, 分辨率) 区域
+    [5] 遍历 17x17 核并与上一帧 Bloom * 0.3 取较大值
+    输出 Bloom
 
-### 学习拆解与改写
+函数 f合成声音(采样时间):
+    场景和相机 = f求镜头状态(采样时间, 0)
+    计算两声源到左右耳的衰减、pan 和 Doppler
+    [6] 每耳求值发动机与推进器，再叠加 f音爆(采样时间-61.85)
+    输出 立体声
 
-主学习章节：完整作品：风格、工程组织、性能与改写 / 大型场景组织、材质 ID、模块化与镜头。辅助关联：多 Pass 管线、反馈 Buffer 与时间累积、音频、鼠标、键盘与交互控制、云、雾、烟与体积积分、纹理、Cubemap、视频与外部媒体。难度 5，定位：综合案例。
+函数 f最终合成(像素):
+    [7] 混合模糊画面、Bloom、缩放鬼影、曝光、tone map、gamma 与暗角
+    如果 iTime < 8: 用深度 Sobel 轮廓、网格和纸张替换成蓝图页
+    输出 最终画面
+```
 
-学习说明：
+### 逻辑梳理
 
-一个超音速车音画短片 shader。它用 cubemap、四个 buffer、image 后期和 Sound pass 组织 Thrust SSC 风格车辆、沙漠跑道、镜头时间轴、尾尘、景深、运动模糊、bloom 和程序合成音，展示 shader 内完成短片级音画工程的做法。
+1. `Cube A` 用三张纹理生成静态环境，固定从 `(0,1,0)` 出发并在 `iFrame>60` 后 `discard`；旧 `Buffer A` 整体被 `#if 0` 关闭，当前入口只执行 `discard`。
+2. `Buffer B` 调用 `GetSceneState` 两次得到当前与回退 \(1/60\) 秒的相机；同一时间表决定车位移、速度、推进器、尘尾和镜头参数。
+3. 主场以 `SceneResult(fDist,fObjectId,vUVW)` 传递距离和材质载荷，每条射线最多三层反射、每层 128 步，`abs(distance)<0.001` 命中，超过 1000 视为未命中。
+4. `FX_Apply` 对每个反射层及最终天空最多积分 64 步；正密度混合烟焰，负值作为空区步长。
+5. `Buffer C` 从状态像素恢复相机，用 31 tap 同时做 motion blur 和 CoC 景深，并用深度正负号拒绝前后景串色。
+6. `Buffer D` 固定做 289 次低分辨率采样并自反馈；绑定的 music 通道在 GLSL 中没有被采样。
+7. `Sound` 不读视觉 Buffer，而是复制同一套 `GetSceneState` 常量独立求值发动机、推进器和音爆。
+8. `Image` 合成 `Buffer C/D`；前 8 秒把主场深度转成蓝图，之后输出电影画面。
 
-学习要点：
-- 用一份 SceneState 同步车辆动力、相机剪辑、尾尘强度和音频参数，能避免音画各自漂移。
-- 把相机状态写进 buffer 的前几个像素，可让后续 pass 做 reprojection、motion blur 和景深。
-- 高速感不只靠模型移动，还要叠加低 FOV 长焦、相机抖动、深度景深、尾尘和径向/时间模糊。
-- Sound pass 可以直接复用视觉里的时间轴和物理量，生成与画面一致的发动机声、喷射声和音爆。
+### 关键算法
 
-练习方向：
-- 先画完整 pass 数据流：Cube A、Buffer B/C/D、Image、Sound 各自产生和消费哪些状态，标出相机历史、场景颜色、深度、bloom 和音频参数的路径。学习时不要从某个材质函数跳进去，先把它当成一条小型渲染管线。
-- 从 `GetSceneState` 开始追踪时间轴，标出车辆位置、速度、喷射器、尘尾、相机、FOV、光圈、抖动和 cue 如何同步；做一张关键时间点表。这个表要写清每个镜头的主视觉目标，例如起跑、提速、追车、音爆、远景尘尾。
-- 单独复刻车辆和沙漠跑道白模。先用简单 box/cylinder/轮廓 SDF 代替细节模型，输出材质 ID、法线和深度，确认机械主体、地面和天空的空间关系成立。大型短片 shader 的第一步是稳定场景组织，不是一次性追求最终后期。
-- 把相机状态写入/读取 buffer 前几个像素的逻辑单独复刻，用它驱动 reprojection、motion blur 和 CoC 景深；分别输出 velocity、CoC、历史采样位置和 rejection mask。这里是多 pass 工程价值最高的部分，后处理依赖上一帧状态而不是纯当前帧颜色。
-- 拆尾尘和高速感。分别输出尘尾密度、地面扬尘、径向模糊、时间模糊、长焦压缩和相机抖动，再做“关闭尾尘/关闭长焦/关闭后期”的对照。高速感来自多个线索叠加，模型位移只是其中之一。
-- 拆 Sound pass：用车辆速度、喷射强度、摄像机/声源距离和 Doppler offset 做发动机、喷气、音爆和左右声道衰减；导出 10 秒 WAV 做听感验证。重点看 Sound pass 如何复用视觉时间轴，而不是额外塞一段背景音乐。
-- 做质量档位实验。降低尾尘步数、关闭 bokeh、降低 motion blur 采样、简化 bloom 和去掉 Sound pass，记录画面损失与性能收益。这个练习能把大型 demo shader 转成可运行工程时的取舍讲清楚。
-- 教学中把它归为大型 shader 短片工程 capstone，不按单一水体/流体/机械模型学习；metadata music 输入不等于音乐可视化。最终笔记应围绕时间轴、状态像素、多 pass 后期和 Sound pass 同步，而不是只摘某个局部函数。
+**1. Cube A 才是有效环境缓存。** `mainCubemap` 固定从 `(0,1,0)` 沿 face ray 调用 `Scene_GetColorAndDepth`，把静态沙地/天空的颜色与深度写入六面缓存，供 `Buffer B.iChannel3` 的所有反射采样；`iFrame>60` 后停止重建。它符合[昂贵场查询的预计算加速层](../公共逻辑/昂贵场查询的预计算加速层.md)：输入是固定原点的昂贵环境场，输出是方向查表，边界是环境或输入纹理变化后该 60 帧生命周期不会自动重新开始。`Buffer A` 虽仍绑定输入与自反馈，实际只 `discard`。
 
-### 学习拆解与前端展示补充
+**2. 分段运动学同步镜头和声场。** `Sequence_Next` 累减段长，`CarInt_*` 用 \(s=s_0+ut+\frac12at^2\)、\(v=u+at\) 推进。视觉与声音各有一份 `GetSceneState`，时间常量对齐但不是 FFT 驱动；复制实现也是后续改段落时的漂移风险。
 
-- 推荐学习定位：这是 shader 内短片工程 capstone，学习入口应是时间轴、SceneState、多 pass 后期和 Sound pass，而不是单个车辆材质。
-- 前端数据流建议：用一张管线图串起 Cube A、Buffer B 主渲染、Buffer C reprojection/motion blur/CoC、Buffer D bloom、Image 合成和 Sound pass。
-- 关键运行展示：前 8 秒蓝图、沙漠高速段、音爆节点、尾尘段和远景镜头应做时间轴切片，让用户按镜头理解状态驱动。
-- 音频边界：metadata 有 music 输入槽，但视觉不是 FFT 音乐可视化；声音来自 Sound pass 程序合成，并复用车辆速度/喷射器/相机距离。
-- 前端展示建议：做成“Mach 1 短片工程页”，提供镜头时间表、状态像素查看、后期开关、Sound 波形和质量档位对照。
+**3. 距离与材质载荷整体获胜。** `Scene_Union` 返回完整 `SceneResult`，车辆局部坐标及沙地、车漆、金属编号随最近距离进入着色，符合[距离场几何与材质载荷同步合并](../公共逻辑/距离场几何与材质载荷同步合并.md)。每个反射命中除最多 128 次主查询外，还会做 4 次法线、最多 16 次阴影和 5 次 AO 查询。
 
+**4. 同一采样循环合并运动模糊与景深。** `Buffer C` 先算上一帧 UV，再为 31 tap 加随机 CoC 圆盘偏移。CoC 来自距离、焦平面与光圈；符号拒绝保护前景。若全部样本被拒绝，`vResult/fTot` 存在除零边界。
+
+**5. Bloom 是卷积加短历史保持。** 17×17 权重为 `exp2(-dot(delta,delta)*6)`，随后 `max(current,previous*0.3)` 延长亮峰。删除历史项会缩短拖尾，删除整层会让喷焰和高光失去扩散及鬼影来源。
+
+**6. 程序声场按耳求值。** `GetMixerValues` 使用 \(1/d^2\) 衰减和 `-distance/340.29` 延迟；`MIX` 令每个声源函数每采样调用两次，`FBoom` 调用一次。删除 Doppler 后，车辆经过镜头时音高不再随距离变化。
+
+**7. 蓝图与电影段共享深度。** `Blueprint` 对深度做 3×3 Sobel 并叠三档网格，`step(iTime,8.0)` 硬切；正常段再做 0.2 Bloom、三色缩放鬼影、曝光与暗角。
+
+### 难点效果怎样形成
+
+- **机械主体**：车辆 SDF、沙地和三层 Fresnel 反射建立清晰体积；删反射仍能认出车辆，但金属与车漆明显变平。
+- **速度线索**：加速度同时改变模型、长焦、光圈、抖动、推进器与尘尾。只保留模型平移会像滑动展示。
+- **介质**：喷焰和尘尾在表面深度前积分；把 64 步降至 16 步会出现断层和噪声跳变。
+- **摄影**：31 tap 重投影、CoC、车速补偿和前景拒绝共同产生掠过感；关闭 `Buffer C` 后边缘过硬且焦点切换消失。
+- **后期**：Bloom 历史峰值与 RGB 鬼影扩散高能亮点；移除后曝光仍在，但镜头感显著减弱。
+- **叙事/声音**：前 8 秒蓝图建立技术展示语气，61.85 秒音爆形成事件峰值；静音不改变视觉时间轴。
 ## 其他信息
 
 ### 可复用技巧
