@@ -21,11 +21,14 @@ const reportsRoot = resolve(repoRoot, 'curation/01-深读源文档/逐篇分析'
 const fixedHeadings = ['整体流程伪代码', '逻辑梳理', '关键算法', '难点效果怎样形成'];
 const placeholderPattern = /待补|待伪代码|需要阅读本地\s+GLSL|人工补写|待读取源码/i;
 const ablationPattern = /删掉|删除|删去|去掉|关闭|移除|拿掉|替换|只保留|禁用|设为\s*0/i;
+const vagueFunctionPattern = /^f(?:处理|计算|变换|渲染|获取数据|计算颜色|执行模拟)$/;
+const atomicFunctionPattern = /\bf(?:取绝对值|正弦|余弦|取模|归一化|钳制|最小值|最大值|点积|长度|平方根|幂)\s*\(/;
+const requireV2 = process.argv.slice(2).includes('--v2');
 
 function usage(): never {
   console.error(
-    'Usage: npm --prefix tooling run curation:validate-teaching -- <report.md...>\n' +
-      '       npm --prefix tooling run curation:validate-teaching -- --all',
+    'Usage: npm --prefix tooling run curation:validate-teaching -- [--v2] <report.md...>\n' +
+      '       npm --prefix tooling run curation:validate-teaching -- [--v2] --all',
   );
   process.exit(2);
 }
@@ -189,6 +192,50 @@ function validateReport(path: string): ReportResult {
   for (const name of functionDefinitions) {
     if (!name.startsWith('f')) {
       diagnostics.push({ severity: 'error', message: `pseudocode function definition lacks f prefix: ${name}` });
+    }
+    if (requireV2 && vagueFunctionPattern.test(name)) {
+      diagnostics.push({ severity: 'error', message: `v2 pseudocode function name is too vague: ${name}` });
+    }
+  }
+
+  if (requireV2) {
+    const contractHeadings = ['输入', '输出', '核心数据', '顶层流程'];
+    const headingPositions = contractHeadings.map((heading) => ({
+      heading,
+      index: fence.search(new RegExp(`^${heading}\\s*$`, 'm')),
+    }));
+    for (const item of headingPositions) {
+      if (item.index < 0) diagnostics.push({ severity: 'error', message: `v2 pseudocode is missing "${item.heading}"` });
+    }
+    const existingHeadingPositions = headingPositions.filter((item) => item.index >= 0).map((item) => item.index);
+    if (existingHeadingPositions.some((value, index) => index > 0 && value <= existingHeadingPositions[index - 1])) {
+      diagnostics.push({ severity: 'error', message: 'v2 pseudocode contract headings are out of order' });
+    }
+    const coreDataStart = headingPositions.find((item) => item.heading === '核心数据')?.index ?? -1;
+    const topFlowStart = headingPositions.find((item) => item.heading === '顶层流程')?.index ?? -1;
+    const coreData = coreDataStart >= 0 && topFlowStart > coreDataStart
+      ? fence.slice(coreDataStart, topFlowStart)
+      : '';
+    if (!/(?:标量|位置|方向|距离|颜色|权重|遮罩|采样器|状态|标识|尺寸)/.test(coreData)) {
+      diagnostics.push({ severity: 'error', message: 'v2 core-data contract has no recognized data nature' });
+    }
+    if (!/^一句话心智模型[：:].+$/m.test(logic)) {
+      diagnostics.push({ severity: 'error', message: 'v2 logic outline is missing a one-sentence mental model' });
+    }
+    if (logicNumbers.length > 0 && occurrences(logic, /^\d+\.\s+\*\*[^*]+\*\*/gm) !== logicNumbers.length) {
+      diagnostics.push({ severity: 'error', message: 'v2 logic steps must start with bold teaching titles' });
+    }
+    if (/执行上述(?:流程|步骤|过程)/.test(fence)) {
+      diagnostics.push({ severity: 'error', message: 'v2 top-level flow asks readers to execute an earlier block out of order' });
+    }
+    if (atomicFunctionPattern.test(fence)) {
+      diagnostics.push({ severity: 'error', message: 'v2 pseudocode wraps an atomic math operation in a teaching f-function' });
+    }
+    const inputStart = headingPositions.find((item) => item.heading === '输入')?.index ?? -1;
+    const outputStart = headingPositions.find((item) => item.heading === '输出')?.index ?? -1;
+    const inputs = inputStart >= 0 && outputStart > inputStart ? fence.slice(inputStart, outputStart) : '';
+    if (/\b帧号\b/.test(fence.slice(Math.max(topFlowStart, 0))) && !/帧号/.test(inputs)) {
+      diagnostics.push({ severity: 'error', message: 'v2 top-level flow uses frame index without declaring it as input' });
     }
   }
 

@@ -620,7 +620,7 @@
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 258
+        "count": 259
       },
       {
         "id": "volumetric-clouds",
@@ -645,12 +645,12 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 575
+        "count": 574
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 553
+        "count": 556
       },
       {
         "id": "simulation-fluid",
