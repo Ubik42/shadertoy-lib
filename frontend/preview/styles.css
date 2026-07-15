@@ -751,26 +751,36 @@ button:focus-visible {
 
 .code-teaching-section {
   display: grid;
-  gap: 12px;
+  gap: 18px;
+  padding: 16px;
+}
+
+.code-teaching-section > h4 {
+  margin-bottom: 0;
+  font-size: 17px;
 }
 
 .code-explanation-block {
   display: grid;
-  gap: 6px;
+  gap: 10px;
 }
 
 .code-explanation-block h5 {
   margin: 0;
   color: #f3f0e8;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.4;
 }
 
-.code-explanation-copy {
+.code-teaching-section .code-explanation-copy {
   color: #d4cec0;
+  max-width: 82ch;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
 }
 
-.code-pseudocode-copy {
+.code-teaching-section .code-pseudocode-copy {
   margin: 0;
   padding: 10px;
   border: 1px solid #2f312d;
@@ -778,9 +788,42 @@ button:focus-visible {
   background: #191a17;
   color: #d8d1c3;
   font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.65;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.72;
   white-space: pre-wrap;
+}
+
+.code-algorithm-list {
+  display: grid;
+  gap: 16px;
+  max-width: 82ch;
+  margin: 0;
+  padding-left: 26px;
+}
+
+.code-teaching-section .code-algorithm-list li {
+  padding-left: 5px;
+  color: #d4cec0;
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.code-algorithm-list li::marker {
+  color: #dfbf7a;
+  font-weight: 700;
+}
+
+.code-algorithm-title,
+.code-algorithm-copy {
+  display: block;
+}
+
+.code-algorithm-title {
+  margin-bottom: 5px;
+  color: #f0eadf;
+  font-weight: 650;
 }
 
 .code-learning-block {

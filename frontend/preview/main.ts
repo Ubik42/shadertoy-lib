@@ -1360,6 +1360,69 @@ function setText(parent: HTMLElement, text: string, className?: string): HTMLEle
   return element;
 }
 
+function splitNumberedTeachingItems(text: string): { introduction: string; items: string[] } {
+  const introduction: string[] = [];
+  const items: string[] = [];
+  let current: string[] | undefined;
+
+  for (const line of text.replace(/\r/g, '').split('\n')) {
+    const itemStart = /^\s*\d+[.、]\s+(.+)$/.exec(line);
+    if (itemStart) {
+      if (current) items.push(current.join('\n').trim());
+      current = [itemStart[1]];
+      continue;
+    }
+    if (current) {
+      current.push(line);
+    } else {
+      introduction.push(line);
+    }
+  }
+
+  if (current) items.push(current.join('\n').trim());
+  return {
+    introduction: introduction.join('\n').trim(),
+    items: items.filter(Boolean),
+  };
+}
+
+function addAlgorithmList(parent: HTMLElement, text: string): void {
+  const { introduction, items } = splitNumberedTeachingItems(text);
+  if (items.length < 2) {
+    setText(parent, text, 'code-explanation-copy');
+    return;
+  }
+
+  if (introduction) {
+    setText(parent, introduction, 'code-explanation-copy code-algorithm-introduction');
+  }
+
+  const list = document.createElement('ol');
+  list.className = 'code-algorithm-list';
+  for (const item of items) {
+    const listItem = document.createElement('li');
+    const titleEnd = item.indexOf('。');
+    if (titleEnd > 0 && titleEnd < 100) {
+      const title = document.createElement('strong');
+      title.className = 'code-algorithm-title';
+      title.textContent = item.slice(0, titleEnd + 1);
+      listItem.appendChild(title);
+
+      const body = item.slice(titleEnd + 1).trim();
+      if (body) {
+        const copy = document.createElement('span');
+        copy.className = 'code-algorithm-copy';
+        copy.textContent = body;
+        listItem.appendChild(copy);
+      }
+    } else {
+      listItem.textContent = item;
+    }
+    list.appendChild(listItem);
+  }
+  parent.appendChild(list);
+}
+
 function addSection(parent: HTMLElement, heading: string, text?: string): void {
   if (!text) return;
   const section = document.createElement('section');
@@ -2070,9 +2133,14 @@ function addCodeTeachingSection(
     heading.textContent = explanation.heading;
     block.appendChild(heading);
     const isPseudocode = explanation.heading.trim() === '整体流程伪代码';
-    setText(block, explanation.content, isPseudocode
-      ? 'code-explanation-copy code-pseudocode-copy'
-      : 'code-explanation-copy');
+    const isAlgorithm = explanation.heading.trim() === '关键算法';
+    if (isAlgorithm) {
+      addAlgorithmList(block, explanation.content);
+    } else {
+      setText(block, explanation.content, isPseudocode
+        ? 'code-explanation-copy code-pseudocode-copy'
+        : 'code-explanation-copy');
+    }
     section.appendChild(block);
   }
 

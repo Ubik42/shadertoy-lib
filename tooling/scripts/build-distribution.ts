@@ -92,6 +92,68 @@ async function copyRequired(source: string, destination: string, filter?: (sourc
   await cp(source, destination, { recursive: true, filter, force: true });
 }
 
+function markdownSection(markdown: string, level: number, heading: string): string {
+  const lines: string[] = [];
+  let collecting = false;
+
+  for (const line of markdown.replace(/\r/g, '').split('\n')) {
+    const match = /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (match) {
+      const currentLevel = match[1].length;
+      if (collecting && currentLevel <= level) break;
+      if (currentLevel === level && match[2].trim() === heading) {
+        collecting = true;
+        continue;
+      }
+    }
+    if (collecting) lines.push(line);
+  }
+
+  return lines.join('\n').trim();
+}
+
+function renderDistributedDeepReport(markdown: string, documentPath: string): string {
+  const title = /^#\s+(.+?)\s*$/m.exec(markdown)?.[1]?.trim();
+  const introduction = markdownSection(markdown, 2, '简介');
+  const visual = markdownSection(markdown, 2, '视觉理解');
+  const teaching = markdownSection(markdown, 2, '代码理解与教学拆解');
+  const otherInformation = markdownSection(markdown, 2, '其他信息');
+  const reusableTips = markdownSection(otherInformation, 3, '可复用技巧');
+  const limitations = markdownSection(otherInformation, 3, '局限');
+
+  if (!title || !introduction || !visual || !teaching || !reusableTips || !limitations) {
+    throw new Error('Deep report is missing a reader-facing section: ' + documentPath);
+  }
+
+  return [
+    `# ${title}`,
+    '## 简介',
+    introduction,
+    '## 视觉理解',
+    visual,
+    '## 代码理解与教学拆解',
+    teaching,
+    '## 其他信息',
+    '### 可复用技巧',
+    reusableTips,
+    '### 局限',
+    limitations,
+  ].join('\n\n') + '\n';
+}
+
+async function writeDistributedDeepReports(records: KnowledgeRecord[]): Promise<void> {
+  for (const record of records) {
+    const source = resolve(repoRoot, record.document_path);
+    const destination = resolve(packageDir, record.document_path);
+    if (!isInside(repoRoot, source) || !isInside(packageDir, destination)) {
+      throw new Error('Deep report path escaped an allowed root: ' + record.document_path);
+    }
+    const distributed = renderDistributedDeepReport(await readFile(source, 'utf8'), record.document_path);
+    await mkdir(dirname(destination), { recursive: true });
+    await writeFile(destination, distributed, 'utf8');
+  }
+}
+
 async function listFileStats(root: string): Promise<{ count: number; bytes: number }> {
   let count = 0;
   let bytes = 0;
@@ -139,6 +201,15 @@ async function validatePackage(records: KnowledgeRecord[]): Promise<void> {
 
   for (const record of records) {
     await assertFile(resolve(packageDir, record.document_path));
+    const distributedReport = await readFile(resolve(packageDir, record.document_path), 'utf8');
+    const topLevelHeadings = [...distributedReport.matchAll(/^##\s+(.+?)\s*$/gm)].map((match) => match[1]);
+    const expectedHeadings = ['简介', '视觉理解', '代码理解与教学拆解', '其他信息'];
+    if (JSON.stringify(topLevelHeadings) !== JSON.stringify(expectedHeadings)) {
+      throw new Error('Distributed deep report contains a non-public section: ' + record.document_path);
+    }
+    if (/^###\s+(?:学习拆解与改写|二次复查记录|质量审计记录)\s*$/m.test(distributedReport)) {
+      throw new Error('Distributed deep report contains internal review text: ' + record.document_path);
+    }
     for (const sourceFile of record.source_files ?? []) {
       await assertFile(resolve(packageDir, sourceFile));
     }
@@ -247,7 +318,9 @@ async function main(): Promise<void> {
   await copyRequired(resolve(repoRoot, 'frontend/dist/assets'), resolve(packageDir, 'assets'));
   await copyRequired(resolve(repoRoot, 'assets/love-top-1000'), resolve(packageDir, 'assets/love-top-1000'));
   await copyRequired(resolve(repoRoot, 'artifacts/render-samples'), resolve(packageDir, 'artifacts/render-samples'));
-  await copyRequired(resolve(repoRoot, 'curation/01-深读源文档'), resolve(packageDir, 'curation/01-深读源文档'), distributionContentFilter);
+  await copyRequired(resolve(repoRoot, 'curation/01-深读源文档/说明.md'), resolve(packageDir, 'curation/01-深读源文档/说明.md'));
+  await copyRequired(resolve(repoRoot, 'curation/01-深读源文档/公共逻辑'), resolve(packageDir, 'curation/01-深读源文档/公共逻辑'), distributionContentFilter);
+  await writeDistributedDeepReports(records);
   await copyRequired(resolve(repoRoot, 'curation/02-知识系统'), resolve(packageDir, 'curation/02-知识系统'), distributionContentFilter);
   await copyRequired(resolve(repoRoot, 'docs'), resolve(packageDir, 'docs'), distributionContentFilter);
   await copyRequired(resolve(repoRoot, 'frontend'), resolve(packageDir, 'frontend'), frontendSourceFilter);
