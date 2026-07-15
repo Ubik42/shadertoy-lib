@@ -176,3 +176,15 @@ if (valid) combineReservoirs(current, history);
 多 Pass Shader 的可维护性由这些可见的数据契约决定。没有它们，读者只能调最终颜色；有了它们，才可以安全替换输入、变更分辨率、提高缓存精度或把一段 Shadertoy 原型迁移进实际工具链。
 
 更多条目和子路线见：[多 Pass、反馈 Buffer 与时间累积技术簇](../../curation/02-知识系统/深度教学手册/技术簇/多Pass反馈.md)。
+
+## 引擎迁移卡 ⭐⭐⭐
+
+| Shadertoy Buffer 角色 | 引擎资源 | 生命周期与关键约束 |
+|---|---|---|
+| 单/多标量反馈场 | Ping-pong Render Target / Compute UAV | 读取旧版本、写入新版本；分辨率和域变化时 reset。 |
+| 固定 texel 状态表 | StructuredBuffer / Constant Buffer / 小型 UAV | 按记录寻址，不让全屏像素重复更新同一状态。 |
+| 当前帧派生场 | Render Graph transient texture | 只服务本帧下游，不需要跨帧持久化。 |
+| 渐进缓存 | Persistent texture + version/progress | 参数版本变化时失效；缓存完成与显示收敛分别计数。 |
+| 颜色/几何历史 | History RT + motion/depth/normal validity | 相机切换、遮挡和材质变化必须拒绝历史。 |
+
+迁移前应为每张资源写 `format、space、schema、producer、consumer、reset、sampler、debug view`。完整模板见[Shader 算法的引擎迁移数据契约](Shader算法的引擎迁移数据契约.md)，模拟状态的展开见[流体、粒子与可交互场](流体、粒子与可交互场.md)。
