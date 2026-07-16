@@ -51,22 +51,22 @@ npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 
 ## 检索主题（非分类）
 
-- `shader-fundamentals` (925): Shader 基础与坐标系统
-- `raymarching-sdf` (806): 光线步进 / 距离场 SDF
+- `shader-fundamentals` (924): Shader 基础与坐标系统
+- `raymarching-sdf` (805): 光线步进 / 距离场 SDF
 - `procedural-noise` (576): 程序噪声 / fBM
-- `fractal-folding` (264): 分形 / 空间折叠
+- `fractal-folding` (265): 分形 / 空间折叠
 - `volumetric-clouds` (463): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (289): 水体 / 地形 / 自然
-- `lighting-materials` (827): 光照 / 材质
+- `lighting-materials` (828): 光照 / 材质
 - `path-tracing` (71): 路径追踪 / 光线追踪
 - `postprocessing` (587): 后处理 / 图像滤镜
 - `multi-pass-feedback` (553): 多 Pass / 反馈
 - `simulation-fluid` (259): 模拟 / 流体状态
-- `patterns-geometry` (529): 图案 / 几何 / 平铺
+- `patterns-geometry` (530): 图案 / 几何 / 平铺
 - `space-energy` (373): 太空 / 火焰 / 能量
 - `audio-sound` (84): 音频 / 声音
-- `interaction-game-ui` (442): 交互 / 游戏 / UI
-- `texture-media` (574): 纹理 / 媒体采样
+- `interaction-game-ui` (443): 交互 / 游戏 / UI
+- `texture-media` (575): 纹理 / 媒体采样
 - `optimization-code-golf` (202): 优化 / 短代码
 - `visual-composition` (776): 视觉构图 / 风格
 

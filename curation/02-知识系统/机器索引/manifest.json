@@ -605,12 +605,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 925
+        "count": 924
       },
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 806
+        "count": 805
       },
       {
         "id": "procedural-noise",
@@ -620,7 +620,7 @@
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 264
+        "count": 265
       },
       {
         "id": "volumetric-clouds",
@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 827
+        "count": 828
       },
       {
         "id": "path-tracing",
@@ -660,7 +660,7 @@
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 529
+        "count": 530
       },
       {
         "id": "space-energy",
@@ -675,12 +675,12 @@
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 442
+        "count": 443
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 574
+        "count": 575
       },
       {
         "id": "optimization-code-golf",
