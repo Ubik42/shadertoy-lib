@@ -605,12 +605,12 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 929
+        "count": 927
       },
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 803
+        "count": 804
       },
       {
         "id": "procedural-noise",
@@ -625,17 +625,17 @@
       {
         "id": "volumetric-clouds",
         "title": "体积渲染 / 云 / 大气",
-        "count": 456
+        "count": 457
       },
       {
         "id": "water-terrain-nature",
         "title": "水体 / 地形 / 自然",
-        "count": 288
+        "count": 289
       },
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 823
+        "count": 824
       },
       {
         "id": "path-tracing",
@@ -645,7 +645,7 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 576
+        "count": 577
       },
       {
         "id": "multi-pass-feedback",
@@ -675,12 +675,12 @@
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 439
+        "count": 440
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 579
+        "count": 580
       },
       {
         "id": "optimization-code-golf",
@@ -690,7 +690,7 @@
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 773
+        "count": 774
       }
     ],
     "pass_types": [
