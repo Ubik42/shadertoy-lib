@@ -59,7 +59,7 @@ deep_status: reviewed_visual_and_code_impossible_ring_raymarch
 
 顶层流程
     屏幕坐标 = 当前像素 / 屏幕尺寸 - 0.5，并对 x 做宽高比校正
-    [6] 正交射线起点 = (3 * 屏幕坐标, -5)
+    正交射线起点 = (3 * 屏幕坐标, -5)
     正交射线方向 = (0, 0, 1)
 
     行进距离 = 0
@@ -78,7 +78,7 @@ deep_status: reviewed_visual_and_code_impossible_ring_raymarch
         假遮蔽 = f由法线外一次场查询估计遮蔽(命中点, 命中法线, 0.1)
         [5] 线性颜色 = f用包裹漫反射与三次高光着色紫色表面(命中法线, 正交射线方向, 假遮蔽)
 
-    最终颜色 = pow(线性颜色, 0.45)
+    [6] 最终颜色 = f以固定正交视图提亮输出(pow(线性颜色, 0.45))
 ```
 
 ### 逻辑梳理
