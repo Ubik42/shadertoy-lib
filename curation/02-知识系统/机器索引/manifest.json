@@ -605,7 +605,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 924
+        "count": 926
       },
       {
         "id": "raymarching-sdf",
@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 828
+        "count": 829
       },
       {
         "id": "path-tracing",
@@ -645,42 +645,42 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 587
+        "count": 588
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 553
+        "count": 556
       },
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 259
+        "count": 260
       },
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 530
+        "count": 531
       },
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 373
+        "count": 374
       },
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 84
+        "count": 86
       },
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 443
+        "count": 442
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 575
+        "count": 574
       },
       {
         "id": "optimization-code-golf",

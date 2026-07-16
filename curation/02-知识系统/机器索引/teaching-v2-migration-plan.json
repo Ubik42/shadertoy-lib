@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-07-16T06:44:31.301Z",
+  "generated_at": "2026-07-16T07:05:36.963Z",
   "source": "curation/02-知识系统/1000个Shader学习地图与分类树.md",
   "validation_command": "npm --prefix tooling run curation:validate-teaching -- --v2 <reports...>",
   "totals": {
     "reports": 1000,
     "baseline_complete": 96,
-    "complete": 864,
-    "migrated": 768,
-    "remaining": 136,
-    "waves": 3,
-    "next_wave": 17,
+    "complete": 912,
+    "migrated": 816,
+    "remaining": 88,
+    "waves": 2,
+    "next_wave": 18,
     "partial_wave_size": 0
   },
   "scheduling": {
@@ -21,108 +21,6 @@
     "validation_batch_size": 4
   },
   "waves": [
-    {
-      "wave": 17,
-      "start_sequence": 848,
-      "end_sequence": 901,
-      "size": 48,
-      "shard_count": 8,
-      "complexity": {
-        "simple": 21,
-        "medium": 7,
-        "complex": 20
-      },
-      "shards": [
-        {
-          "shard": 1,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/4dG3R1-2D_Cloth.md",
-            "curation/01-深读源文档/逐篇分析/MldXWX-curtain_and_ball.md",
-            "curation/01-深读源文档/逐篇分析/lsXGzf-Input_-_Keyboard.md",
-            "curation/01-深读源文档/逐篇分析/Mss3zH-Input_-_Mouse.md",
-            "curation/01-深读源文档/逐篇分析/XtGcDK-Interactive_Fluid_Simulation.md",
-            "curation/01-深读源文档/逐篇分析/wtS3W3-Sunset_Drive_Unlimited.md"
-          ]
-        },
-        {
-          "shard": 2,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/4s23DG-2D_Vector_Field_Flow.md",
-            "curation/01-深读源文档/逐篇分析/4s2SRt-Oblivion_radar.md",
-            "curation/01-深读源文档/逐篇分析/3dl3RH-GRIS_Pause_Menu.md",
-            "curation/01-深读源文档/逐篇分析/4cjBDc-Basic_Color_Picker.md",
-            "curation/01-深读源文档/逐篇分析/Xt3SR4-Interactive_thinks.md",
-            "curation/01-深读源文档/逐篇分析/WsG3D3-Futuristic_3D_circle.md"
-          ]
-        },
-        {
-          "shard": 3,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/XtfGzj-Space_Race.md",
-            "curation/01-深读源文档/逐篇分析/msjXDR-Curved_Surface_Reflection.md",
-            "curation/01-深读源文档/逐篇分析/Xs2cR1-Super_Shader_GUI_98.md",
-            "curation/01-深读源文档/逐篇分析/MddGzf-Bricks_Game.md",
-            "curation/01-深读源文档/逐篇分析/mtKGDw-Hangman_Alphabet_Recognizer_CNN.md",
-            "curation/01-深读源文档/逐篇分析/7dscD2-BattleShips.md"
-          ]
-        },
-        {
-          "shard": 4,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/lldGDr-_SH16C_Doom.md",
-            "curation/01-深读源文档/逐篇分析/3lKyDR-Marble_Marcher_SE.md",
-            "curation/01-深读源文档/逐篇分析/XltGDr-_SH16C_Contra.md",
-            "curation/01-深读源文档/逐篇分析/Xs2fWD-_SH17B_Pixel_Shader_Dungeon.md",
-            "curation/01-深读源文档/逐篇分析/3dlSzs-GLSL_Auto_Tetris.md",
-            "curation/01-深读源文档/逐篇分析/4dKXDG-Crossy_Penguin_MIGJRV_.md"
-          ]
-        },
-        {
-          "shard": 5,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/Ms3XWN-Pacman_Game.md",
-            "curation/01-深读源文档/逐篇分析/4dsGzH-Waves.md",
-            "curation/01-深读源文档/逐篇分析/Xds3Rr-Input_-_Sound.md",
-            "curation/01-深读源文档/逐篇分析/XdSSz1-String_theory.md",
-            "curation/01-深读源文档/逐篇分析/MdsXWM-Audio_Eclipse.md",
-            "curation/01-深读源文档/逐篇分析/4dVXDt-smoke_rings.md"
-          ]
-        },
-        {
-          "shard": 6,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/4ljGD1-Waves_Remix.md",
-            "curation/01-深读源文档/逐篇分析/4tXSzM-square_wave.md",
-            "curation/01-深读源文档/逐篇分析/llB3W1-Fractal_Audio_01.md",
-            "curation/01-深读源文档/逐篇分析/XsfGDS-I_O.md",
-            "curation/01-深读源文档/逐篇分析/XdlGzr-Gameboy_.md",
-            "curation/01-深读源文档/逐篇分析/tfK3Dy-4D_Beats.md"
-          ]
-        },
-        {
-          "shard": 7,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/MslGWN-Simplicity_Galaxy.md",
-            "curation/01-深读源文档/逐篇分析/4dXGR4-Main_Sequence_Star.md",
-            "curation/01-深读源文档/逐篇分析/ftt3R7-Starleidoscope.md",
-            "curation/01-深读源文档/逐篇分析/dtl3Dr-3D_Audio_Visualizer.md",
-            "curation/01-深读源文档/逐篇分析/WtscW4-_Party_Concert_Visuals_2020.md",
-            "curation/01-深读源文档/逐篇分析/4slGz4-Demo_-_Volumetric_Lines.md"
-          ]
-        },
-        {
-          "shard": 8,
-          "report_paths": [
-            "curation/01-深读源文档/逐篇分析/md2GDD-Inercia_Royaliptic.md",
-            "curation/01-深读源文档/逐篇分析/4t2cR1-_Sailing_Beyond_-_Hyper_Tunnel.md",
-            "curation/01-深读源文档/逐篇分析/lds3zr-Ribbons.md",
-            "curation/01-深读源文档/逐篇分析/XdSGDc-Rainy_London.md",
-            "curation/01-深读源文档/逐篇分析/Xdl3R4-Cell.md",
-            "curation/01-深读源文档/逐篇分析/lsVSRt-80_s_raymarching.md"
-          ]
-        }
-      ]
-    },
     {
       "wave": 18,
       "start_sequence": 902,
@@ -12189,9 +12087,9 @@
       "level": 3,
       "pass_count": 2,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 849,
@@ -12217,9 +12115,9 @@
       "level": 5,
       "pass_count": 5,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 851,
@@ -12245,9 +12143,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 853,
@@ -12259,9 +12157,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 854,
@@ -12287,9 +12185,9 @@
       "level": 5,
       "pass_count": 5,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 856,
@@ -12301,9 +12199,9 @@
       "level": 5,
       "pass_count": 6,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 1
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 857,
@@ -12315,9 +12213,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 858,
@@ -12329,9 +12227,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 859,
@@ -12343,9 +12241,9 @@
       "level": 3,
       "pass_count": 2,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 860,
@@ -12357,9 +12255,9 @@
       "level": 3,
       "pass_count": 3,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 861,
@@ -12385,9 +12283,9 @@
       "level": 5,
       "pass_count": 2,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 863,
@@ -12399,9 +12297,9 @@
       "level": 5,
       "pass_count": 6,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 2
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 864,
@@ -12413,9 +12311,9 @@
       "level": 5,
       "pass_count": 1,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 865,
@@ -12427,9 +12325,9 @@
       "level": 5,
       "pass_count": 3,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 866,
@@ -12441,9 +12339,9 @@
       "level": 5,
       "pass_count": 3,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 867,
@@ -12455,9 +12353,9 @@
       "level": 5,
       "pass_count": 2,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 868,
@@ -12469,9 +12367,9 @@
       "level": 5,
       "pass_count": 6,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 869,
@@ -12483,9 +12381,9 @@
       "level": 5,
       "pass_count": 3,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 3
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 870,
@@ -12497,9 +12395,9 @@
       "level": 5,
       "pass_count": 6,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 871,
@@ -12511,9 +12409,9 @@
       "level": 5,
       "pass_count": 5,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 872,
@@ -12539,9 +12437,9 @@
       "level": 5,
       "pass_count": 5,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 874,
@@ -12553,9 +12451,9 @@
       "level": 5,
       "pass_count": 5,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 875,
@@ -12567,9 +12465,9 @@
       "level": 5,
       "pass_count": 4,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 876,
@@ -12581,9 +12479,9 @@
       "level": 5,
       "pass_count": 3,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 4
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 877,
@@ -12595,9 +12493,9 @@
       "level": 5,
       "pass_count": 4,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 878,
@@ -12609,9 +12507,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 879,
@@ -12623,9 +12521,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 880,
@@ -12637,9 +12535,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 881,
@@ -12651,9 +12549,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 882,
@@ -12665,9 +12563,9 @@
       "level": 1,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 5
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 883,
@@ -12679,9 +12577,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 884,
@@ -12693,9 +12591,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 885,
@@ -12707,9 +12605,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 886,
@@ -12721,9 +12619,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 887,
@@ -12735,9 +12633,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 888,
@@ -12749,9 +12647,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 6
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 889,
@@ -12763,9 +12661,9 @@
       "level": 2,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 890,
@@ -12777,9 +12675,9 @@
       "level": 3,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 891,
@@ -12791,9 +12689,9 @@
       "level": 3,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 892,
@@ -12805,9 +12703,9 @@
       "level": 3,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 893,
@@ -12833,9 +12731,9 @@
       "level": 3,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 895,
@@ -12847,9 +12745,9 @@
       "level": 3,
       "pass_count": 1,
       "complexity": "simple",
-      "status": "pending",
-      "wave": 17,
-      "shard": 7
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 896,
@@ -12861,9 +12759,9 @@
       "level": 4,
       "pass_count": 1,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 897,
@@ -12875,9 +12773,9 @@
       "level": 4,
       "pass_count": 1,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 898,
@@ -12889,9 +12787,9 @@
       "level": 4,
       "pass_count": 2,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 899,
@@ -12903,9 +12801,9 @@
       "level": 4,
       "pass_count": 1,
       "complexity": "medium",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 900,
@@ -12917,9 +12815,9 @@
       "level": 5,
       "pass_count": 1,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 901,
@@ -12931,9 +12829,9 @@
       "level": 5,
       "pass_count": 2,
       "complexity": "complex",
-      "status": "pending",
-      "wave": 17,
-      "shard": 8
+      "status": "complete",
+      "wave": null,
+      "shard": null
     },
     {
       "sequence": 902,
