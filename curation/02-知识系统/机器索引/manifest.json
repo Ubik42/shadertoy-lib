@@ -645,17 +645,17 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 570
+        "count": 574
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 558
+        "count": 559
       },
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 256
+        "count": 257
       },
       {
         "id": "patterns-geometry",
@@ -670,7 +670,7 @@
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 83
+        "count": 84
       },
       {
         "id": "interaction-game-ui",
@@ -680,17 +680,17 @@
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 578
+        "count": 579
       },
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 204
+        "count": 203
       },
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 773
+        "count": 772
       }
     ],
     "pass_types": [

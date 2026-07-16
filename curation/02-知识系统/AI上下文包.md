@@ -59,15 +59,15 @@ npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 - `water-terrain-nature` (288): 水体 / 地形 / 自然
 - `lighting-materials` (823): 光照 / 材质
 - `path-tracing` (71): 路径追踪 / 光线追踪
-- `postprocessing` (570): 后处理 / 图像滤镜
-- `multi-pass-feedback` (558): 多 Pass / 反馈
-- `simulation-fluid` (256): 模拟 / 流体状态
+- `postprocessing` (574): 后处理 / 图像滤镜
+- `multi-pass-feedback` (559): 多 Pass / 反馈
+- `simulation-fluid` (257): 模拟 / 流体状态
 - `patterns-geometry` (528): 图案 / 几何 / 平铺
 - `space-energy` (374): 太空 / 火焰 / 能量
-- `audio-sound` (83): 音频 / 声音
+- `audio-sound` (84): 音频 / 声音
 - `interaction-game-ui` (437): 交互 / 游戏 / UI
-- `texture-media` (578): 纹理 / 媒体采样
-- `optimization-code-golf` (204): 优化 / 短代码
-- `visual-composition` (773): 视觉构图 / 风格
+- `texture-media` (579): 纹理 / 媒体采样
+- `optimization-code-golf` (203): 优化 / 短代码
+- `visual-composition` (772): 视觉构图 / 风格
 
 已索引 shader 数量：1000
