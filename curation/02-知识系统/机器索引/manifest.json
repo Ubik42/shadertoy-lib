@@ -660,7 +660,7 @@
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 525
+        "count": 526
       },
       {
         "id": "space-energy",
@@ -670,7 +670,7 @@
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 83
+        "count": 84
       },
       {
         "id": "interaction-game-ui",
@@ -690,7 +690,7 @@
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 770
+        "count": 772
       }
     ],
     "pass_types": [
