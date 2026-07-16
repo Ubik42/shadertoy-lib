@@ -610,12 +610,12 @@
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 804
+        "count": 806
       },
       {
         "id": "procedural-noise",
         "title": "程序噪声 / fBM",
-        "count": 578
+        "count": 577
       },
       {
         "id": "fractal-folding",
@@ -650,7 +650,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 562
+        "count": 556
       },
       {
         "id": "simulation-fluid",
@@ -660,12 +660,12 @@
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 527
+        "count": 529
       },
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 374
+        "count": 373
       },
       {
         "id": "audio-sound",
@@ -680,7 +680,7 @@
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 576
+        "count": 575
       },
       {
         "id": "optimization-code-golf",
