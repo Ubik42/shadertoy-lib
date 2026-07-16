@@ -605,7 +605,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 930
+        "count": 931
       },
       {
         "id": "raymarching-sdf",
@@ -625,7 +625,7 @@
       {
         "id": "volumetric-clouds",
         "title": "体积渲染 / 云 / 大气",
-        "count": 455
+        "count": 456
       },
       {
         "id": "water-terrain-nature",
@@ -645,7 +645,7 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 572
+        "count": 570
       },
       {
         "id": "multi-pass-feedback",
@@ -675,12 +675,12 @@
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 438
+        "count": 437
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 580
+        "count": 578
       },
       {
         "id": "optimization-code-golf",
