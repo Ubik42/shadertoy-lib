@@ -615,7 +615,7 @@
       {
         "id": "procedural-noise",
         "title": "程序噪声 / fBM",
-        "count": 579
+        "count": 578
       },
       {
         "id": "fractal-folding",
@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 822
+        "count": 823
       },
       {
         "id": "path-tracing",
@@ -650,7 +650,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 554
+        "count": 553
       },
       {
         "id": "simulation-fluid",
@@ -665,7 +665,7 @@
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 376
+        "count": 375
       },
       {
         "id": "audio-sound",
@@ -675,12 +675,12 @@
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 439
+        "count": 438
       },
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 584
+        "count": 583
       },
       {
         "id": "optimization-code-golf",
@@ -690,7 +690,7 @@
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 772
+        "count": 773
       }
     ],
     "pass_types": [
