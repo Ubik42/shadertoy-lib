@@ -605,7 +605,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 931
+        "count": 929
       },
       {
         "id": "raymarching-sdf",
@@ -620,7 +620,7 @@
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 262
+        "count": 261
       },
       {
         "id": "volumetric-clouds",
@@ -645,12 +645,12 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 574
+        "count": 576
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 559
+        "count": 558
       },
       {
         "id": "simulation-fluid",
@@ -670,12 +670,12 @@
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 84
+        "count": 83
       },
       {
         "id": "interaction-game-ui",
         "title": "交互 / 游戏 / UI",
-        "count": 437
+        "count": 439
       },
       {
         "id": "texture-media",
@@ -690,7 +690,7 @@
       {
         "id": "visual-composition",
         "title": "视觉构图 / 风格",
-        "count": 772
+        "count": 773
       }
     ],
     "pass_types": [

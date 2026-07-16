@@ -51,23 +51,23 @@ npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 
 ## 检索主题（非分类）
 
-- `shader-fundamentals` (931): Shader 基础与坐标系统
+- `shader-fundamentals` (929): Shader 基础与坐标系统
 - `raymarching-sdf` (803): 光线步进 / 距离场 SDF
 - `procedural-noise` (578): 程序噪声 / fBM
-- `fractal-folding` (262): 分形 / 空间折叠
+- `fractal-folding` (261): 分形 / 空间折叠
 - `volumetric-clouds` (456): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (288): 水体 / 地形 / 自然
 - `lighting-materials` (823): 光照 / 材质
 - `path-tracing` (71): 路径追踪 / 光线追踪
-- `postprocessing` (574): 后处理 / 图像滤镜
-- `multi-pass-feedback` (559): 多 Pass / 反馈
+- `postprocessing` (576): 后处理 / 图像滤镜
+- `multi-pass-feedback` (558): 多 Pass / 反馈
 - `simulation-fluid` (257): 模拟 / 流体状态
 - `patterns-geometry` (528): 图案 / 几何 / 平铺
 - `space-energy` (374): 太空 / 火焰 / 能量
-- `audio-sound` (84): 音频 / 声音
-- `interaction-game-ui` (437): 交互 / 游戏 / UI
+- `audio-sound` (83): 音频 / 声音
+- `interaction-game-ui` (439): 交互 / 游戏 / UI
 - `texture-media` (579): 纹理 / 媒体采样
 - `optimization-code-golf` (203): 优化 / 短代码
-- `visual-composition` (772): 视觉构图 / 风格
+- `visual-composition` (773): 视觉构图 / 风格
 
 已索引 shader 数量：1000
