@@ -650,7 +650,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 554
+        "count": 550
       },
       {
         "id": "simulation-fluid",
@@ -660,7 +660,7 @@
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 524
+        "count": 525
       },
       {
         "id": "space-energy",
@@ -680,12 +680,12 @@
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 586
+        "count": 584
       },
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 206
+        "count": 205
       },
       {
         "id": "visual-composition",
