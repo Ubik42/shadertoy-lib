@@ -51,23 +51,23 @@ npm run knowledge:chunk-query -- --q="oilArt 黑屏" --type=risk --context
 
 ## 检索主题（非分类）
 
-- `shader-fundamentals` (927): Shader 基础与坐标系统
+- `shader-fundamentals` (925): Shader 基础与坐标系统
 - `raymarching-sdf` (804): 光线步进 / 距离场 SDF
 - `procedural-noise` (578): 程序噪声 / fBM
-- `fractal-folding` (261): 分形 / 空间折叠
-- `volumetric-clouds` (457): 体积渲染 / 云 / 大气
+- `fractal-folding` (263): 分形 / 空间折叠
+- `volumetric-clouds` (462): 体积渲染 / 云 / 大气
 - `water-terrain-nature` (289): 水体 / 地形 / 自然
 - `lighting-materials` (824): 光照 / 材质
 - `path-tracing` (71): 路径追踪 / 光线追踪
-- `postprocessing` (577): 后处理 / 图像滤镜
-- `multi-pass-feedback` (558): 多 Pass / 反馈
-- `simulation-fluid` (257): 模拟 / 流体状态
-- `patterns-geometry` (528): 图案 / 几何 / 平铺
+- `postprocessing` (586): 后处理 / 图像滤镜
+- `multi-pass-feedback` (562): 多 Pass / 反馈
+- `simulation-fluid` (259): 模拟 / 流体状态
+- `patterns-geometry` (527): 图案 / 几何 / 平铺
 - `space-energy` (374): 太空 / 火焰 / 能量
 - `audio-sound` (83): 音频 / 声音
-- `interaction-game-ui` (440): 交互 / 游戏 / UI
-- `texture-media` (580): 纹理 / 媒体采样
+- `interaction-game-ui` (442): 交互 / 游戏 / UI
+- `texture-media` (576): 纹理 / 媒体采样
 - `optimization-code-golf` (203): 优化 / 短代码
-- `visual-composition` (774): 视觉构图 / 风格
+- `visual-composition` (776): 视觉构图 / 风格
 
 已索引 shader 数量：1000
