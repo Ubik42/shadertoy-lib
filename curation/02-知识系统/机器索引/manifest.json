@@ -615,17 +615,17 @@
       {
         "id": "procedural-noise",
         "title": "程序噪声 / fBM",
-        "count": 577
+        "count": 576
       },
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 263
+        "count": 264
       },
       {
         "id": "volumetric-clouds",
         "title": "体积渲染 / 云 / 大气",
-        "count": 462
+        "count": 463
       },
       {
         "id": "water-terrain-nature",
@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 826
+        "count": 827
       },
       {
         "id": "path-tracing",
@@ -650,7 +650,7 @@
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 552
+        "count": 553
       },
       {
         "id": "simulation-fluid",
