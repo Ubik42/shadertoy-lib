@@ -29,73 +29,111 @@ deep_status: reviewed_visual_and_code_crt_screen_pipeline_preview_issue
 引用 公共逻辑::昂贵场查询的预计算加速层
 引用 公共逻辑::距离场几何与材质载荷同步合并
 引用 公共逻辑::固定纹素结构化反馈状态表
+输入
+    当前像素、屏幕尺寸、时间、帧号与鼠标：像素/尺寸/秒/整数/交互状态
+    键盘纹理：Buffer A.iChannel1 与 Buffer B.iChannel1；默认可见分支不读取
+    Buffer A 自反馈：上一帧字符显存、程序区、光标和解释器状态
+    屏幕风格纹理：Buffer B.iChannel2，默认 SHADERTOY 分支的 Stamp/Wood 风格会采样
+    外部 LDR cubemap：Cube A.iChannel0
+    桌面纹理：Buffer C.iChannel2
+输出
+    最终颜色：RGBA，Image 输出显示颜色且 A=1
+核心数据
+    可选字符机状态：Buffer A 帧间状态；40x20字符显存、y>=30程序行、固定状态纹素，RGBA保存字符码/前景色/背景色/标志
+    屏幕内容：当前帧 Buffer B RGBA；默认是解析 Shadertoy 字标，不依赖 Buffer A
+    HDR-like 环境：Cube A cubemap；前121帧写入，之后依赖 discard 保留旧结果
+    CRT 几何记录：记录<近似距离、对象ID、局部UVW>，布尔运算时整体替换
+    场景颜色深度：Buffer C RGBA，RGB=线性HDR场景色，A=首条射线的非负近似深度；纹素0..2改存当前相机
+    TAA历史状态：Buffer D 自反馈；普通纹素RGB=历史颜色、A=深度，纹素0..2=当前相机，3..5=上一帧相机
+    相机状态：记录<世界位置、世界目标、FOV角度、像素抖动、对焦距离>
 
-fBufferBActiveScreen()
-  当前只启用 SHADERTOY 宏；C64、SPECTRUM、ELITE、MANDELBROT 均为编译期关闭分支
-  以 2 x 2 子像素做固定 4 次抗锯齿
-  每 5 秒切换一组 UV 布局和表面风格，并在段首段尾淡入淡出
-  用曲线、三角形和四边形生成 Shadertoy 字标
-  Stamp/Wood 风格读取 iChannel2 纹理
-  输出当前可见的屏幕内容；不读取 Buffer A [1]
+Pass/模块依赖
+    Common -> Buffer C、Buffer D、Image：相机状态编解码与固定纹素存储
+    Buffer A(读取上一帧自身+键盘) -> Buffer B.iChannel0：仅启用 C64 宏时可见；默认 SHADERTOY 宏下为死链
+    Buffer B(当前帧+风格纹理) -> Buffer C.iChannel0：默认屏幕内容
+    Cube A(前121帧读取外部cubemap，之后保留自身结果) -> Buffer C.iChannel1：反射与天空环境
+    Buffer C(当前帧屏幕+环境+桌面纹理) -> Buffer D.iChannel0：抖动场景颜色、深度和当前相机
+    Buffer D(当前Buffer C+上一帧自身) -> Image.iChannel0：TAA颜色深度与两帧相机
 
-fBufferAOptionalC64State()
-  以自反馈纹理保存 40 x 20 字符显存和 y >= 30 的程序行
-  前 3 帧初始化；每帧最多扫描 50 行程序、33 个 PRINT 字符和 64 个键位
-  解析 LIST、RUN、GOTO、PRINT 和带行号程序
-  输出字符/颜色/光标状态
-  当前 SHADERTOY 分支不消费该输出 [2]
+顶层流程
+    默认编译条件 = SHADERTOY启用；C64、SPECTRUM、ELITE、MANDELBROT关闭
+    [1] f生成当前编译分支屏幕 = f选择编译期屏幕生成器(默认SHADERTOY分支, 2x2固定抗锯齿, 每5秒切换UV与风格)
+    [2] 可选字符机状态_当前帧 = f推进C64字符解释器(上一帧Buffer A, 键盘纹理, 首3帧初始化, 每帧有限扫描预算)
+    屏幕内容 = f生成当前编译分支屏幕(当前像素, 时间)
 
-fCubeA()
-  读取外部 LDR cubemap
-  color = color * color
-  color = -log2(1 - 0.999 * color)
-  iFrame > 120 时 discard，保留预计算结果 [3]
+    如果 帧号 <= 120：
+        环境LDR = textureLod(外部LDR cubemap, 当前立方体方向, 0)
+        [3] HDR-like环境 = -log2(1 - 0.999*(环境LDR*环境LDR))
+    否则：
+        discard 当前Cube写入，并依赖宿主保留前一帧环境
 
-fBufferCCRTScene(ray)
-  构造桌面、底座、电视外壳、屏幕凹槽、弧面 CRT 和 chrome 球体
-  距离、对象 id、局部 UVW 作为一个 SceneResult 同步做并、差运算
-  最多执行 3 次反射：
-    fTraceScene 最多 128 步
-    abs(dist) < 0.0001 * t 或 t > 10 时停止
-    命中后以 4 次场查询估算法线
-    方向光和点光阴影各最多 16 步，AO 固定 5 次
-    屏幕材质调用 fSampleScreen
-  把首个命中的深度写 alpha
-  将当前相机状态写入输出的 0..2 号 texel [4]
+    当前相机 = f按5秒镜头段插值相机(时间, 鼠标可覆盖)
+    当前相机.像素抖动 = f由时间哈希生成半像素范围抖动(时间)
+    抖动射线 = f由相机和当前像素生成世界射线(当前相机, 当前像素+抖动)
+    [4] 场景颜色深度 = f追踪三层反射CRT场景(抖动射线, 屏幕内容, HDR-like环境, 桌面纹理)
+    [5] f采样曲面CRT屏幕 = f以局部UVW采样屏幕内容并叠加RGB子像素、扫描线与干扰噪声
+    将 当前相机 写入 Buffer C 纹素0..2，覆盖这些位置原本的场景颜色深度
 
-fSampleScreen(screenUVW)
-  读取 Buffer B 的程序屏幕
-  叠加 RGB Bayer 子像素矩阵、扫描线、逐行干扰、黑电平和 emissive
-  仅在 CRT 局部 UV 边界内发光 [5]
+    当前相机 = f从Buffer C纹素0..2读取相机()
+    上一帧相机 = f从上一帧Buffer D纹素0..2读取相机()
+    当前颜色深度 = f去抖动采样Buffer C(当前像素, 当前相机.像素抖动)
+    [6] TAA颜色深度 = f重投影并约束历史(当前颜色深度, Buffer C, 上一帧Buffer D, 当前相机, 上一帧相机)
+    TAA颜色深度.rgb += f生成每像素时间噪声(幅度=0.03)
+    将 当前相机 写入 Buffer D纹素0..2；将 上一帧相机 写入纹素3..5
 
-fBufferDTAA()
-  从 Buffer C 的 0..2 texel 读当前相机，从自身 0..2 texel 读上一帧相机
-  去掉当前 jitter，按当前深度重建世界位置，并投影到历史 UV
-  读取当前 3 x 3 邻域，在 tonemap 空间计算颜色 min/max
-  历史颜色落在包围盒内时：0.9 * history + 0.1 * current
-  否则只用 current；再加幅度 0.03 的时间噪声
-  写回当前相机 0..2 与上一相机 3..5 [6]
+    当前相机 = f从Buffer D纹素0..2读取相机()
+    上一帧相机 = f从Buffer D纹素3..5读取相机()
+    中心样本 = texelFetch(Buffer D, 当前像素)
+    历史投影坐标 = f由中心深度重建世界点并投影到上一帧(中心样本.a, 当前相机, 上一帧相机)
+    [7] 镜头颜色 = f以64个样本合并景深与运动模糊(Buffer D, 当前像素, 中心样本, 历史投影坐标, 当前相机.对焦距离)
+    最终颜色 = f应用暗角与有理色调映射(镜头颜色)
+    输出 最终颜色
 
-fImage()
-  读取 Buffer D 的当前/上一相机和中心颜色深度
-  固定循环 64 taps：
-    第 0 tap 为中心
-    其余 63 tap 按 golden angle 分布
-    由焦外 CoC 决定半径，并沿上一帧投影方向混入运动模糊
-    仅累计 depth > 0 的 tap，权重为 max(0.001, CoC)
-  加暗角并 tonemap [7]
+关键子过程
+    函数 f追踪三层反射CRT场景(
+        首射线：记录<世界空间起点、单位方向>,
+        屏幕内容：采样器<当前帧RGBA>,
+        环境：采样器<HDR-like cubemap>,
+        桌面纹理：采样器<二维颜色>
+    ) -> RGBA<RGB线性场景色，A首射线深度>:
+        剩余吞吐量 = (1,1,1); 累计颜色 = (0,0,0)
+        固定循环3次，无基于吞吐量的提前停止：
+            追踪最多128步；abs(场距离)<0.0001*行进距离 或 行进距离>10 时停止
+            如果未命中：本层颜色 = HDR-like环境(射线方向); 反射权重 = 0
+            否则：
+                以4次场查询估计法线
+                如果对象是屏幕：自发光 = f采样曲面CRT屏幕(屏幕局部UVW, 屏幕内容)
+                方向光阴影与点光阴影各最多16步；AO固定5次
+                本层颜色 = 直接光照 + 自发光 + 经验大气
+                反射权重 = f按菲涅耳与材质计算RGB权重()
+                射线 = 反射射线
+            累计颜色 += 剩余吞吐量*本层颜色
+            剩余吞吐量 *= 反射权重
+        返回 (2*max(累计颜色,0), 首次追踪深度)
+        说明：这里没有路径样本PDF、显式光源概率或随机终止；“吞吐量”只是三次确定性镜面反射权重
+
+    函数 f重投影并约束历史(...) -> RGBA<当前帧TAA颜色深度>:
+        用当前深度重建世界点，并投影到上一帧UV
+        如果历史UV在0..1内：
+            从当前Buffer C读取3x3邻域，在tonemap空间求RGB最小/最大值
+            历史颜色 = 采样上一帧Buffer D
+            如果历史tonemap颜色逐通道落入包围盒±0.001：RGB = 0.1*当前 + 0.9*历史
+        返回颜色与当前深度
+        风险：边缘像素的3x3 texelFetch可能访问纹理范围外；源码没有钳制邻域坐标
 ```
 
 ### 逻辑梳理
 
-1. 当前可见管线不是旧说明中的 C64/BASIC：Buffer B 顶部实际只定义 `SHADERTOY`，所以它独立生成 Shadertoy 字标；Buffer A 虽持续运行字符状态机，但默认 Buffer B 不读取它。
-2. 默认依赖链为 `Buffer B 屏幕内容 + Cube A 环境 -> Buffer C 三维 CRT -> Buffer D TAA -> Image 景深/运动模糊`。Buffer D 自反馈保存历史，Buffer C/D 的保留 texel共同传递相机。
-3. Buffer A 的 BASIC 分支仍是完整的可选系统：40 x 20 字符显存、程序区和两个状态 texel共享一张纹理；`GOTO` 识别条件重复检查 `c2` 且未检查 `c4`，因此源码实现会接受比注释预期更宽的 `GOT*`。
-4. Buffer B 的 Spectrum、C64、Elite 和 Mandelbrot 均为编译期替代分支；其中 Mandelbrot 最多 512 次迭代、Elite 有 30 顶点线框，但默认运行时不承担这些成本。
-5. Buffer C 把距离、对象 id 和局部 UVW 绑在 `SceneResult` 中传播，确保布尔组合选中几何时也选中对应材质坐标。它最多做 3 次反射，每次均可能触发 128 步主追踪、法线、双阴影和 AO。
-6. Cube A 是有限帧预计算层：前 120 帧将 LDR 环境扩展为 HDR-like 数据，之后 `discard` 保持反馈结果，供玻璃、chrome 和背景反射采样。
-7. Buffer D 通过世界位置重投影历史，并只在历史颜色落入当前 3 x 3 tonemap 包围盒时采用 0.9 历史权重；这降低鬼影，但保留相机状态的像素必须避开普通画面采样。
-8. 消融时，将 Buffer B 宏改为 C64 才会使 Buffer A 进入可见链路；关闭 `SampleScreen` 的子像素/扫描线/干扰仍保留弧面 CRT；去掉 Buffer D 历史混合会暴露相机 jitter；去掉 Image 的其余 63 tap 会移除景深和运动模糊。
+一句话心智模型：先生成电视内的屏幕内容和可复用环境，再把它们放进三维 CRT 场景，最后用上一帧相机稳定抖动并合成摄影镜头模糊。
+
+1. **选择屏幕内容生产者。** Buffer B 的编译宏决定整套屏幕生成器，默认只启用 SHADERTOY，以2x2四样本绘制字标并每5秒切换布局和材质。它输出当前帧屏幕纹理给 Buffer C；Spectrum、C64、Elite和最多512轮的Mandelbrot都不会在默认运行时执行。
+2. **维持可选但默认不可见的字符机。** Buffer A 每帧读取上一帧自身和键盘，更新40x20字符显存、程序行、光标与解释器状态；前3帧初始化，LIST/RUN每帧最多扫描50行，PRINT最多查33字符，键盘最多查64键。只有切换到C64宏时Buffer B才消费它；`GOTO`判断重复检查`c2`而遗漏`c4`，会错误接受更宽的`GOT*`输入。
+3. **预热反射环境。** 外部LDR cubemap在帧号0..120逐方向平方并做对数扩展，产出HDR-like Cube A供天空、玻璃感外壳和chrome球采样。帧号大于120后直接`discard`，因此结果依赖宿主保留先前cubemap；重置或不支持该保留协议会使环境缺失。
+4. **把屏幕内容嵌入带载荷的CRT几何。** Buffer C用同一`SceneResult`携带距离、对象ID和局部UVW，桌面、外壳、凹槽、弧面屏幕和球体做并差时整份载荷同步选择。主射线最多追踪128步，命中屏幕后局部UVW采样Buffer B并叠RGB子像素、扫描线、黑电平和干扰，输出可参与光照的自发光表面。
+5. **以固定三层反射合成场景。** 每个像素固定执行三轮射线层，每轮可能追加4次法线查询、两条各最多16步的阴影和5点AO；反射权重逐RGB乘入剩余吞吐量。它没有随机路径样本、PDF、显式光源采样分布或俄罗斯轮盘，预算耗尽也没有额外收敛判断；首轮距离写入Alpha供时域与景深使用。
+6. **通过保留纹素传递相机。** Buffer C把当前相机覆盖写入纹素0..2；Buffer D从这里读取当前相机，并从自身上一帧纹素0..2读取历史相机。完成TAA后，Buffer D再把当前相机写到0..2、旧相机写到3..5，Image由这六个固定纹素恢复两帧投影关系；这些位置不再是普通画面样本。
+7. **约束历史累计。** Buffer D用当前深度重建世界点并投影到上一帧，只在历史UV有效且历史tonemap颜色落入当前3x3包围盒时采用0.9历史权重，否则保留当前颜色。产出的TAA颜色降低相机抖动；边缘3x3读取未钳制，历史深度也没有独立反遮挡测试，因此仍有越界与鬼影边界。
+8. **用同一采样环完成镜头后期。** Image以中心样本初始化，再用63个黄金角样本同时沿CoC圆盘和前后帧投影方向偏移，只累计深度大于0的样本并以`max(0.001, CoC)`加权。暗角和有理tonemap闭合最终画面；移除63个邻域样本会同时消除景深与运动模糊，移除TAA历史混合则会直接暴露Buffer C的相机jitter。
 
 ### 关键算法
 

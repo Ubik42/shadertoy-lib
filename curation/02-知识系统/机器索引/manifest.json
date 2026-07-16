@@ -610,7 +610,7 @@
       {
         "id": "raymarching-sdf",
         "title": "光线步进 / 距离场 SDF",
-        "count": 805
+        "count": 804
       },
       {
         "id": "procedural-noise",
@@ -625,7 +625,7 @@
       {
         "id": "volumetric-clouds",
         "title": "体积渲染 / 云 / 大气",
-        "count": 464
+        "count": 463
       },
       {
         "id": "water-terrain-nature",
@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 829
+        "count": 828
       },
       {
         "id": "path-tracing",
@@ -645,17 +645,17 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 589
+        "count": 588
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 559
+        "count": 560
       },
       {
         "id": "simulation-fluid",
         "title": "模拟 / 流体状态",
-        "count": 260
+        "count": 259
       },
       {
         "id": "patterns-geometry",
@@ -665,7 +665,7 @@
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 374
+        "count": 375
       },
       {
         "id": "audio-sound",
@@ -680,7 +680,7 @@
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 573
+        "count": 572
       },
       {
         "id": "optimization-code-golf",
