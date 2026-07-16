@@ -30,6 +30,7 @@
     "curation:deep-draft-backfill": "tsx run-tool.mjs scripts/backfill-deep-generated-drafts.ts",
     "curation:normalize-reports": "tsx run-tool.mjs scripts/normalize-deep-report-structure.ts",
     "curation:validate-teaching": "tsx run-tool.mjs scripts/validate-deep-teaching-reports.ts",
+    "curation:plan-teaching-v2": "tsx run-tool.mjs scripts/build-teaching-v2-migration-plan.ts",
     "knowledge:build": "tsx run-tool.mjs scripts/build-knowledge-index.ts",
     "knowledge:related-build": "tsx run-tool.mjs scripts/build-related-index.ts",
     "knowledge:query": "tsx run-tool.mjs scripts/query-knowledge.ts",
