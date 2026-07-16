@@ -605,7 +605,7 @@
       {
         "id": "shader-fundamentals",
         "title": "Shader 基础与坐标系统",
-        "count": 929
+        "count": 931
       },
       {
         "id": "raymarching-sdf",
@@ -620,7 +620,7 @@
       {
         "id": "fractal-folding",
         "title": "分形 / 空间折叠",
-        "count": 260
+        "count": 262
       },
       {
         "id": "volumetric-clouds",
@@ -630,7 +630,7 @@
       {
         "id": "water-terrain-nature",
         "title": "水体 / 地形 / 自然",
-        "count": 287
+        "count": 288
       },
       {
         "id": "lighting-materials",
@@ -645,12 +645,12 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 572
+        "count": 573
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 553
+        "count": 557
       },
       {
         "id": "simulation-fluid",
@@ -660,12 +660,12 @@
       {
         "id": "patterns-geometry",
         "title": "图案 / 几何 / 平铺",
-        "count": 526
+        "count": 527
       },
       {
         "id": "space-energy",
         "title": "太空 / 火焰 / 能量",
-        "count": 375
+        "count": 374
       },
       {
         "id": "audio-sound",
