@@ -26,27 +26,61 @@ deep_status: reviewed_visual_and_code
 引用 公共逻辑::二维SDF组合与覆盖率
 引用 公共逻辑::屏幕导数阈值抗锯齿
 
-函数 f绘制Power肖像(像素, 时间):
-    [1] 建立纵向归一化坐标，用两组 3 octave fBM 抖动画面，并求周期 shift、局部 displacement 与 stroke
-    [2] 在复对数坐标中组合 19 octave 的多层 fBM 和 3x3 Voronoi，得到流动背景
-    [3] 按“后发、身体、头、嘴、鼻、血迹、前发”的顺序计算二维距离并 alpha over
-    对每个填充、描边或高光距离:
-        [4] 用 fwidth 控制边界覆盖率，再与当前不透明底图合成
-    如果 像素位于 uv.y > -0.1:
-        [5] 额外求头部、牙齿、舌头、鼻子和血迹；否则保留大距离占位
-    [6] 做底部渐隐、分通道幂调色、暗角和高频噪声
-    输出不透明 RGB
+输入
+    像素坐标、画面分辨率、时间
+    iChannel3 音乐流采样器（已绑定但未读取）
+输出
+    当前像素的不透明角色插画颜色
+核心数据
+    uv: 按画面高度归一化的二维构图坐标
+    Params: 当前像素共享的时间、周期位移、噪声位移与描边宽度
+    final_color: 按画家顺序持续 alpha over 的不透明颜色
+    dhead/dmouth/dbody/dbhair: 后续前发裁切复用的二维近似距离
+Pass/模块依赖
+    Common模块 -> 提供噪声、二维距离、覆盖率和alpha合成函数
+    Image Pass -> 只消费Common函数与内建输入；不采样iChannel3，不读取上一帧
+
+f建立角色共享参数(uv, 时间) -> Params:
+    [1] 用两次3-octave fBM产生全画面抖动，再组合周期位移、2-octave逐像素位移与fwidth描边
+    返回 抖动后的uv与Params
+
+f求复对数流动背景(uv, 时间) -> RGB颜色:
+    复对数坐标 = (log(length(uv)), atan(uv.y, uv.x)) 并沿x随时间平移
+    [2] 组合5+5+4+5个fBM octave，再查询3乘3 Voronoi
+    返回 经多层颜色混合后的背景
+
+f按距离叠加图层(final_color, 距离, 图层颜色, 描边与遮罩) -> 更新后的颜色:
+    用fwidth控制距离零线的覆盖率，并生成填充、描边或高光alpha
+    返回 图层按alpha over合成到当前不透明底图后的颜色
+
+顶层流程
+    uv = f按画面高度归一化并调整构图(像素坐标, 画面分辨率)
+    uv, Params = f建立角色共享参数(uv, 时间)
+    final_color = f求复对数流动背景(uv, 时间)
+    [3] dbhair = f绘制后发并合成(final_color, uv, Params)
+    dbody = f绘制身体并合成(final_color, uv, Params)
+    [4] 所有填充、描边和高光调用f按距离叠加图层，以fwidth覆盖率更新final_color
+    dhead = 1e9; dmouth = 1e9
+    如果 uv.y > -0.1:
+        [5] dhead = f绘制头部并合成(final_color, uv, Params)
+        dmouth = f绘制嘴、牙齿与舌头并合成(final_color, uv, Params)
+        final_color = f绘制鼻子与血迹并合成(final_color, uv, Params, dhead, dmouth)
+    final_color = f绘制前发并合成(final_color, uv, Params, dhead, dbody, dbhair)
+    [6] final_color.rgb = f做底部渐隐、通道幂调色、暗角与高频噪声(final_color.rgb, uv)
+    输出颜色 = (final_color.rgb, 1)
 ```
 
 ### 逻辑梳理
 
-1. shader.json 只有 Common 与 Image。Common 提供颜色、hash/noise、圆/盒/线/三角/胶囊/蛋形/二次 Bezier 距离、平滑布尔、抗锯齿和 alpha 宏；Image 负责角色分层。绑定在 iChannel3 的 musicstream 从未被 Common 或 Image 采样。
-2. 像素坐标按屏高归一化后放大 1.5。两次 3 octave fBM 只依赖时间，形成全画面小幅平移；另一次 2 octave fBM 产生逐像素 displacement，既扰动局部细节，也进入 stroke 宽度。
-3. background 先转到复对数坐标，再计算 5、5、4、5 共 19 次 noise octave，并调用一个 3x3 Voronoi。时间只沿对数坐标 x 平移，所以背景读成绕中心流动的纹理。
-4. 角色严格按 painter 顺序绘制：后发在身体后面；身体含轮廓、锁骨、手臂、胸部和高光；上半屏再叠头、嘴、鼻和血；前发最后压住脸与身体。
-5. make_mouth 用两条二次 Bezier 的局部切线坐标重复上下牙齿；make_head 用蛋形、非均匀胶囊和平滑布尔拼头与耳；身体和头发大量使用 Bezier、有符号曲线和 hook 裁切。
-6. LayerFlat、LayerStroked、LayerStrokedMask 最终都调用 alpha_blend_inplace。final_color 从 alpha=1 的背景开始，因此自定义 alpha 公式在当前路径上等价于把新层按其 alpha 覆盖到不透明底图。
-7. 最后先按 uv.y 把底部压黑，再做多轮非线性颜色幂、全屏暗角与一层 500 倍频 value noise。没有反馈、raymarch 或多 Pass 资源采样。
+一句话心智模型：Common 提供一套二维距离与覆盖率画笔，Image 用固定画家顺序把背景、身体、脸和头发逐层覆盖成一张动态海报。
+
+1. **建立共享构图参数。** 像素按屏高归一化并放大 1.5，两次 3-octave fBM 产生全画面平移，另一次 2-octave fBM 生成逐像素 displacement；这些量与 `fwidth` 汇入 `Params`，供后续所有角色层使用。
+2. **生成流动底图。** 抖动后的 `uv` 转到复对数坐标，四组 fBM 共消费 19 个 octave，再接一个 3×3 Voronoi；时间沿对数 x 轴平移，使结果围绕画面中心流动并成为不透明合成底图。
+3. **装配后层轮廓。** 后发先写入，身体再消费同一 `uv` 和 `Params`，用 Bezier、线段、三角和胶囊距离组合轮廓、锁骨、手臂、胸部与高光；两者返回的距离继续供前发遮罩使用。
+4. **条件绘制脸部。** 仅当 `uv.y>-0.1` 时，头、嘴、鼻和血迹依次覆盖身体；嘴部沿两条二次 Bezier 的局部切线坐标重复牙齿，血迹还增加 4-octave fBM。下半屏保留 `1e9` 距离占位，明确关闭相关前发裁切。
+5. **以前发封闭层次。** 前发始终执行，消费头、身体和后发距离决定卷发、阴影与皮肤遮挡；由此完成“后发 -> 身体 -> 脸 -> 前发”的前后关系，无需深度缓冲。
+6. **把距离变成覆盖率。** 每个填充、描边和高光都经 `AAstep` 使用 `fwidth` 转成 alpha，再覆盖到从 alpha=1 开始的 `final_color`；这一步让几何距离真正变成可见边缘，也暴露三根分支把平方距离误作 Bezier 参数的源码缺陷。
+7. **完成海报调色。** 合成色先在底部渐隐，再经多轮分通道幂、四边暗角和 500 倍频噪声输出；绑定的 `iChannel3` 音乐流始终未采样，整个结果也没有反馈或上一帧依赖。
 
 ### 关键算法
 

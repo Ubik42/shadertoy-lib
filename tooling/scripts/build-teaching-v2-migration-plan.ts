@@ -26,6 +26,8 @@ const repoRoot = process.cwd();
 const mapPath = resolve(repoRoot, 'curation/02-知识系统/1000个Shader学习地图与分类树.md');
 const indexPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/shader-index.json');
 const outputPath = resolve(repoRoot, 'curation/02-知识系统/机器索引/teaching-v2-migration-plan.json');
+const baselineComplete = 96;
+const waveSize = 48;
 
 function extractSection(text: string, heading: string): string {
   const match = new RegExp(`^### ${heading}\\r?$`, 'm').exec(text);
@@ -97,6 +99,9 @@ entries.sort((a, b) => a.sequence - b.sequence);
 if (entries.length !== 1000) throw new Error(`Expected 1000 map entries, found ${entries.length}`);
 
 const pending = entries.filter((entry) => entry.status === 'pending');
+const complete = entries.length - pending.length;
+const migrated = Math.max(0, complete - baselineComplete);
+const waveOffset = Math.floor(migrated / waveSize);
 const waves: Array<{
   wave: number;
   start_sequence: number;
@@ -109,7 +114,7 @@ const waves: Array<{
 
 let cursor = 0;
 while (cursor < pending.length) {
-  const batch = pending.slice(cursor, cursor + 48);
+  const batch = pending.slice(cursor, cursor + waveSize);
   const complexRatio = batch.filter((entry) => entry.complexity === 'complex').length / batch.length;
   const desiredShardCount = complexRatio >= 0.3 ? 8 : 6;
   const shardCount = Math.min(desiredShardCount, Math.ceil(batch.length / 4));
@@ -118,7 +123,7 @@ while (cursor < pending.length) {
     const end = Math.floor((index + 1) * batch.length / shardCount);
     return { shard: index + 1, report_paths: batch.slice(start, end).map((entry) => entry.report_path) };
   });
-  const wave = waves.length + 1;
+  const wave = waveOffset + waves.length + 1;
   for (const shard of shards) {
     for (const reportPath of shard.report_paths) {
       const entry = batch.find((candidate) => candidate.report_path === reportPath);
@@ -151,13 +156,17 @@ const output = {
   validation_command: 'npm --prefix tooling run curation:validate-teaching -- --v2 <reports...>',
   totals: {
     reports: entries.length,
-    complete: entries.filter((entry) => entry.status === 'complete').length,
+    baseline_complete: baselineComplete,
+    complete,
+    migrated,
     remaining: pending.length,
     waves: waves.length,
+    next_wave: waves[0]?.wave ?? null,
+    partial_wave_size: migrated % waveSize,
   },
   scheduling: {
     max_workers: 8,
-    wave_size: 48,
+    wave_size: waveSize,
     simple_worker_count: 6,
     complex_worker_count: 8,
     validation_batch_size: 4,
