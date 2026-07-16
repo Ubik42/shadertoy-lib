@@ -635,7 +635,7 @@
       {
         "id": "lighting-materials",
         "title": "光照 / 材质",
-        "count": 824
+        "count": 826
       },
       {
         "id": "path-tracing",
@@ -645,12 +645,12 @@
       {
         "id": "postprocessing",
         "title": "后处理 / 图像滤镜",
-        "count": 586
+        "count": 587
       },
       {
         "id": "multi-pass-feedback",
         "title": "多 Pass / 反馈",
-        "count": 556
+        "count": 552
       },
       {
         "id": "simulation-fluid",
@@ -670,7 +670,7 @@
       {
         "id": "audio-sound",
         "title": "音频 / 声音",
-        "count": 83
+        "count": 84
       },
       {
         "id": "interaction-game-ui",
@@ -680,12 +680,12 @@
       {
         "id": "texture-media",
         "title": "纹理 / 媒体采样",
-        "count": 575
+        "count": 574
       },
       {
         "id": "optimization-code-golf",
         "title": "优化 / 短代码",
-        "count": 203
+        "count": 202
       },
       {
         "id": "visual-composition",

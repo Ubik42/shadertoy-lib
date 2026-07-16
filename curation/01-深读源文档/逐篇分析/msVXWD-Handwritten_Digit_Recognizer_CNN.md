@@ -32,46 +32,64 @@ deep_status: reviewed_visual_and_code_mnist_cnn_shader_deep
 ```text
 引用 公共逻辑::纹理化多Pass小型神经网络推理
 引用 公共逻辑::反馈状态生命周期
+输入
+    当前像素：二维位置，像素空间
+    屏幕尺寸：二维尺寸，单位=像素
+    鼠标状态：xy=像素空间位置，z=按下标识，w=新点击标识
+    字体图集：16x16 字形纹理，Image iChannel3，repeat+mipmap
+    固定模型参数：两层 5x5 卷积权重、80x10 全连接权重及 MNIST mean/std
+输出
+    最终颜色：RGBA，CNN 中间特征、概率柱、预测数字与输入画布的可视化
+核心数据
+    画布状态：Buffer A 读上一帧并写当前帧，RGB=笔迹强度 0..1
+    Buffer B 状态：当前帧 Conv1=8x24x24；Pool1=8x12x12 从上一帧 B 生成
+    Buffer C 状态：当前帧 Conv2=5x8x8；Pool2=5x4x4 从上一帧 C 生成
+    Buffer D logits：当前帧 10 个标量，第 0 行前 10 个像素
 
-函数 f更新输入画布(像素坐标, 上一帧画布, 鼠标):
-    笔刷 = f圆形平滑覆盖(鼠标.xy-像素坐标) * f鼠标按下门控()
-    [1] 新值 = f钳制(f采样上一帧画布(像素坐标) + 笔刷, 0, 1)
-    如果 鼠标.w 表示新点击: 新值 = 0
-    返回 新值
+Pass/模块依赖
+    Buffer A 当前帧：iChannel0=上一帧 Buffer A -> 写画布状态
+    Buffer B 当前帧：iChannel0=当前帧 Buffer A，iChannel1=上一帧 Buffer B -> 写 Conv1、Pool1 和输入预览
+    Buffer C 当前帧：iChannel0=当前帧 Buffer B，iChannel1=上一帧 Buffer C -> 写 Conv2 和 Pool2
+    Buffer D 当前帧：iChannel0=当前帧 Buffer C -> 写 10 个 logits
+    Image 当前帧：iChannel0/1/2=当前帧 B/C/D，iChannel3=字体图集 -> 写最终颜色
 
-函数 f计算BufferB(像素坐标, 当前画布, 上一帧BufferB):
-    如果 位于 8x12x12 Pool1 区:
-        [2] 返回 上一帧Conv1对应2x2区域的最大值再ReLU
-    如果 位于 8x24x24 Conv1 区:
-        返回 当前28x28输入归一化后与该特征图5x5权重的25项乘加
-    返回 当前输入画布的像素化预览
+顶层流程
+    上一帧笔迹 = f线性采样上一帧画布(当前像素)
+    当前圆形笔刷 = smoothstep(0.06, 0, length((鼠标位置-当前像素)/屏幕高度)) * 鼠标按下门控
+    [1] 画布新值 = clamp(上一帧笔迹+当前圆形笔刷, 0, 1)
+    如果 鼠标.w表示新点击：画布新值=0
+    Buffer A 当前帧 = (画布新值, 画布新值, 画布新值, 1)
 
-函数 f计算BufferC(像素坐标, 当前BufferB, 上一帧BufferC):
-    如果 位于 5x4x4 Pool2 区: 返回 上一帧Conv2对应2x2区域最大值再ReLU
-    如果 位于 5x8x8 Conv2 区:
-        [3] 返回 当前Pool1的 8通道*5x5 = 200项乘加
-    返回 0
+    如果 Buffer B 像素位于 Pool1 区：
+        [2] Buffer B 当前值 = f从上一帧Conv1取二乘二最大值并ReLU(上一帧 Buffer B)
+    否则如果位于 Conv1 区：Buffer B 当前值 = f卷积当前画布为八张特征(Buffer A 当前帧, 5x5权重, mean, std)
+    否则：Buffer B 当前值 = f生成当前画布的像素化预览(Buffer A 当前帧)
 
-函数 f计算BufferD(像素坐标, 当前BufferC):
-    如果 位于 第0行前10个logit:
-        [4] 返回 当前Pool2的80个值与对应类别权重乘加偏置
-    返回 0
+    如果 Buffer C 像素位于 Pool2 区：Buffer C 当前值 = f从上一帧Conv2取二乘二最大值并ReLU(上一帧 Buffer C)
+    否则如果位于 Conv2 区：[3] Buffer C 当前值 = f卷积当前Pool1为五张特征(Buffer B 当前帧, 8通道x5x5权重)
+    否则：Buffer C 当前值=0
 
-函数 f显示网络(当前B, 当前C, 当前D, 字体图集):
-    [5] 循环10类读取logit，累加exp并记录最大logit类别
-    按屏幕区域显示输入、Conv1、Pool1、Conv2、Pool2、FC、softmax柱和预测数字
-    输出 可视化颜色
+    如果 Buffer D 像素位于第0行前10格：[4] Buffer D logit = f用八十个Pool2特征计算类别分数(Buffer C 当前帧, 类别权重, 偏置)
+    否则：Buffer D 当前值=0
+
+    [5] Softmax分母, 最大logit类别 = f扫描十个当前分类分数(Buffer D 当前帧)
+    可视化颜色 = 未初始化的局部 vec3 col
+    按当前像素所在区域，用 += 累加文字、画布预览、Conv/Pool 特征、全连接条、Softmax 柱和预测数字
+    注意：Image 源码的 `vec3 col` 未初始化就在多个分支使用 `+=`，最终颜色严格来说可未定义
+    最终颜色 = (可视化颜色, 1)
 ```
 
 ### 逻辑梳理
 
-1. Common 固定输入 28x28、Conv1 八图、Conv2 五图、十类别及 MNIST 的 mean/std；字体图集只供 Image 使用。
-2. Buffer A 自反馈保存整屏绘图，鼠标按住时累加圆笔刷；新点击帧先算笔刷再整体乘零，因此真正的新笔迹从后续按住帧开始。
-3. Buffer B 当前帧从当前 A 计算 8x24x24 Conv1，同时从上一帧自身的 Conv1 区计算 8x12x12 Pool1。
-4. Buffer C 当前帧从当前 B 的 Pool1 计算 5x8x8 Conv2，同时从上一帧自身的 Conv2 区计算 5x4x4 Pool2。
-5. Buffer D 从当前 C 的 80 个 Pool2 值计算十个 logits；Image 读取当前 B/C/D，因此完整预测相对最新输入至少含两次自反馈池化延迟。
-6. Image 每片元先扫描十个 logits 求 softmax 分母与 argmax，再按区域额外采样特征、logit、画布或字体，构成网络结构可视化。
-7. 各 Buffer 没有显式 `iFrame` 初始化；B/C/D 未使用区域清零，但 A 的冷启动依赖宿主提供可预测的上一帧纹理内容。
+一句话心智模型：画布把鼠标笔迹存成反馈纹理，两组卷积在当前帧计算特征、在下一帧池化，最后把延迟后的 80 个特征分成 10 类并画出网络。
+
+1. **累积可交互输入画布。** Buffer A 消费上一帧画布和当前鼠标，按住时把圆形笔刷加到历史强度并钳制到 0..1，产生当前画布。新点击帧在笔刷计算后把整个结果乘零，所以新笔迹从后续按住帧才开始保留。
+2. **生成第一层卷积特征。** Buffer B 从当前帧 Buffer A 采样 28x28 画布，用 MNIST mean/std 归一化后，每个输出做 25 项乘加，产生 8x24x24 Conv1。卷积区本身不执行 ReLU，这些带符号值要由下一帧 Buffer B 的池化区消费。
+3. **用自反馈完成第一次池化。** 同一个 Buffer B 的 Pool1 区读取上一帧 Conv1，每 2x2 取最大值后再与 0 取大，产生 8x12x12 Pool1。这一帧边界让第二层卷积始终消费已稳定存入纹理的池化特征。
+4. **生成并池化第二层特征。** Buffer C 从当前帧 Pool1 为每个输出做 `8x5x5=200` 项乘加，产生 5x8x8 Conv2；同时它的 Pool2 区从上一帧 Conv2 做 2x2 最大值和 ReLU，产生 5x4x4 Pool2。这第二次自反馈使分类输入相对最新画布再延迟一帧。
+5. **把 80 个特征变成十类分数。** Buffer D 消费当前帧 Pool2，对每个数字类别执行 80 项加权求和并加偏置，产生 10 个 logits。Image 读的是当前 B/C/D，但完整预测的 Pool2 已经包含两次自反馈阶段边界。
+6. **把分类数据转成界面元素。** 每个 Image 片元都扫描 10 个 logits，累加指数得到 Softmax 分母，并记录最大 logit 类别。然后它按屏幕区域采样 B/C/D 的特征和字体图集，产生特征图、概率柱、预测数字与画布预览。
+7. **保留冷启动和未定义值的边界。** A/B/C 都没有 `iFrame` 初始化分支，因此画布与两个自反馈池化区的冷启动依赖宿主初始纹理内容。Image 另外声明了未初始化的 `vec3 col` 并在分支中用 `+=`，所以网络数据流虽然确定，最终显示颜色仍可因 GLSL 未定义值而差异。
 
 ### 关键算法
 
