@@ -1,6 +1,6 @@
 # 1000 个 Shader 学习地图与分类树
 
-生成时间：2026-07-15T11:07:42.160Z
+生成时间：2026-07-16T11:57:53.343Z
 
 这是唯一的全量技术学习树：1000 个 Shader 每个只放入一个主学习章节，阶段和章节按技术前置从片元基础排到完整作品。
 主分类来自 GLSL 源码与深读报告中的主导算法；章节内按技术复杂度、Pass 管线和逐篇复核难度从浅入深排序。当前地图记录覆盖：1000/1000。
@@ -214,7 +214,7 @@
 - [`Xs3XW4` Commodore 64](../01-深读源文档/逐篇分析/Xs3XW4-Commodore_64.md)：在 Shadertoy buffer 中实现的简化 Commo...。学习序 120，L5，参考
 - [`lsKfWd` Quake / Introduction](../01-深读源文档/逐篇分析/lsKfWd-Quake_Introduction.md)：在 Shadertoy 中重建 Quake 起始区的完整 We...。学习序 121，L5，封顶
 
-## 第 2 阶段：02 随机信号与程序纹理（125）
+## 第 2 阶段：02 随机信号与程序纹理（124）
 
 从确定性 Hash 到多尺度随机场，掌握无贴图生成纹理与结构的方法。
 
@@ -236,7 +236,7 @@
 - [`XsjXR1` Worms](../01-深读源文档/逐篇分析/XsjXR1-Worms.md)：程序化 SDF 蠕虫/软管场景。学习序 131，L3，核心
 - [`XtsSWs` Skyline](../01-深读源文档/逐篇分析/XtsSWs-Skyline.md)：程序化 SDF 城市生成器。学习序 132，L5，案例
 
-### 2.2 Value、Gradient、Perlin 与 Simplex Noise（16）
+### 2.2 Value、Gradient、Perlin 与 Simplex Noise（15）
 
 理解格点随机值、插值核、梯度点积和连续噪声重建。
 
@@ -247,17 +247,16 @@
 - [`wdyczG` Gradient Flow](../01-深读源文档/逐篇分析/wdyczG-Gradient_Flow.md)：纯 2D mesh gradient / wave warp...。学习序 135，L1，案例
 - [`lsf3WH` Noise - value - 2D](../01-深读源文档/逐篇分析/lsf3WH-Noise_-_value_-_2D.md)：这是一个 2D value noise 教学 shader。学习序 136，L1，教程
 - [`XsX3zB` 3d simplex noise](../01-深读源文档/逐篇分析/XsX3zB-3d_simplex_noise.md)：MIT 许可的 3D simplex noise 教学 shader。学习序 137，L1，教程
-- [`ldXGW4` Distorted TV](../01-深读源文档/逐篇分析/ldXGW4-Distorted_TV.md)：电视故障后处理 shader。学习序 138，L2，核心
-- [`XdyXz3` Noise Holes](../01-深读源文档/逐篇分析/XdyXz3-Noise_Holes.md)：把 simplex noise 转成“彩色纸层洞”的 2D s...。学习序 139，L2，教程
-- [`4sfGzS` Noise - value - 3D](../01-深读源文档/逐篇分析/4sfGzS-Noise_-_value_-_3D.md)：MIT 许可的 3D value noise 教程 shader。学习序 140，L2，教程
-- [`4dlGDN` Noise blur](../01-深读源文档/逐篇分析/4dlGDN-Noise_blur.md)：沿噪声方向场做积分模糊的 2D shader。学习序 141，L2，核心
-- [`4dS3Wd` 1D, 2D & 3D Value Noise](../01-深读源文档/逐篇分析/4dS3Wd-_1D_2D_3D_Value_Noise.md)：value noise 教学 shader。学习序 142，L2，教程
-- [`4sc3z2` Noise Lab (3D)](../01-深读源文档/逐篇分析/4sc3z2-Noise_Lab_3D_.md)：3D noise lab 教学 shader。学习序 143，L3，教程
-- [`4s23WK` Swirly Thing](../01-深读源文档/逐篇分析/4s23WK-Swirly_Thing.md)：Curl noise 纹理流动 shader。学习序 144，L3，核心
-- [`Ms3czX` galaxy spirals: ellipmod +Perlin](../01-深读源文档/逐篇分析/Ms3czX-galaxy_spirals_ellipmod_Perlin.md)：这是一个程序化星系旋臂/密度波 shader。学习序 145，L3，核心
-- [`WtfGDX` Triangle Grid Contouring](../01-深读源文档/逐篇分析/WtfGDX-Triangle_Grid_Contouring.md)：三角网格等值线绘制实验。学习序 146，L3，案例
-- [`lsyfDV` Noise Flow Lines](../01-深读源文档/逐篇分析/lsyfDV-Noise_Flow_Lines.md)：二维噪声流线实时近似方案。学习序 147，L3，核心
-- [`3tX3R4` Hologram Boxes](../01-深读源文档/逐篇分析/3tX3R4-Hologram_Boxes.md)：全息沙盘式 raymarch 场景。学习序 148，L3，核心
+- [`XdyXz3` Noise Holes](../01-深读源文档/逐篇分析/XdyXz3-Noise_Holes.md)：把 simplex noise 转成“彩色纸层洞”的 2D s...。学习序 138，L2，教程
+- [`4sfGzS` Noise - value - 3D](../01-深读源文档/逐篇分析/4sfGzS-Noise_-_value_-_3D.md)：MIT 许可的 3D value noise 教程 shader。学习序 139，L2，教程
+- [`4dlGDN` Noise blur](../01-深读源文档/逐篇分析/4dlGDN-Noise_blur.md)：沿噪声方向场做积分模糊的 2D shader。学习序 140，L2，核心
+- [`4dS3Wd` 1D, 2D & 3D Value Noise](../01-深读源文档/逐篇分析/4dS3Wd-_1D_2D_3D_Value_Noise.md)：value noise 教学 shader。学习序 141，L2，教程
+- [`4sc3z2` Noise Lab (3D)](../01-深读源文档/逐篇分析/4sc3z2-Noise_Lab_3D_.md)：3D noise lab 教学 shader。学习序 142，L3，教程
+- [`4s23WK` Swirly Thing](../01-深读源文档/逐篇分析/4s23WK-Swirly_Thing.md)：Curl noise 纹理流动 shader。学习序 143，L3，核心
+- [`Ms3czX` galaxy spirals: ellipmod +Perlin](../01-深读源文档/逐篇分析/Ms3czX-galaxy_spirals_ellipmod_Perlin.md)：这是一个程序化星系旋臂/密度波 shader。学习序 144，L3，核心
+- [`WtfGDX` Triangle Grid Contouring](../01-深读源文档/逐篇分析/WtfGDX-Triangle_Grid_Contouring.md)：三角网格等值线绘制实验。学习序 145，L3，案例
+- [`lsyfDV` Noise Flow Lines](../01-深读源文档/逐篇分析/lsyfDV-Noise_Flow_Lines.md)：二维噪声流线实时近似方案。学习序 146，L3，核心
+- [`3tX3R4` Hologram Boxes](../01-深读源文档/逐篇分析/3tX3R4-Hologram_Boxes.md)：全息沙盘式 raymarch 场景。学习序 147，L3，核心
 
 ### 2.3 fBM、Ridged 与多频分形信号（28）
 
@@ -265,34 +264,34 @@
 
 前置：Value、Gradient、Perlin 与 Simplex Noise
 
-- [`lsfGRr` Beautypi](../01-深读源文档/逐篇分析/lsfGRr-Beautypi.md)：居中的程序化虹膜/眼睛 logo。学习序 149，L1，案例
-- [`MssSRS` Noise animation - Watery](../01-深读源文档/逐篇分析/MssSRS-Noise_animation_-_Watery.md)：域旋转 ridged fbm 动画 shader。学习序 150，L1，案例
-- [`lsf3RH` Ball Of Fire](../01-深读源文档/逐篇分析/lsf3RH-Ball_Of_Fire.md)：紧凑的程序火球/日冕 shader。学习序 151，L1，核心
-- [`tflBDM` Chill Smoke Orb](../01-深读源文档/逐篇分析/tflBDM-Chill_Smoke_Orb.md)：短小的单 pass 体积烟雾球。学习序 152，L2，案例
-- [`XX3fDH` Starship_reentry](../01-深读源文档/逐篇分析/XX3fDH-Starship_reentry.md)：屏幕空间高速光轨 shader。学习序 153，L2，案例
-- [`Md33zB` Rorschach test](../01-深读源文档/逐篇分析/Md33zB-Rorschach_test.md)：镜像阈值噪声生成墨迹图案的 shader。学习序 154，L2，教程
-- [`4ttGWM` 301's Fire Shader - Remix 3](../01-深读源文档/逐篇分析/4ttGWM-301_s_Fire_Shader_-_Remix_3.md)：短小的 plasma-fire remix shader。学习序 155，L2，核心
-- [`tdG3Rd` Base warp fBM](../01-深读源文档/逐篇分析/tdG3Rd-Base_warp_fBM.md)：domain-warped fBM 基础纹理。学习序 156，L2，教程
-- [`lss3zr` Volume raycasting](../01-深读源文档/逐篇分析/lss3zr-Volume_raycasting.md)：基础体积 raycasting 示例。学习序 157，L2，教程
-- [`lslXRS` Noise animation - Lava](../01-深读源文档/逐篇分析/lslXRS-Noise_animation_-_Lava.md)：基于 flow noise 的二维熔岩动画。学习序 158，L2，教程
-- [`4tdSWr` 2D Clouds](../01-深读源文档/逐篇分析/4tdSWr-2D_Clouds.md)：轻量 2D 程序云 shader。学习序 159，L2，教程
-- [`llsGW7` [2TC 15] Mystery Mountains](../01-深读源文档/逐篇分析/llsGW7-_2TC_15_Mystery_Mountains.md)：极限压缩的程序化山脉 shader。学习序 160，L2，案例
-- [`lsSGzy` Flaring](../01-深读源文档/逐篇分析/lsSGzy-Flaring.md)：用 ridged/domain-warped FBM 生成程序...。学习序 161，L3，核心
-- [`XdfGz8` pyroclastic explosion](../01-深读源文档/逐篇分析/XdfGz8-pyroclastic_explosion.md)：pyroclastic noise 爆炸表面 shader。学习序 162，L3，核心
-- [`fdyfDm` Night's Backbone](../01-深读源文档/逐篇分析/fdyfDm-Night_s_Backbone.md)：纯程序化银河生成样本。学习序 163，L3，核心
-- [`MltcDB` [SH18] Ink Drawing](../01-深读源文档/逐篇分析/MltcDB-_SH18_Ink_Drawing.md)：SDF 肖像转墨水画的 NPR shader。学习序 164，L3，核心
-- [`XsfXW8` textured ellipsoids](../01-深读源文档/逐篇分析/XsfXW8-textured_ellipsoids.md)：当前截图是渐变天空中的一团柔软灰白椭球云状物。学习序 165，L3，教程
-- [`flt3zl` Glowing Offset Triangles](../01-深读源文档/逐篇分析/flt3zl-Glowing_Offset_Triangles.md)：程序化发光三角裂缝 shader。学习序 166，L3，核心
-- [`4ddXW4` Noise 3D Fly Through](../01-深读源文档/逐篇分析/4ddXW4-Noise_3D_Fly_Through.md)：三维噪声等值面飞行 raymarch shader。学习序 167，L3，核心
-- [`ldSSzV` Wet stone](../01-深读源文档/逐篇分析/ldSSzV-Wet_stone.md)：程序化湿石材质/形体 shader。学习序 168，L3，核心
-- [`XttSz2` Analytic Normals 3D](../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md)：3D value noise 解析法线教学 shader。学习序 169，L4，进阶
-- [`3dtBWX` Cube Circle Sketch](../01-深读源文档/逐篇分析/3dtBWX-Cube_Circle_Sketch.md)：纯 2D 的等轴测立方体环素描 shader。学习序 170，L4，核心
-- [`Ws3XWl` Sphere FBM](../01-深读源文档/逐篇分析/Ws3XWl-Sphere_FBM.md)：用 sphere fields 构造 FBM 距离场的 SDF 示例。学习序 171，L4，核心
-- [`Mdl3Rr` attic](../01-深读源文档/逐篇分析/Mdl3Rr-attic.md)：阁楼体积光场景 shader。学习序 172，L4，核心
-- [`MtKSWW` Dynamism](../01-深读源文档/逐篇分析/MtKSWW-Dynamism.md)：“噪声梯度的散度”可视化 shader。学习序 173，L5，进阶
-- [`XsfGD4` Woods](../01-深读源文档/逐篇分析/XsfGD4-Woods.md)：程序化森林 SDF 场景。学习序 174，L5，核心
-- [`dd2cWh` grass field with blades](../01-深读源文档/逐篇分析/dd2cWh-grass_field_with_blades.md)：SDF 独立草叶草场。学习序 175，L5，参考
-- [`lt3XDM` Tiny Planet: Earth](../01-深读源文档/逐篇分析/lt3XDM-Tiny_Planet_Earth.md)：小型地球隐式表面渲染器。学习序 176，L5，核心
+- [`lsfGRr` Beautypi](../01-深读源文档/逐篇分析/lsfGRr-Beautypi.md)：居中的程序化虹膜/眼睛 logo。学习序 148，L1，案例
+- [`MssSRS` Noise animation - Watery](../01-深读源文档/逐篇分析/MssSRS-Noise_animation_-_Watery.md)：域旋转 ridged fbm 动画 shader。学习序 149，L1，案例
+- [`lsf3RH` Ball Of Fire](../01-深读源文档/逐篇分析/lsf3RH-Ball_Of_Fire.md)：紧凑的程序火球/日冕 shader。学习序 150，L1，核心
+- [`tflBDM` Chill Smoke Orb](../01-深读源文档/逐篇分析/tflBDM-Chill_Smoke_Orb.md)：短小的单 pass 体积烟雾球。学习序 151，L2，案例
+- [`XX3fDH` Starship_reentry](../01-深读源文档/逐篇分析/XX3fDH-Starship_reentry.md)：屏幕空间高速光轨 shader。学习序 152，L2，案例
+- [`Md33zB` Rorschach test](../01-深读源文档/逐篇分析/Md33zB-Rorschach_test.md)：镜像阈值噪声生成墨迹图案的 shader。学习序 153，L2，教程
+- [`4ttGWM` 301's Fire Shader - Remix 3](../01-深读源文档/逐篇分析/4ttGWM-301_s_Fire_Shader_-_Remix_3.md)：短小的 plasma-fire remix shader。学习序 154，L2，核心
+- [`tdG3Rd` Base warp fBM](../01-深读源文档/逐篇分析/tdG3Rd-Base_warp_fBM.md)：domain-warped fBM 基础纹理。学习序 155，L2，教程
+- [`lss3zr` Volume raycasting](../01-深读源文档/逐篇分析/lss3zr-Volume_raycasting.md)：基础体积 raycasting 示例。学习序 156，L2，教程
+- [`lslXRS` Noise animation - Lava](../01-深读源文档/逐篇分析/lslXRS-Noise_animation_-_Lava.md)：基于 flow noise 的二维熔岩动画。学习序 157，L2，教程
+- [`4tdSWr` 2D Clouds](../01-深读源文档/逐篇分析/4tdSWr-2D_Clouds.md)：轻量 2D 程序云 shader。学习序 158，L2，教程
+- [`llsGW7` [2TC 15] Mystery Mountains](../01-深读源文档/逐篇分析/llsGW7-_2TC_15_Mystery_Mountains.md)：极限压缩的程序化山脉 shader。学习序 159，L2，案例
+- [`lsSGzy` Flaring](../01-深读源文档/逐篇分析/lsSGzy-Flaring.md)：用 ridged/domain-warped FBM 生成程序...。学习序 160，L3，核心
+- [`XdfGz8` pyroclastic explosion](../01-深读源文档/逐篇分析/XdfGz8-pyroclastic_explosion.md)：pyroclastic noise 爆炸表面 shader。学习序 161，L3，核心
+- [`fdyfDm` Night's Backbone](../01-深读源文档/逐篇分析/fdyfDm-Night_s_Backbone.md)：纯程序化银河生成样本。学习序 162，L3，核心
+- [`MltcDB` [SH18] Ink Drawing](../01-深读源文档/逐篇分析/MltcDB-_SH18_Ink_Drawing.md)：SDF 肖像转墨水画的 NPR shader。学习序 163，L3，核心
+- [`XsfXW8` textured ellipsoids](../01-深读源文档/逐篇分析/XsfXW8-textured_ellipsoids.md)：当前截图是渐变天空中的一团柔软灰白椭球云状物。学习序 164，L3，教程
+- [`flt3zl` Glowing Offset Triangles](../01-深读源文档/逐篇分析/flt3zl-Glowing_Offset_Triangles.md)：程序化发光三角裂缝 shader。学习序 165，L3，核心
+- [`4ddXW4` Noise 3D Fly Through](../01-深读源文档/逐篇分析/4ddXW4-Noise_3D_Fly_Through.md)：三维噪声等值面飞行 raymarch shader。学习序 166，L3，核心
+- [`ldSSzV` Wet stone](../01-深读源文档/逐篇分析/ldSSzV-Wet_stone.md)：程序化湿石材质/形体 shader。学习序 167，L3，核心
+- [`XttSz2` Analytic Normals 3D](../01-深读源文档/逐篇分析/XttSz2-Analytic_Normals_3D.md)：3D value noise 解析法线教学 shader。学习序 168，L4，进阶
+- [`3dtBWX` Cube Circle Sketch](../01-深读源文档/逐篇分析/3dtBWX-Cube_Circle_Sketch.md)：纯 2D 的等轴测立方体环素描 shader。学习序 169，L4，核心
+- [`Ws3XWl` Sphere FBM](../01-深读源文档/逐篇分析/Ws3XWl-Sphere_FBM.md)：用 sphere fields 构造 FBM 距离场的 SDF 示例。学习序 170，L4，核心
+- [`Mdl3Rr` attic](../01-深读源文档/逐篇分析/Mdl3Rr-attic.md)：阁楼体积光场景 shader。学习序 171，L4，核心
+- [`MtKSWW` Dynamism](../01-深读源文档/逐篇分析/MtKSWW-Dynamism.md)：“噪声梯度的散度”可视化 shader。学习序 172，L5，进阶
+- [`XsfGD4` Woods](../01-深读源文档/逐篇分析/XsfGD4-Woods.md)：程序化森林 SDF 场景。学习序 173，L5，核心
+- [`dd2cWh` grass field with blades](../01-深读源文档/逐篇分析/dd2cWh-grass_field_with_blades.md)：SDF 独立草叶草场。学习序 174，L5，参考
+- [`lt3XDM` Tiny Planet: Earth](../01-深读源文档/逐篇分析/lt3XDM-Tiny_Planet_Earth.md)：小型地球隐式表面渲染器。学习序 175，L5，核心
 
 ### 2.4 Domain Warp、湍流与嵌套噪声（10）
 
@@ -300,16 +299,16 @@
 
 前置：fBM、Ridged 与多频分形信号
 
-- [`3ttSzr` crumpledWave](../01-深读源文档/逐篇分析/3ttSzr-crumpledWave.md)：极简坐标反馈 shader。学习序 177，L1，案例
-- [`WXyczK` Rocaille [200]](../01-深读源文档/逐篇分析/WXyczK-Rocaille_200_.md)：200 字符级别的抽象光流 shader。学习序 178，L1，案例
-- [`MdlXz8` Tileable Water Caustic](../01-深读源文档/逐篇分析/MdlXz8-Tileable_Water_Caustic.md)：极简可平铺水下焦散 shader。学习序 179，L1，核心
-- [`XsX3zl` 70s Melt](../01-深读源文档/逐篇分析/XsX3zl-70s_Melt.md)：正弦迭代 warp 的迷幻色场。学习序 180，L1，案例
-- [`wtXXD2` liquid warp](../01-深读源文档/逐篇分析/wtXXD2-liquid_warp.md)：基于多层 domain warping 的液态抽象纹理 shader。学习序 181，L2，核心
-- [`MdSXzz` Warping - procedural 4](../01-深读源文档/逐篇分析/MdSXzz-Warping_-_procedural_4.md)：经典 2D FBM domain warping 示例。学习序 182，L2，教程
-- [`ldlXRS` Noise animation - Electric](../01-深读源文档/逐篇分析/ldlXRS-Noise_animation_-_Electric.md)：二维电场噪声动画。学习序 183，L2，核心
-- [`MdlXRS` Noise animation - Flow](../01-深读源文档/逐篇分析/MdlXRS-Noise_animation_-_Flow.md)：归一化向量场驱动的 flow-noise 螺旋火焰 shader。学习序 184，L2，教程
-- [`lsl3RH` Warping - procedural 2](../01-深读源文档/逐篇分析/lsl3RH-Warping_-_procedural_2.md)：IQ 的 domain warping 教学型 shader。学习序 185，L2，教程
-- [`4s23zz` Warping - procedural 1](../01-深读源文档/逐篇分析/4s23zz-Warping_-_procedural_1.md)：经典二维域扭曲纹理。学习序 186，L3，教程
+- [`3ttSzr` crumpledWave](../01-深读源文档/逐篇分析/3ttSzr-crumpledWave.md)：极简坐标反馈 shader。学习序 176，L1，案例
+- [`WXyczK` Rocaille [200]](../01-深读源文档/逐篇分析/WXyczK-Rocaille_200_.md)：200 字符级别的抽象光流 shader。学习序 177，L1，案例
+- [`MdlXz8` Tileable Water Caustic](../01-深读源文档/逐篇分析/MdlXz8-Tileable_Water_Caustic.md)：极简可平铺水下焦散 shader。学习序 178，L1，核心
+- [`XsX3zl` 70s Melt](../01-深读源文档/逐篇分析/XsX3zl-70s_Melt.md)：正弦迭代 warp 的迷幻色场。学习序 179，L1，案例
+- [`wtXXD2` liquid warp](../01-深读源文档/逐篇分析/wtXXD2-liquid_warp.md)：基于多层 domain warping 的液态抽象纹理 shader。学习序 180，L2，核心
+- [`MdSXzz` Warping - procedural 4](../01-深读源文档/逐篇分析/MdSXzz-Warping_-_procedural_4.md)：经典 2D FBM domain warping 示例。学习序 181，L2，教程
+- [`ldlXRS` Noise animation - Electric](../01-深读源文档/逐篇分析/ldlXRS-Noise_animation_-_Electric.md)：二维电场噪声动画。学习序 182，L2，核心
+- [`MdlXRS` Noise animation - Flow](../01-深读源文档/逐篇分析/MdlXRS-Noise_animation_-_Flow.md)：归一化向量场驱动的 flow-noise 螺旋火焰 shader。学习序 183，L2，教程
+- [`lsl3RH` Warping - procedural 2](../01-深读源文档/逐篇分析/lsl3RH-Warping_-_procedural_2.md)：IQ 的 domain warping 教学型 shader。学习序 184，L2，教程
+- [`4s23zz` Warping - procedural 1](../01-深读源文档/逐篇分析/4s23zz-Warping_-_procedural_1.md)：经典二维域扭曲纹理。学习序 185，L3，教程
 
 ### 2.5 Voronoi、Worley 与最近特征点搜索（34）
 
@@ -317,40 +316,40 @@
 
 前置：Hash、伪随机与采样序列 -> 平铺、极坐标、对称与重复图案
 
-- [`MslGD8` Voronoi - basic](../01-深读源文档/逐篇分析/MslGD8-Voronoi_-_basic.md)：最小 2D Voronoi/Worley 教学 shader。学习序 187，L1，教程
-- [`ldB3zc` Voronoi - smooth](../01-深读源文档/逐篇分析/ldB3zc-Voronoi_-_smooth.md)：smooth Voronoi 教学 shader。学习序 188，L1，教程
-- [`MdSGRc` Voronoi - metrics](../01-深读源文档/逐篇分析/MdSGRc-Voronoi_-_metrics.md)：展示 Voronoi 距离度量影响的基础 shader。学习序 189，L1，教程
-- [`Xd23Dh` Voronoise](../01-深读源文档/逐篇分析/Xd23Dh-Voronoise.md)：Voronoi 与噪声之间的连续泛化函数。学习序 190，L2，教程
-- [`4tsGzf` Texture Repetition I](../01-深读源文档/逐篇分析/4tsGzf-Texture_Repetition_I.md)：用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。学习序 191，L2，教程
-- [`ldl3W8` Voronoi - distances](../01-深读源文档/逐篇分析/ldl3W8-Voronoi_-_distances.md)：正确计算 Voronoi 细胞内部距离和边界的教学 shader。学习序 192，L2，教程
-- [`4sdXDX` Smooth Voronoi Contours](../01-深读源文档/逐篇分析/4sdXDX-Smooth_Voronoi_Contours.md)：平滑 Voronoi 等值线示例。学习序 193，L2，教程
-- [`4dl3R4` Snowy](../01-深读源文档/逐篇分析/4dl3R4-Snowy.md)：纯程序 2D 雪景 shader。学习序 194，L2，案例
-- [`4sl3Dr` Digital Brain](../01-深读源文档/逐篇分析/4sl3Dr-Digital_Brain.md)：Voronoi 科技网络纹理。学习序 195，L2，核心
-- [`ll3GRM` Rounded Voronoi Borders](../01-深读源文档/逐篇分析/ll3GRM-Rounded_Voronoi_Borders.md)：圆角 Voronoi 边界材质。学习序 196，L2，教程
-- [`XlBXWw` Quasi Infinite Zoom Voronoi](../01-深读源文档/逐篇分析/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md)：Voronoi 版 quasi infinite zoom s...。学习序 197，L2，核心
-- [`Mly3WV` Oldschool Tube](../01-深读源文档/逐篇分析/Mly3WV-Oldschool_Tube.md)：圆柱映射的旧派隧道 shader。学习序 198，L3，核心
-- [`MlB3Wt` hypertexture - trabeculum 2](../01-深读源文档/逐篇分析/MlB3Wt-hypertexture_-_trabeculum_2.md)：纯程序 hypertexture 体积 shader。学习序 199，L3，核心
-- [`lsSGRc` Blocks](../01-深读源文档/逐篇分析/lsSGRc-Blocks.md)：纹理化二维 Voronoi 方块 shader。学习序 200，L3，核心
-- [`Msf3D7` Industry](../01-深读源文档/逐篇分析/Msf3D7-Industry.md)：纯程序 2D 工业场景。学习序 201，L3，核心
-- [`Mld3Rn` Perspex Web Lattice](../01-深读源文档/逐篇分析/Mld3Rn-Perspex_Web_Lattice.md)：二阶 Voronoi 高度场晶格 shader。学习序 202，L3，核心
-- [`wsfXDS` [TWITCH] Sous l'ocean](../01-深读源文档/逐篇分析/wsfXDS-_TWITCH_Sous_l_ocean.md)：Voronoi stained-glass 海底图。学习序 203，L3，核心
-- [`Xs3fR4` Vorocracks marble](../01-深读源文档/逐篇分析/Xs3fR4-Vorocracks_marble.md)：Voronoi 裂纹 marble 纹理。学习序 204，L3，核心
-- [`MdySzc` Server Room](../01-深读源文档/逐篇分析/MdySzc-Server_Room.md)：无贴图的分形科幻通道 shader。学习序 205，L4，核心
-- [`MtBGRD` Spherical voronoi](../01-深读源文档/逐篇分析/MtBGRD-Spherical_voronoi.md)：球面 Voronoi 分布算法可视化。学习序 206，L4，教程
-- [`4df3DS` Infinite City](../01-深读源文档/逐篇分析/4df3DS-Infinite_City.md)：用 2D Voronoi 快速生成无限城市等值面的 shader。学习序 207，L4，核心
-- [`ld3Szs` 3D Cellular Tiling](../01-深读源文档/逐篇分析/ld3Szs-3D_Cellular_Tiling.md)：用可重复 cellular tile 伪造 3D Vorono...。学习序 208，L4，核心
-- [`3dVXDc` Tileable Perlin-Worley 3D](../01-深读源文档/逐篇分析/3dVXDc-Tileable_Perlin-Worley_3D.md)：用于体积云的 tileable 3D Perlin-Worle...。学习序 209，L4，参考
-- [`WtGXWm` Echeveria II](../01-深读源文档/逐篇分析/WtGXWm-Echeveria_II.md)：程序化多肉莲座花。学习序 210，L4，核心
-- [`Xsf3zX` Rolling hills](../01-深读源文档/逐篇分析/Xsf3zX-Rolling_hills.md)：低机位草坡 raymarch 场景。学习序 211，L4，核心
-- [`ldtGWj` Precalculated Voronoi Heightmap](../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md)：把多尺度 Voronoi 预计算成 heightmap 再 r...。学习序 212，L4，核心
-- [`4l2XWh` Cross-Galactic Ocean](../01-深读源文档/逐篇分析/4l2XWh-Cross-Galactic_Ocean.md)：把 Voronoi cell 边界当成海面网格的复古海洋 sh...。学习序 213，L4，核心
-- [`MsXyzN` Frozen Lake](../01-深读源文档/逐篇分析/MsXyzN-Frozen_Lake.md)：平面冰湖 shader。学习序 214，L5，核心
-- [`NdscDf` Playing around shader](../01-深读源文档/逐篇分析/NdscDf-Playing_around_shader.md)：实验性 buffer 光斑/分形后处理 shader。学习序 215，L5，案例
-- [`wldcW2` anime water splash FX](../01-深读源文档/逐篇分析/wldcW2-anime_water_splash_FX.md)：动漫风格水花构造案例。学习序 216，L5，核心
-- [`3sffzj` VOLUMETRIC CLOUD](../01-深读源文档/逐篇分析/3sffzj-VOLUMETRIC_CLOUD.md)：教学价值很高的体积云实现。学习序 217，L5，参考
-- [`3dlfWs` STARRY NIGHT](../01-深读源文档/逐篇分析/3dlfWs-STARRY_NIGHT.md)：月光星空体积云 shader。学习序 218，L5，参考
-- [`fdGfW1` HardSurface Sphere [2]](../01-深读源文档/逐篇分析/fdGfW1-HardSurface_Sphere_2_.md)：把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。学习序 219，L5，参考
-- [`ttcSD8` Swiss Alps](../01-深读源文档/逐篇分析/ttcSD8-Swiss_Alps.md)：多 pass 阿尔卑斯山体与体积云 shader。学习序 220，L5，封顶
+- [`MslGD8` Voronoi - basic](../01-深读源文档/逐篇分析/MslGD8-Voronoi_-_basic.md)：最小 2D Voronoi/Worley 教学 shader。学习序 186，L1，教程
+- [`ldB3zc` Voronoi - smooth](../01-深读源文档/逐篇分析/ldB3zc-Voronoi_-_smooth.md)：smooth Voronoi 教学 shader。学习序 187，L1，教程
+- [`MdSGRc` Voronoi - metrics](../01-深读源文档/逐篇分析/MdSGRc-Voronoi_-_metrics.md)：展示 Voronoi 距离度量影响的基础 shader。学习序 188，L1，教程
+- [`Xd23Dh` Voronoise](../01-深读源文档/逐篇分析/Xd23Dh-Voronoise.md)：Voronoi 与噪声之间的连续泛化函数。学习序 189，L2，教程
+- [`4tsGzf` Texture Repetition I](../01-深读源文档/逐篇分析/4tsGzf-Texture_Repetition_I.md)：用 Voronoi cell 随机偏移打散小纹理平铺感的采样函数。学习序 190，L2，教程
+- [`ldl3W8` Voronoi - distances](../01-深读源文档/逐篇分析/ldl3W8-Voronoi_-_distances.md)：正确计算 Voronoi 细胞内部距离和边界的教学 shader。学习序 191，L2，教程
+- [`4sdXDX` Smooth Voronoi Contours](../01-深读源文档/逐篇分析/4sdXDX-Smooth_Voronoi_Contours.md)：平滑 Voronoi 等值线示例。学习序 192，L2，教程
+- [`4dl3R4` Snowy](../01-深读源文档/逐篇分析/4dl3R4-Snowy.md)：纯程序 2D 雪景 shader。学习序 193，L2，案例
+- [`4sl3Dr` Digital Brain](../01-深读源文档/逐篇分析/4sl3Dr-Digital_Brain.md)：Voronoi 科技网络纹理。学习序 194，L2，核心
+- [`ll3GRM` Rounded Voronoi Borders](../01-深读源文档/逐篇分析/ll3GRM-Rounded_Voronoi_Borders.md)：圆角 Voronoi 边界材质。学习序 195，L2，教程
+- [`XlBXWw` Quasi Infinite Zoom Voronoi](../01-深读源文档/逐篇分析/XlBXWw-Quasi_Infinite_Zoom_Voronoi_.md)：Voronoi 版 quasi infinite zoom s...。学习序 196，L2，核心
+- [`Mly3WV` Oldschool Tube](../01-深读源文档/逐篇分析/Mly3WV-Oldschool_Tube.md)：圆柱映射的旧派隧道 shader。学习序 197，L3，核心
+- [`MlB3Wt` hypertexture - trabeculum 2](../01-深读源文档/逐篇分析/MlB3Wt-hypertexture_-_trabeculum_2.md)：纯程序 hypertexture 体积 shader。学习序 198，L3，核心
+- [`lsSGRc` Blocks](../01-深读源文档/逐篇分析/lsSGRc-Blocks.md)：纹理化二维 Voronoi 方块 shader。学习序 199，L3，核心
+- [`Msf3D7` Industry](../01-深读源文档/逐篇分析/Msf3D7-Industry.md)：纯程序 2D 工业场景。学习序 200，L3，核心
+- [`Mld3Rn` Perspex Web Lattice](../01-深读源文档/逐篇分析/Mld3Rn-Perspex_Web_Lattice.md)：二阶 Voronoi 高度场晶格 shader。学习序 201，L3，核心
+- [`wsfXDS` [TWITCH] Sous l'ocean](../01-深读源文档/逐篇分析/wsfXDS-_TWITCH_Sous_l_ocean.md)：Voronoi stained-glass 海底图。学习序 202，L3，核心
+- [`Xs3fR4` Vorocracks marble](../01-深读源文档/逐篇分析/Xs3fR4-Vorocracks_marble.md)：Voronoi 裂纹 marble 纹理。学习序 203，L3，核心
+- [`MdySzc` Server Room](../01-深读源文档/逐篇分析/MdySzc-Server_Room.md)：无贴图的分形科幻通道 shader。学习序 204，L4，核心
+- [`MtBGRD` Spherical voronoi](../01-深读源文档/逐篇分析/MtBGRD-Spherical_voronoi.md)：球面 Voronoi 分布算法可视化。学习序 205，L4，教程
+- [`4df3DS` Infinite City](../01-深读源文档/逐篇分析/4df3DS-Infinite_City.md)：用 2D Voronoi 快速生成无限城市等值面的 shader。学习序 206，L4，核心
+- [`ld3Szs` 3D Cellular Tiling](../01-深读源文档/逐篇分析/ld3Szs-3D_Cellular_Tiling.md)：用可重复 cellular tile 伪造 3D Vorono...。学习序 207，L4，核心
+- [`3dVXDc` Tileable Perlin-Worley 3D](../01-深读源文档/逐篇分析/3dVXDc-Tileable_Perlin-Worley_3D.md)：用于体积云的 tileable 3D Perlin-Worle...。学习序 208，L4，参考
+- [`WtGXWm` Echeveria II](../01-深读源文档/逐篇分析/WtGXWm-Echeveria_II.md)：程序化多肉莲座花。学习序 209，L4，核心
+- [`Xsf3zX` Rolling hills](../01-深读源文档/逐篇分析/Xsf3zX-Rolling_hills.md)：低机位草坡 raymarch 场景。学习序 210，L4，核心
+- [`ldtGWj` Precalculated Voronoi Heightmap](../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md)：把多尺度 Voronoi 预计算成 heightmap 再 r...。学习序 211，L4，核心
+- [`4l2XWh` Cross-Galactic Ocean](../01-深读源文档/逐篇分析/4l2XWh-Cross-Galactic_Ocean.md)：把 Voronoi cell 边界当成海面网格的复古海洋 sh...。学习序 212，L4，核心
+- [`MsXyzN` Frozen Lake](../01-深读源文档/逐篇分析/MsXyzN-Frozen_Lake.md)：平面冰湖 shader。学习序 213，L5，核心
+- [`NdscDf` Playing around shader](../01-深读源文档/逐篇分析/NdscDf-Playing_around_shader.md)：实验性 buffer 光斑/分形后处理 shader。学习序 214，L5，案例
+- [`wldcW2` anime water splash FX](../01-深读源文档/逐篇分析/wldcW2-anime_water_splash_FX.md)：动漫风格水花构造案例。学习序 215，L5，核心
+- [`3sffzj` VOLUMETRIC CLOUD](../01-深读源文档/逐篇分析/3sffzj-VOLUMETRIC_CLOUD.md)：教学价值很高的体积云实现。学习序 216，L5，参考
+- [`3dlfWs` STARRY NIGHT](../01-深读源文档/逐篇分析/3dlfWs-STARRY_NIGHT.md)：月光星空体积云 shader。学习序 217，L5，参考
+- [`fdGfW1` HardSurface Sphere [2]](../01-深读源文档/逐篇分析/fdGfW1-HardSurface_Sphere_2_.md)：把三角 Voronoi 面板真正雕进球面距离场的硬表面 shader。学习序 218，L5，参考
+- [`ttcSD8` Swiss Alps](../01-深读源文档/逐篇分析/ttcSD8-Swiss_Alps.md)：多 pass 阿尔卑斯山体与体积云 shader。学习序 219，L5，封顶
 
 ### 2.6 Truchet、六边形与结构化格网（19）
 
@@ -358,25 +357,25 @@
 
 前置：Hash、伪随机与采样序列 -> 平铺、极坐标、对称与重复图案
 
-- [`Xd2GR3` Hexagons - distance](../01-深读源文档/逐篇分析/Xd2GR3-Hexagons_-_distance.md)：二维六边形距离函数演示。学习序 221，L2，教程
-- [`4cVfWG` Hexagon X5](../01-深读源文档/逐篇分析/4cVfWG-Hexagon_X5.md)：log-polar 六边形 Truchet 图案 shader。学习序 222，L2，核心
-- [`NlK3Wt` Cyberspace data warehouse](../01-深读源文档/逐篇分析/NlK3Wt-Cyberspace_data_warehouse.md)：hex grid 到等距 cube 的赛博数据仓库 shader。学习序 223，L3，核心
-- [`llSyDh` Hexagonal Maze Flow](../01-深读源文档/逐篇分析/llSyDh-Hexagonal_Maze_Flow.md)：六边形 Truchet 迷宫 shader。学习序 224，L3，核心
-- [`7lKSWW` Truchet + Kaleidoscope FTW](../01-深读源文档/逐篇分析/7lKSWW-Truchet_Kaleidoscope_FTW.md)：把 Truchet tile 和万花筒折叠结合的装饰 shader。学习序 225，L3，核心
-- [`4td3zj` Raymarched Hexagonal Truchet](../01-深读源文档/逐篇分析/4td3zj-Raymarched_Hexagonal_Truchet.md)：把六边形 Truchet 图案 raymarch 成浮雕表面的...。学习序 226，L3，核心
-- [`ldfGWn` Truchet Tentacles](../01-深读源文档/逐篇分析/ldfGWn-Truchet_Tentacles.md)：3D Truchet 管道场景。学习序 227，L3，核心
-- [`ttVBzd` Extruded Truchet Pattern](../01-深读源文档/逐篇分析/ttVBzd-Extruded_Truchet_Pattern.md)：挤出式 Truchet SDF shader。学习序 228，L3，核心
-- [`4t3BW4` Quadtree Truchet](../01-深读源文档/逐篇分析/4t3BW4-Quadtree_Truchet.md)：多尺度 quadtree Truchet 图案 shader。学习序 229，L4，核心
-- [`NddGzH` UV Mapping Truchet Tiles](../01-深读源文档/逐篇分析/NddGzH-UV_Mapping_Truchet_Tiles.md)：重点研究 Truchet 管段 UV mapping 的 ra...。学习序 230，L4，进阶
-- [`NdKyDw` Hex marching](../01-深读源文档/逐篇分析/NdKyDw-Hex_marching.md)：六边形平面层叠出来的霓虹隧道 shader。学习序 231，L4，核心
-- [`llGGzh` Maze Lattice](../01-深读源文档/逐篇分析/llGGzh-Maze_Lattice.md)：迷宫 lattice 的表面化版本。学习序 232，L4，核心
-- [`XsffWj` Simplex Truchet Tubing](../01-深读源文档/逐篇分析/XsffWj-Simplex_Truchet_Tubing.md)：四面体 simplex Truchet 管道 shader。学习序 233，L4，核心
-- [`4l2cD3` Dual 3D Truchet Tiles](../01-深读源文档/逐篇分析/4l2cD3-Dual_3D_Truchet_Tiles.md)：高密度 3D Truchet 管道迷宫。学习序 234，L4，进阶
-- [`4lSBzm` Weaved 3D Truchet](../01-深读源文档/逐篇分析/4lSBzm-Weaved_3D_Truchet.md)：三维交织 Truchet 管线 shader。学习序 235，L4，核心
-- [`MdcXzn` Geomechanical](../01-深读源文档/逐篇分析/MdcXzn-Geomechanical.md)：工程化的距离场六边形柱阵。学习序 236，L4，参考
-- [`ldGcDh` Favela](../01-深读源文档/逐篇分析/ldGcDh-Favela.md)：“六边形网格里的等距城市生成器”。学习序 237，L4，核心
-- [`WtSfWK` Hexagonal Grid Traversal - 3D](../01-深读源文档/逐篇分析/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md)：展示 3D 六边形网格 ray traversal 的 shader。学习序 238，L5，进阶
-- [`4ssBWS` tripney spears](../01-深读源文档/逐篇分析/4ssBWS-tripney_spears.md)：tripney spears 是“视频亮度高度图 + 程序版画...。学习序 239，L5，核心
+- [`Xd2GR3` Hexagons - distance](../01-深读源文档/逐篇分析/Xd2GR3-Hexagons_-_distance.md)：二维六边形距离函数演示。学习序 220，L2，教程
+- [`4cVfWG` Hexagon X5](../01-深读源文档/逐篇分析/4cVfWG-Hexagon_X5.md)：log-polar 六边形 Truchet 图案 shader。学习序 221，L2，核心
+- [`NlK3Wt` Cyberspace data warehouse](../01-深读源文档/逐篇分析/NlK3Wt-Cyberspace_data_warehouse.md)：hex grid 到等距 cube 的赛博数据仓库 shader。学习序 222，L3，核心
+- [`llSyDh` Hexagonal Maze Flow](../01-深读源文档/逐篇分析/llSyDh-Hexagonal_Maze_Flow.md)：六边形 Truchet 迷宫 shader。学习序 223，L3，核心
+- [`7lKSWW` Truchet + Kaleidoscope FTW](../01-深读源文档/逐篇分析/7lKSWW-Truchet_Kaleidoscope_FTW.md)：把 Truchet tile 和万花筒折叠结合的装饰 shader。学习序 224，L3，核心
+- [`4td3zj` Raymarched Hexagonal Truchet](../01-深读源文档/逐篇分析/4td3zj-Raymarched_Hexagonal_Truchet.md)：把六边形 Truchet 图案 raymarch 成浮雕表面的...。学习序 225，L3，核心
+- [`ldfGWn` Truchet Tentacles](../01-深读源文档/逐篇分析/ldfGWn-Truchet_Tentacles.md)：3D Truchet 管道场景。学习序 226，L3，核心
+- [`ttVBzd` Extruded Truchet Pattern](../01-深读源文档/逐篇分析/ttVBzd-Extruded_Truchet_Pattern.md)：挤出式 Truchet SDF shader。学习序 227，L3，核心
+- [`4t3BW4` Quadtree Truchet](../01-深读源文档/逐篇分析/4t3BW4-Quadtree_Truchet.md)：多尺度 quadtree Truchet 图案 shader。学习序 228，L4，核心
+- [`NddGzH` UV Mapping Truchet Tiles](../01-深读源文档/逐篇分析/NddGzH-UV_Mapping_Truchet_Tiles.md)：重点研究 Truchet 管段 UV mapping 的 ra...。学习序 229，L4，进阶
+- [`NdKyDw` Hex marching](../01-深读源文档/逐篇分析/NdKyDw-Hex_marching.md)：六边形平面层叠出来的霓虹隧道 shader。学习序 230，L4，核心
+- [`llGGzh` Maze Lattice](../01-深读源文档/逐篇分析/llGGzh-Maze_Lattice.md)：迷宫 lattice 的表面化版本。学习序 231，L4，核心
+- [`XsffWj` Simplex Truchet Tubing](../01-深读源文档/逐篇分析/XsffWj-Simplex_Truchet_Tubing.md)：四面体 simplex Truchet 管道 shader。学习序 232，L4，核心
+- [`4l2cD3` Dual 3D Truchet Tiles](../01-深读源文档/逐篇分析/4l2cD3-Dual_3D_Truchet_Tiles.md)：高密度 3D Truchet 管道迷宫。学习序 233，L4，进阶
+- [`4lSBzm` Weaved 3D Truchet](../01-深读源文档/逐篇分析/4lSBzm-Weaved_3D_Truchet.md)：三维交织 Truchet 管线 shader。学习序 234，L4，核心
+- [`MdcXzn` Geomechanical](../01-深读源文档/逐篇分析/MdcXzn-Geomechanical.md)：工程化的距离场六边形柱阵。学习序 235，L4，参考
+- [`ldGcDh` Favela](../01-深读源文档/逐篇分析/ldGcDh-Favela.md)：“六边形网格里的等距城市生成器”。学习序 236，L4，核心
+- [`WtSfWK` Hexagonal Grid Traversal - 3D](../01-深读源文档/逐篇分析/WtSfWK-Hexagonal_Grid_Traversal_-_3D.md)：展示 3D 六边形网格 ray traversal 的 shader。学习序 237，L5，进阶
+- [`4ssBWS` tripney spears](../01-深读源文档/逐篇分析/4ssBWS-tripney_spears.md)：tripney spears 是“视频亮度高度图 + 程序版画...。学习序 238，L5，核心
 
 ### 2.7 无状态粒子场、视差层与程序星点（2）
 
@@ -384,8 +383,8 @@
 
 前置：Hash、伪随机与采样序列 -> 平铺、极坐标、对称与重复图案
 
-- [`ldsGDn` Just snow](../01-深读源文档/逐篇分析/ldsGDn-Just_snow.md)：纯程序多层视差降雪 shader。学习序 240，L1，案例
-- [`l3cfW4` Starship [320]](../01-深读源文档/逐篇分析/l3cfW4-Starship_320_.md)：320/512 字符风格的飞船残骸发光轨迹 shader。学习序 241，L1，案例
+- [`ldsGDn` Just snow](../01-深读源文档/逐篇分析/ldsGDn-Just_snow.md)：纯程序多层视差降雪 shader。学习序 239，L1，案例
+- [`l3cfW4` Starship [320]](../01-深读源文档/逐篇分析/l3cfW4-Starship_320_.md)：320/512 字符风格的飞船残骸发光轨迹 shader。学习序 240，L1，案例
 
 ### 2.8 复平面迭代、Mandelbrot 与 Julia 集（5）
 
@@ -393,22 +392,23 @@
 
 前置：坐标归一化、时间动画与程序调色
 
-- [`lsX3W4` Mandelbrot - distance](../01-深读源文档/逐篇分析/lsX3W4-Mandelbrot_-_distance.md)：Mandelbrot distance estimation 示例。学习序 242，L2，教程
-- [`4df3Rn` Mandelbrot - smooth](../01-深读源文档/逐篇分析/4df3Rn-Mandelbrot_-_smooth.md)：用于讲解 Mandelbrot 平滑迭代计数的基础 shader。学习序 243，L2，教程
-- [`ttscWn` Mandelbrot Pattern Decoration](../01-深读源文档/逐篇分析/ttscWn-Mandelbrot_Pattern_Decoration.md)：把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...。学习序 244，L3，进阶
-- [`NstSDs` Hyperbolic Group Limit Set](../01-深读源文档/逐篇分析/NstSDs-Hyperbolic_Group_Limit_Set.md)：把 hyperbolic Coxeter group limi...。学习序 245，L4，进阶
-- [`Mdf3zM` Escher's prentententoonstelling](../01-深读源文档/逐篇分析/Mdf3zM-Escher_s_prentententoonstelling.md)：Escher Droste 画廊 shader。学习序 246，L5，进阶
+- [`lsX3W4` Mandelbrot - distance](../01-深读源文档/逐篇分析/lsX3W4-Mandelbrot_-_distance.md)：Mandelbrot distance estimation 示例。学习序 241，L2，教程
+- [`4df3Rn` Mandelbrot - smooth](../01-深读源文档/逐篇分析/4df3Rn-Mandelbrot_-_smooth.md)：用于讲解 Mandelbrot 平滑迭代计数的基础 shader。学习序 242，L2，教程
+- [`ttscWn` Mandelbrot Pattern Decoration](../01-深读源文档/逐篇分析/ttscWn-Mandelbrot_Pattern_Decoration.md)：把 Mandelbrot 迭代结果用作装饰纹理坐标的分形 sh...。学习序 243，L3，进阶
+- [`NstSDs` Hyperbolic Group Limit Set](../01-深读源文档/逐篇分析/NstSDs-Hyperbolic_Group_Limit_Set.md)：把 hyperbolic Coxeter group limi...。学习序 244，L4，进阶
+- [`Mdf3zM` Escher's prentententoonstelling](../01-深读源文档/逐篇分析/Mdf3zM-Escher_s_prentententoonstelling.md)：Escher Droste 画廊 shader。学习序 245，L5，进阶
 
-## 第 3 阶段：03 相机射线与直接几何查询（50）
+## 第 3 阶段：03 相机射线与直接几何查询（51）
 
 建立从屏幕射线到几何命中的最短三维渲染链路。
 
-### 3.1 相机基底、视锥与射线生成（0）
+### 3.1 相机基底、视锥与射线生成（1）
 
 掌握 ray origin/direction、look-at 基底、FOV 和屏幕到世界变换。
 
 前置：坐标归一化、时间动画与程序调色
 
+- [`4ljGRd` Annotated Ray Tracing](../01-深读源文档/逐篇分析/4ljGRd-Annotated_Ray_Tracing.md)：带大量注释的基础 ray tracing 教学 shader。学习序 246，L2，教程
 
 ### 3.2 球、平面、盒与解析最近命中（17）
 
@@ -747,7 +747,7 @@
 - [`MsfGRr` Julia - Quaternion 1](../01-深读源文档/逐篇分析/MsfGRr-Julia_-_Quaternion_1.md)：四元数 Julia 集 raymarch shader。学习序 441，L5，进阶
 - [`ttyGzW` Alexander horned sphere zoom](../01-深读源文档/逐篇分析/ttyGzW-Alexander_horned_sphere_zoom.md)：递归拓扑几何的无限缩放 shader。学习序 442，L5，参考
 
-## 第 6 阶段：06 光照、材质与透明介质（104）
+## 第 6 阶段：06 光照、材质与透明介质（103）
 
 在几何命中基础上逐步加入可见度、纹理、反射、折射和微表面材质。
 
@@ -784,26 +784,25 @@
 - [`ldl3zN` Piano](../01-深读源文档/逐篇分析/ldl3zN-Piano.md)：用 SDF 建出室内钢琴、凳子、地板、墙面和乐谱的硬表面场景。学习序 460，L5，参考
 - [`XdycWG` Paroi Jaune](../01-深读源文档/逐篇分析/XdycWG-Paroi_Jaune.md)：黄色岩壁/地貌特写 shader。学习序 461，L5，参考
 
-### 6.3 镜面反射、环境贴图与二次射线（14）
+### 6.3 镜面反射、环境贴图与二次射线（13）
 
 理解 reflect、环境采样、粗糙反射和有限反弹。
 
 前置：Diffuse、Specular、Rim 与经验补光
 
-- [`4ljGRd` Annotated Ray Tracing](../01-深读源文档/逐篇分析/4ljGRd-Annotated_Ray_Tracing.md)：带大量注释的基础 ray tracing 教学 shader。学习序 462，L2，教程
-- [`Mtd3DB` DragonBall](../01-深读源文档/逐篇分析/Mtd3DB-DragonBall_.md)：极简透明橙色球 SDF shader。学习序 463，L2，案例
-- [`lstXRl` Ray Marching Experiment 43](../01-深读源文档/逐篇分析/lstXRl-Ray_Marching_Experiment_43.md)：纹理位移的反射/折射球壳 raymarch 实验。学习序 464，L3，案例
-- [`MtX3Ws` Playing marble](../01-深读源文档/逐篇分析/MtX3Ws-Playing_marble.md)：玻璃弹珠/大理石球 shader。学习序 465，L3，核心
-- [`4dt3zn` Raymarched Reflections](../01-深读源文档/逐篇分析/4dt3zn-Raymarched_Reflections.md)：清晰的 raymarch 反射教学场景。学习序 466，L3，教程
-- [`Md2Xzm` Fake glints](../01-深读源文档/逐篇分析/Md2Xzm-Fake_glints.md)：伪 glints 材质 demo。学习序 467，L4，核心
-- [`Mt33W2` GCLH [Commented]](../01-深读源文档/逐篇分析/Mt33W2-GCLH_Commented_.md)：注释友好的 SDF 地砖 + DNA helix raymar...。学习序 468，L4，进阶
-- [`43jXWt` Saturday weirdness](../01-深读源文档/逐篇分析/43jXWt-Saturday_weirdness.md)：极简的旋转 superquadric raymarch 练习。学习序 469，L4，案例
-- [`XtjSDK` Sculpture III](../01-深读源文档/逐篇分析/XtjSDK-Sculpture_III.md)：单 pass 的抽象程序雕塑 shader。学习序 470，L4，核心
-- [`ld2GRz` Metaballs - Quintic](../01-深读源文档/逐篇分析/ld2GRz-Metaballs_-_Quintic.md)：演示 quintic falloff 的 metaballs...。学习序 471，L4，进阶
-- [`XtX3R2` Page Curl Effect on Ball](../01-深读源文档/逐篇分析/XtX3R2-Page_Curl_Effect_on_Ball.md)：把 2D 卷页算法嵌入 3D SDF 球体的 shader。学习序 472，L4，核心
-- [`wlVSDK` Danger Noodle](../01-深读源文档/逐篇分析/wlVSDK-Danger_Noodle.md)：纯 SDF 建模的近景蛇头 shader。学习序 473，L4，进阶
-- [`lt3cz7` Polyhedral Gears](../01-深读源文档/逐篇分析/lt3cz7-Polyhedral_Gears.md)：Polyhedral Gears 可作为“在球面拓扑上铺设机械...。学习序 474，L5，参考
-- [`XlSBRW` Crystal Drops](../01-深读源文档/逐篇分析/XlSBRW-Crystal_Drops.md)：多 pass 透明液滴光学 shader。学习序 475，L5，参考
+- [`Mtd3DB` DragonBall](../01-深读源文档/逐篇分析/Mtd3DB-DragonBall_.md)：极简透明橙色球 SDF shader。学习序 462，L2，案例
+- [`lstXRl` Ray Marching Experiment 43](../01-深读源文档/逐篇分析/lstXRl-Ray_Marching_Experiment_43.md)：纹理位移的反射/折射球壳 raymarch 实验。学习序 463，L3，案例
+- [`MtX3Ws` Playing marble](../01-深读源文档/逐篇分析/MtX3Ws-Playing_marble.md)：玻璃弹珠/大理石球 shader。学习序 464，L3，核心
+- [`4dt3zn` Raymarched Reflections](../01-深读源文档/逐篇分析/4dt3zn-Raymarched_Reflections.md)：清晰的 raymarch 反射教学场景。学习序 465，L3，教程
+- [`Md2Xzm` Fake glints](../01-深读源文档/逐篇分析/Md2Xzm-Fake_glints.md)：伪 glints 材质 demo。学习序 466，L4，核心
+- [`Mt33W2` GCLH [Commented]](../01-深读源文档/逐篇分析/Mt33W2-GCLH_Commented_.md)：注释友好的 SDF 地砖 + DNA helix raymar...。学习序 467，L4，进阶
+- [`43jXWt` Saturday weirdness](../01-深读源文档/逐篇分析/43jXWt-Saturday_weirdness.md)：极简的旋转 superquadric raymarch 练习。学习序 468，L4，案例
+- [`XtjSDK` Sculpture III](../01-深读源文档/逐篇分析/XtjSDK-Sculpture_III.md)：单 pass 的抽象程序雕塑 shader。学习序 469，L4，核心
+- [`ld2GRz` Metaballs - Quintic](../01-深读源文档/逐篇分析/ld2GRz-Metaballs_-_Quintic.md)：演示 quintic falloff 的 metaballs...。学习序 470，L4，进阶
+- [`XtX3R2` Page Curl Effect on Ball](../01-深读源文档/逐篇分析/XtX3R2-Page_Curl_Effect_on_Ball.md)：把 2D 卷页算法嵌入 3D SDF 球体的 shader。学习序 471，L4，核心
+- [`wlVSDK` Danger Noodle](../01-深读源文档/逐篇分析/wlVSDK-Danger_Noodle.md)：纯 SDF 建模的近景蛇头 shader。学习序 472，L4，进阶
+- [`lt3cz7` Polyhedral Gears](../01-深读源文档/逐篇分析/lt3cz7-Polyhedral_Gears.md)：Polyhedral Gears 可作为“在球面拓扑上铺设机械...。学习序 473，L5，参考
+- [`XlSBRW` Crystal Drops](../01-深读源文档/逐篇分析/XlSBRW-Crystal_Drops.md)：多 pass 透明液滴光学 shader。学习序 474，L5，参考
 
 ### 6.4 光学界面、折射、Fresnel 与全反射（33）
 
@@ -811,39 +810,39 @@
 
 前置：镜面反射、环境贴图与二次射线
 
-- [`4slGRM` Water](../01-深读源文档/逐篇分析/4slGRM-Water.md)：2D 水波折射 shader。学习序 476，L1，教程
-- [`4ljXDy` Rain Screen](../01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md)：Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。学习序 477，L2，教程
-- [`wsB3Rz` [twitch] Ink & Silver](../01-深读源文档/逐篇分析/wsB3Rz-_twitch_Ink_Silver.md)：livecoded 黑墨球体与银色 cage 的反射 raym...。学习序 478，L2，案例
-- [`Xd3SDs` Transparent Lattice](../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md)：透明晶格表面阈值累积 shader。学习序 479，L3，核心
-- [`XcS3zK` Inside the torus](../01-深读源文档/逐篇分析/XcS3zK-Inside_the_torus.md)：从 torus 内壁观察的 gyroid raymarch。学习序 480，L3，核心
-- [`4t2SWW` Ray Marching Experiment n°35](../01-深读源文档/逐篇分析/4t2SWW-Ray_Marching_Experiment_n_35.md)：贴图位移球体 raymarch 实验。学习序 481，L3，核心
-- [`flcSW2` simple refraction test](../01-深读源文档/逐篇分析/flcSW2-simple_refraction_test.md)：SDF 透明折射路径测试。学习序 482，L3，教程
-- [`4d3GW7` 2015/12/12](../01-深读源文档/逐篇分析/4d3GW7-2015_12_12.md)：折射实验：透明 icosahedron 外壳先折射视线，折射...。学习序 483，L4，核心
-- [`fdlSDl` Cloudy crystal](../01-深读源文档/逐篇分析/fdlSDl-Cloudy_crystal.md)：CC0 云晶体 shader。学习序 484，L4，核心
-- [`ldl3zr` Möbius balls](../01-深读源文档/逐篇分析/ldl3zr-M_bius_balls.md)：结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...。学习序 485，L4，核心
-- [`XsSGDh` marble](../01-深读源文档/逐篇分析/XsSGDh-marble.md)：玻璃弹珠 raymarch shader。学习序 486，L4，核心
-- [`lsXGzH` Spout](../01-深读源文档/逐篇分析/lsXGzH-Spout.md)：折射水柱 raymarch 实验。学习序 487，L4，核心
-- [`4ttGDH` Abstract Glassy Field](../01-深读源文档/逐篇分析/4ttGDH-Abstract_Glassy_Field.md)：发热玻璃 blob 通道。学习序 488，L4，进阶
-- [`fljGWV` Refractive Index](../01-深读源文档/逐篇分析/fljGWV-Refractive_Index.md)：“先追激光路径，再从相机看折射场”的小型 multipass...。学习序 489，L4，核心
-- [`llcSz8` Kelp Forest](../01-深读源文档/逐篇分析/llcSz8-Kelp_Forest.md)：程序化水下生态 raymarch 场景。学习序 490，L4，参考
-- [`ltccRl` Outrun The Rain](../01-深读源文档/逐篇分析/ltccRl-Outrun_The_Rain.md)：雨中 synthwave 驾驶场景。学习序 491，L4，核心
-- [`llK3Dy` Rhodium liquid carbon](../01-深读源文档/逐篇分析/llK3Dy-Rhodium_liquid_carbon.md)：demoscene 风格的液态碳/熔融金属 shader。学习序 492，L4，案例
-- [`4tyXDR` Reflect Refract TIR Fresnel RayT](../01-深读源文档/逐篇分析/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md)：透明玻璃材质的反射折射与菲涅耳教学案例。学习序 493，L4，进阶
-- [`XfyXRV` Let's self reflect](../01-深读源文档/逐篇分析/XfyXRV-Let_s_self_reflect.md)：多面体镜盒 shader。学习序 494，L5，进阶
-- [`flGyDd` Refraction + post proc](../01-深读源文档/逐篇分析/flGyDd-Refraction_post_proc.md)：实时 SDF 折射和后处理示例。学习序 495，L5，核心
-- [`WtSBzh` prism liquid](../01-深读源文档/逐篇分析/WtSBzh-prism_liquid.md)：透明棱镜与液滴的 raymarch 小品。学习序 496，L5，核心
-- [`XdcyDM` Creation Stone](../01-深读源文档/逐篇分析/XdcyDM-Creation_Stone.md)：透明蓝色宝石/水晶 shader。学习序 497，L5，参考
-- [`tl23Rm` Ray Tracing - Primitives](../01-深读源文档/逐篇分析/tl23Rm-Ray_Tracing_-_Primitives.md)：ray-primitive intersection 函数库加...。学习序 498，L5，参考
-- [`DtjSWh` Refractive Polyhedron](../01-深读源文档/逐篇分析/DtjSWh-Refractive_Polyhedron.md)：以折射多面体为主体的玻璃感 shader。学习序 499，L5，核心
-- [`wlsyzH` Moana Water Shader](../01-深读源文档/逐篇分析/wlsyzH-Moana_Water_Shader.md)：可交互的体积水体 shader。学习序 500，L5，参考
-- [`3tfcRS` Liquid in glass](../01-深读源文档/逐篇分析/3tfcRS-Liquid_in_glass.md)：把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...。学习序 501，L5，参考
-- [`MsKBDG` [SH18] The Eye](../01-深读源文档/逐篇分析/MsKBDG-_SH18_The_Eye.md)：程序化眼部特写。学习序 502，L5，封顶
-- [`MscXzn` IcePrimitives](../01-深读源文档/逐篇分析/MscXzn-IcePrimitives.md)：可调参数的 SDF 冰材质基元展示。学习序 503，L5，参考
-- [`7tSSDD` Mountains & Lakes](../01-深读源文档/逐篇分析/7tSSDD-Mountains_Lakes.md)：“可看见边界的水文模拟 diorama”。学习序 504，L5，参考
-- [`csdfD2` Anisotropic surface reconstruct](../01-深读源文档/逐篇分析/csdfD2-Anisotropic_surface_reconstruct.md)：SPH 粒子各向异性液体重建 shader。学习序 505，L5，参考
-- [`wt3XDj` Castaway](../01-深读源文档/逐篇分析/wt3XDj-Castaway.md)：海滩与浅海完整场景 shader。学习序 506，L5，参考
-- [`NdS3zK` OCEAN ELEMENTAL](../01-深读源文档/逐篇分析/NdS3zK-OCEAN_ELEMENTAL.md)：MIT 许可的水元素实体 shader。学习序 507，L5，封顶
-- [`XltGRX` Frozen Barrens](../01-深读源文档/逐篇分析/XltGRX-Frozen_Barrens.md)：多 pass 科幻冰原 shader。学习序 508，L5，封顶
+- [`4slGRM` Water](../01-深读源文档/逐篇分析/4slGRM-Water.md)：2D 水波折射 shader。学习序 475，L1，教程
+- [`4ljXDy` Rain Screen](../01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md)：Rain Screen 可作为“背景纹理折射类雨窗”的最小实现。学习序 476，L2，教程
+- [`wsB3Rz` [twitch] Ink & Silver](../01-深读源文档/逐篇分析/wsB3Rz-_twitch_Ink_Silver.md)：livecoded 黑墨球体与银色 cage 的反射 raym...。学习序 477，L2，案例
+- [`Xd3SDs` Transparent Lattice](../01-深读源文档/逐篇分析/Xd3SDs-Transparent_Lattice.md)：透明晶格表面阈值累积 shader。学习序 478，L3，核心
+- [`XcS3zK` Inside the torus](../01-深读源文档/逐篇分析/XcS3zK-Inside_the_torus.md)：从 torus 内壁观察的 gyroid raymarch。学习序 479，L3，核心
+- [`4t2SWW` Ray Marching Experiment n°35](../01-深读源文档/逐篇分析/4t2SWW-Ray_Marching_Experiment_n_35.md)：贴图位移球体 raymarch 实验。学习序 480，L3，核心
+- [`flcSW2` simple refraction test](../01-深读源文档/逐篇分析/flcSW2-simple_refraction_test.md)：SDF 透明折射路径测试。学习序 481，L3，教程
+- [`4d3GW7` 2015/12/12](../01-深读源文档/逐篇分析/4d3GW7-2015_12_12.md)：折射实验：透明 icosahedron 外壳先折射视线，折射...。学习序 482，L4，核心
+- [`fdlSDl` Cloudy crystal](../01-深读源文档/逐篇分析/fdlSDl-Cloudy_crystal.md)：CC0 云晶体 shader。学习序 483，L4，核心
+- [`ldl3zr` Möbius balls](../01-深读源文档/逐篇分析/ldl3zr-M_bius_balls.md)：结合 Möbius 带造型、环形球重复和 IBL 材质的 ra...。学习序 484，L4，核心
+- [`XsSGDh` marble](../01-深读源文档/逐篇分析/XsSGDh-marble.md)：玻璃弹珠 raymarch shader。学习序 485，L4，核心
+- [`lsXGzH` Spout](../01-深读源文档/逐篇分析/lsXGzH-Spout.md)：折射水柱 raymarch 实验。学习序 486，L4，核心
+- [`4ttGDH` Abstract Glassy Field](../01-深读源文档/逐篇分析/4ttGDH-Abstract_Glassy_Field.md)：发热玻璃 blob 通道。学习序 487，L4，进阶
+- [`fljGWV` Refractive Index](../01-深读源文档/逐篇分析/fljGWV-Refractive_Index.md)：“先追激光路径，再从相机看折射场”的小型 multipass...。学习序 488，L4，核心
+- [`llcSz8` Kelp Forest](../01-深读源文档/逐篇分析/llcSz8-Kelp_Forest.md)：程序化水下生态 raymarch 场景。学习序 489，L4，参考
+- [`ltccRl` Outrun The Rain](../01-深读源文档/逐篇分析/ltccRl-Outrun_The_Rain.md)：雨中 synthwave 驾驶场景。学习序 490，L4，核心
+- [`llK3Dy` Rhodium liquid carbon](../01-深读源文档/逐篇分析/llK3Dy-Rhodium_liquid_carbon.md)：demoscene 风格的液态碳/熔融金属 shader。学习序 491，L4，案例
+- [`4tyXDR` Reflect Refract TIR Fresnel RayT](../01-深读源文档/逐篇分析/4tyXDR-Reflect_Refract_TIR_Fresnel_RayT.md)：透明玻璃材质的反射折射与菲涅耳教学案例。学习序 492，L4，进阶
+- [`XfyXRV` Let's self reflect](../01-深读源文档/逐篇分析/XfyXRV-Let_s_self_reflect.md)：多面体镜盒 shader。学习序 493，L5，进阶
+- [`flGyDd` Refraction + post proc](../01-深读源文档/逐篇分析/flGyDd-Refraction_post_proc.md)：实时 SDF 折射和后处理示例。学习序 494，L5，核心
+- [`WtSBzh` prism liquid](../01-深读源文档/逐篇分析/WtSBzh-prism_liquid.md)：透明棱镜与液滴的 raymarch 小品。学习序 495，L5，核心
+- [`XdcyDM` Creation Stone](../01-深读源文档/逐篇分析/XdcyDM-Creation_Stone.md)：透明蓝色宝石/水晶 shader。学习序 496，L5，参考
+- [`tl23Rm` Ray Tracing - Primitives](../01-深读源文档/逐篇分析/tl23Rm-Ray_Tracing_-_Primitives.md)：ray-primitive intersection 函数库加...。学习序 497，L5，参考
+- [`DtjSWh` Refractive Polyhedron](../01-深读源文档/逐篇分析/DtjSWh-Refractive_Polyhedron.md)：以折射多面体为主体的玻璃感 shader。学习序 498，L5，核心
+- [`wlsyzH` Moana Water Shader](../01-深读源文档/逐篇分析/wlsyzH-Moana_Water_Shader.md)：可交互的体积水体 shader。学习序 499，L5，参考
+- [`3tfcRS` Liquid in glass](../01-深读源文档/逐篇分析/3tfcRS-Liquid_in_glass.md)：把玻璃容器、液体晃动和折射整合在单个反馈 buffer 里的...。学习序 500，L5，参考
+- [`MsKBDG` [SH18] The Eye](../01-深读源文档/逐篇分析/MsKBDG-_SH18_The_Eye.md)：程序化眼部特写。学习序 501，L5，封顶
+- [`MscXzn` IcePrimitives](../01-深读源文档/逐篇分析/MscXzn-IcePrimitives.md)：可调参数的 SDF 冰材质基元展示。学习序 502，L5，参考
+- [`7tSSDD` Mountains & Lakes](../01-深读源文档/逐篇分析/7tSSDD-Mountains_Lakes.md)：“可看见边界的水文模拟 diorama”。学习序 503，L5，参考
+- [`csdfD2` Anisotropic surface reconstruct](../01-深读源文档/逐篇分析/csdfD2-Anisotropic_surface_reconstruct.md)：SPH 粒子各向异性液体重建 shader。学习序 504，L5，参考
+- [`wt3XDj` Castaway](../01-深读源文档/逐篇分析/wt3XDj-Castaway.md)：海滩与浅海完整场景 shader。学习序 505，L5，参考
+- [`NdS3zK` OCEAN ELEMENTAL](../01-深读源文档/逐篇分析/NdS3zK-OCEAN_ELEMENTAL.md)：MIT 许可的水元素实体 shader。学习序 506，L5，封顶
+- [`XltGRX` Frozen Barrens](../01-深读源文档/逐篇分析/XltGRX-Frozen_Barrens.md)：多 pass 科幻冰原 shader。学习序 507，L5，封顶
 
 ### 6.5 实体玻璃、内部追踪、Beer 吸收与色散（9）
 
@@ -851,15 +850,15 @@
 
 前置：光学界面、折射、Fresnel 与全反射
 
-- [`M3dSzs` Aurora [399 chars]](../01-深读源文档/逐篇分析/M3dSzs-Aurora_399_chars_.md)：极短 volumetric godray 参考。学习序 509，L1，案例
-- [`ltfXDM` A lonely diamond...](../01-深读源文档/逐篇分析/ltfXDM-A_lonely_diamond.md)：raymarch 透明钻石 shader。学习序 510，L3，核心
-- [`flfyRS` Desire Crystal](../01-深读源文档/逐篇分析/flfyRS-Desire_Crystal.md)：短代码透明晶体 raymarcher。学习序 511，L4，案例
-- [`ld3SDl` Fast Thin-Film Interference](../01-深读源文档/逐篇分析/ld3SDl-Fast_Thin-Film_Interference.md)：快速薄膜干涉和色散模拟 shader。学习序 512，L5，进阶
-- [`lttBzN` a study of glass](../01-深读源文档/逐篇分析/lttBzN-a_study_of_glass.md)：多阶段玻璃折射研究 shader。学习序 513，L5，进阶
-- [`4ldGDB` Displacement with Dispersion](../01-深读源文档/逐篇分析/4ldGDB-Displacement_with_Dispersion.md)：由反馈动力系统驱动的色散位移 shader。学习序 514，L5，进阶
-- [`7t3SW8` Shuffle box](../01-深读源文档/逐篇分析/7t3SW8-Shuffle_box.md)：透明盒体色散实验。学习序 515，L5，进阶
-- [`ttycWW` Fractured Orb](../01-深读源文档/逐篇分析/ttycWW-Fractured_Orb.md)：碎裂透明球体 shader。学习序 516，L5，进阶
-- [`slccDX` CURIOUS CRYSTAL](../01-深读源文档/逐篇分析/slccDX-CURIOUS_CRYSTAL.md)：透明晶体里的体积散射案例。学习序 517，L5，参考
+- [`M3dSzs` Aurora [399 chars]](../01-深读源文档/逐篇分析/M3dSzs-Aurora_399_chars_.md)：极短 volumetric godray 参考。学习序 508，L1，案例
+- [`ltfXDM` A lonely diamond...](../01-深读源文档/逐篇分析/ltfXDM-A_lonely_diamond.md)：raymarch 透明钻石 shader。学习序 509，L3，核心
+- [`flfyRS` Desire Crystal](../01-深读源文档/逐篇分析/flfyRS-Desire_Crystal.md)：短代码透明晶体 raymarcher。学习序 510，L4，案例
+- [`ld3SDl` Fast Thin-Film Interference](../01-深读源文档/逐篇分析/ld3SDl-Fast_Thin-Film_Interference.md)：快速薄膜干涉和色散模拟 shader。学习序 511，L5，进阶
+- [`lttBzN` a study of glass](../01-深读源文档/逐篇分析/lttBzN-a_study_of_glass.md)：多阶段玻璃折射研究 shader。学习序 512，L5，进阶
+- [`4ldGDB` Displacement with Dispersion](../01-深读源文档/逐篇分析/4ldGDB-Displacement_with_Dispersion.md)：由反馈动力系统驱动的色散位移 shader。学习序 513，L5，进阶
+- [`7t3SW8` Shuffle box](../01-深读源文档/逐篇分析/7t3SW8-Shuffle_box.md)：透明盒体色散实验。学习序 514，L5，进阶
+- [`ttycWW` Fractured Orb](../01-深读源文档/逐篇分析/ttycWW-Fractured_Orb.md)：碎裂透明球体 shader。学习序 515，L5，进阶
+- [`slccDX` CURIOUS CRYSTAL](../01-深读源文档/逐篇分析/slccDX-CURIOUS_CRYSTAL.md)：透明晶体里的体积散射案例。学习序 516，L5，参考
 
 ### 6.6 多层透明、Alpha 顺序与薄表面合成（1）
 
@@ -867,7 +866,7 @@
 
 前置：光学界面、折射、Fresnel 与全反射
 
-- [`XtyGWD` Multiple Transparency](../01-深读源文档/逐篇分析/XtyGWD-Multiple_Transparency.md)：手动 ray stack 的多透明物体实验。学习序 518，L5，参考
+- [`XtyGWD` Multiple Transparency](../01-深读源文档/逐篇分析/XtyGWD-Multiple_Transparency.md)：手动 ray stack 的多透明物体实验。学习序 517，L5，参考
 
 ### 6.7 厚度、背光与次表面散射近似（16）
 
@@ -875,22 +874,22 @@
 
 前置：光学界面、折射、Fresnel 与全反射
 
-- [`4dl3zn` Bubbles](../01-深读源文档/逐篇分析/4dl3zn-Bubbles.md)：极简二维气泡动画。学习序 519，L1，教程
-- [`ll2SRy` Transparent Cube Field](../01-深读源文档/逐篇分析/ll2SRy-Transparent_Cube_Field.md)：低成本透明立方体体积场。学习序 520，L2，核心
-- [`dltGWl` subsurface lighting model](../01-深读源文档/逐篇分析/dltGWl-subsurface_lighting_model.md)：SSS 近似材质测试 shader。学习序 521，L3，教程
-- [`tlcXWX` Math Zoo - Alien Orb](../01-深读源文档/逐篇分析/tlcXWX-Math_Zoo_-_Alien_Orb.md)：高质量 gyroid 形体展示样本。学习序 522，L4，核心
-- [`4lyGzR` Biomine](../01-深读源文档/逐篇分析/4lyGzR-Biomine.md)：gyroid 驱动的有机矿洞 raymarch。学习序 523，L4，进阶
-- [`MsdGz2` Alien cocoons](../01-深读源文档/逐篇分析/MsdGz2-Alien_cocoons.md)：外星生物茧 raymarch shader。学习序 524，L4，核心
-- [`csB3zy` Sea Creature](../01-深读源文档/逐篇分析/csB3zy-Sea_Creature.md)：递归 SDF 海洋生物 shader。学习序 525，L4，进阶
-- [`lltBWB` Planet Fall](../01-深读源文档/逐篇分析/lltBWB-Planet_Fall.md)：基于球面 Fibonacci 分布的有机星球 raymarch...。学习序 526，L4，核心
-- [`wljSz1` Subsurface lattice](../01-深读源文档/逐篇分析/wljSz1-Subsurface_lattice.md)：体积纹理驱动的 SDF lattice 材质实验。学习序 527，L4，核心
-- [`mdB3Rh` Alien Space Jockey](../01-深读源文档/逐篇分析/mdB3Rh-Alien_Space_Jockey.md)：单 pass 高复杂度 SDF 电影场景。学习序 528，L5，参考
-- [`lslXRj` Wax (fake subsurface)](../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md)：SDF 蜡质材质演示。学习序 529，L5，进阶
-- [`XsfGWj` Realistic Eye](../01-深读源文档/逐篇分析/XsfGWj-Realistic_Eye.md)：眼球材质 R&D shader。学习序 530，L5，参考
-- [`ttlGR4` Flying Centipede](../01-深读源文档/逐篇分析/ttlGR4-Flying_Centipede.md)：单 pass 程序生物 shader。学习序 531，L5，参考
-- [`lllBDM` Goo](../01-深读源文档/逐篇分析/lllBDM-Goo.md)：半透明观感的黏液材质 shader。学习序 532，L5，核心
-- [`lldyWn` [SH18] BabyToy](../01-深读源文档/逐篇分析/lldyWn-_SH18_BabyToy.md)：胎儿羊膜 SDF 有机体 shader。学习序 533，L5，参考
-- [`ld3Gz2` Snail](../01-深读源文档/逐篇分析/ld3Gz2-Snail.md)：高度完整的程序化微距自然场景。学习序 534，L5，封顶
+- [`4dl3zn` Bubbles](../01-深读源文档/逐篇分析/4dl3zn-Bubbles.md)：极简二维气泡动画。学习序 518，L1，教程
+- [`ll2SRy` Transparent Cube Field](../01-深读源文档/逐篇分析/ll2SRy-Transparent_Cube_Field.md)：低成本透明立方体体积场。学习序 519，L2，核心
+- [`dltGWl` subsurface lighting model](../01-深读源文档/逐篇分析/dltGWl-subsurface_lighting_model.md)：SSS 近似材质测试 shader。学习序 520，L3，教程
+- [`tlcXWX` Math Zoo - Alien Orb](../01-深读源文档/逐篇分析/tlcXWX-Math_Zoo_-_Alien_Orb.md)：高质量 gyroid 形体展示样本。学习序 521，L4，核心
+- [`4lyGzR` Biomine](../01-深读源文档/逐篇分析/4lyGzR-Biomine.md)：gyroid 驱动的有机矿洞 raymarch。学习序 522，L4，进阶
+- [`MsdGz2` Alien cocoons](../01-深读源文档/逐篇分析/MsdGz2-Alien_cocoons.md)：外星生物茧 raymarch shader。学习序 523，L4，核心
+- [`csB3zy` Sea Creature](../01-深读源文档/逐篇分析/csB3zy-Sea_Creature.md)：递归 SDF 海洋生物 shader。学习序 524，L4，进阶
+- [`lltBWB` Planet Fall](../01-深读源文档/逐篇分析/lltBWB-Planet_Fall.md)：基于球面 Fibonacci 分布的有机星球 raymarch...。学习序 525，L4，核心
+- [`wljSz1` Subsurface lattice](../01-深读源文档/逐篇分析/wljSz1-Subsurface_lattice.md)：体积纹理驱动的 SDF lattice 材质实验。学习序 526，L4，核心
+- [`mdB3Rh` Alien Space Jockey](../01-深读源文档/逐篇分析/mdB3Rh-Alien_Space_Jockey.md)：单 pass 高复杂度 SDF 电影场景。学习序 527，L5，参考
+- [`lslXRj` Wax (fake subsurface)](../01-深读源文档/逐篇分析/lslXRj-Wax_fake_subsurface_.md)：SDF 蜡质材质演示。学习序 528，L5，进阶
+- [`XsfGWj` Realistic Eye](../01-深读源文档/逐篇分析/XsfGWj-Realistic_Eye.md)：眼球材质 R&D shader。学习序 529，L5，参考
+- [`ttlGR4` Flying Centipede](../01-深读源文档/逐篇分析/ttlGR4-Flying_Centipede.md)：单 pass 程序生物 shader。学习序 530，L5，参考
+- [`lllBDM` Goo](../01-深读源文档/逐篇分析/lllBDM-Goo.md)：半透明观感的黏液材质 shader。学习序 531，L5，核心
+- [`lldyWn` [SH18] BabyToy](../01-深读源文档/逐篇分析/lldyWn-_SH18_BabyToy.md)：胎儿羊膜 SDF 有机体 shader。学习序 532，L5，参考
+- [`ld3Gz2` Snail](../01-深读源文档/逐篇分析/ld3Gz2-Snail.md)：高度完整的程序化微距自然场景。学习序 533，L5，封顶
 
 ### 6.8 GGX 微表面、PBR 与环境光照（12）
 
@@ -898,18 +897,18 @@
 
 前置：镜面反射、环境贴图与二次射线
 
-- [`ltj3zW` Single Scattering](../01-深读源文档/逐篇分析/ltj3zW-Single_Scattering.md)：均匀介质单次散射教学 shader。学习序 535，L2，进阶
-- [`ldfGWs` Area lights](../01-深读源文档/逐篇分析/ldfGWs-Area_lights.md)：raymarched 场景中的面积光和 glossy refl...。学习序 536，L4，教程
-- [`XlKSDR` Physically-based SDF](../01-深读源文档/逐篇分析/XlKSDR-Physically-based_SDF.md)：极简 SDF 场景上的 PBR 管线示例。学习序 537，L4，参考
-- [`MlSXzG` Are Gee Be](../01-深读源文档/逐篇分析/MlSXzG-Are_Gee_Be.md)：软融合 RGB SDF 球体的 raymarch 光照实验。学习序 538，L4，核心
-- [`lslSRf` Bubble Buckey Balls](../01-深读源文档/逐篇分析/lslSRf-Bubble_Buckey_Balls.md)：重复 buckyball SDF 场景。学习序 539，L4，核心
-- [`XsXXDB` Cook-Torrance](../01-深读源文档/逐篇分析/XsXXDB-Cook-Torrance.md)：Cook-Torrance 材质教学 ray tracer。学习序 540，L4，进阶
-- [`4sSfzK` [SH17C] Physically Based Shading](../01-深读源文档/逐篇分析/4sSfzK-_SH17C_Physically_Based_Shading.md)：完整的 PBR 教学 shader/课件。学习序 541，L4，教程
-- [`W3VXWc` Random Subdivision Traversal](../01-深读源文档/逐篇分析/W3VXWc-Random_Subdivision_Traversal.md)：随机细分透光方块 traversal shader。学习序 542，L5，参考
-- [`dl2fzz` Extruded Bauhaus Truchet Pattern](../01-深读源文档/逐篇分析/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md)：完整的程序材质/几何构图样本。学习序 543，L5，参考
-- [`3tlBW7` PBR + IBL](../01-深读源文档/逐篇分析/3tlBW7-PBR_IBL.md)：在 Shadertoy 中实现完整 PBR/image-bas...。学习序 544，L5，参考
-- [`ld3SRr` Image Based PBR Material](../01-深读源文档/逐篇分析/ld3SRr-Image_Based_PBR_Material.md)：Shadertoy 版 image based PBR 材质实验。学习序 545，L5，参考
-- [`lscBW4` Old watch (IBL)](../01-深读源文档/逐篇分析/lscBW4-Old_watch_IBL_.md)：多 pass 的 PBR 怀表静物 shader。学习序 546，L5，封顶
+- [`ltj3zW` Single Scattering](../01-深读源文档/逐篇分析/ltj3zW-Single_Scattering.md)：均匀介质单次散射教学 shader。学习序 534，L2，进阶
+- [`ldfGWs` Area lights](../01-深读源文档/逐篇分析/ldfGWs-Area_lights.md)：raymarched 场景中的面积光和 glossy refl...。学习序 535，L4，教程
+- [`XlKSDR` Physically-based SDF](../01-深读源文档/逐篇分析/XlKSDR-Physically-based_SDF.md)：极简 SDF 场景上的 PBR 管线示例。学习序 536，L4，参考
+- [`MlSXzG` Are Gee Be](../01-深读源文档/逐篇分析/MlSXzG-Are_Gee_Be.md)：软融合 RGB SDF 球体的 raymarch 光照实验。学习序 537，L4，核心
+- [`lslSRf` Bubble Buckey Balls](../01-深读源文档/逐篇分析/lslSRf-Bubble_Buckey_Balls.md)：重复 buckyball SDF 场景。学习序 538，L4，核心
+- [`XsXXDB` Cook-Torrance](../01-深读源文档/逐篇分析/XsXXDB-Cook-Torrance.md)：Cook-Torrance 材质教学 ray tracer。学习序 539，L4，进阶
+- [`4sSfzK` [SH17C] Physically Based Shading](../01-深读源文档/逐篇分析/4sSfzK-_SH17C_Physically_Based_Shading.md)：完整的 PBR 教学 shader/课件。学习序 540，L4，教程
+- [`W3VXWc` Random Subdivision Traversal](../01-深读源文档/逐篇分析/W3VXWc-Random_Subdivision_Traversal.md)：随机细分透光方块 traversal shader。学习序 541，L5，参考
+- [`dl2fzz` Extruded Bauhaus Truchet Pattern](../01-深读源文档/逐篇分析/dl2fzz-Extruded_Bauhaus_Truchet_Pattern.md)：完整的程序材质/几何构图样本。学习序 542，L5，参考
+- [`3tlBW7` PBR + IBL](../01-深读源文档/逐篇分析/3tlBW7-PBR_IBL.md)：在 Shadertoy 中实现完整 PBR/image-bas...。学习序 543，L5，参考
+- [`ld3SRr` Image Based PBR Material](../01-深读源文档/逐篇分析/ld3SRr-Image_Based_PBR_Material.md)：Shadertoy 版 image based PBR 材质实验。学习序 544，L5，参考
+- [`lscBW4` Old watch (IBL)](../01-深读源文档/逐篇分析/lscBW4-Old_watch_IBL_.md)：多 pass 的 PBR 怀表静物 shader。学习序 545，L5，封顶
 
 ## 第 7 阶段：07 体积场与自然现象（160）
 
@@ -921,12 +920,12 @@
 
 前置：相机基底、视锥与射线生成 -> fBM、Ridged 与多频分形信号
 
-- [`4djXzz` Topologica](../01-深读源文档/逐篇分析/4djXzz-Topologica.md)：CC0 的低频噪声密度场可视化。学习序 547，L2，案例
-- [`MljXDw` Cloudy spikeball](../01-深读源文档/逐篇分析/MljXDw-Cloudy_spikeball.md)：云状 spikeball 体积 shader。学习序 548，L3，核心
-- [`Xd23zh` Storm](../01-深读源文档/逐篇分析/Xd23zh-Storm.md)：基于体积 raymarch 的风暴云 shader。学习序 549，L3，核心
-- [`XlBSRz` VolumetricIntegration](../01-深读源文档/逐篇分析/XlBSRz-VolumetricIntegration.md)：参与介质体积积分教学 shader。学习序 550，L4，教程
-- [`4lGGRG` Cartoon Galaxy](../01-深读源文档/逐篇分析/4lGGRG-Cartoon_Galaxy.md)：可调参数的体积卡通星系。学习序 551，L5，核心
-- [`lsVXRh` Lightsaber Duel](../01-深读源文档/逐篇分析/lsVXRh-Lightsaber_Duel.md)：程序动画光剑对决 shader。学习序 552，L5，封顶
+- [`4djXzz` Topologica](../01-深读源文档/逐篇分析/4djXzz-Topologica.md)：CC0 的低频噪声密度场可视化。学习序 546，L2，案例
+- [`MljXDw` Cloudy spikeball](../01-深读源文档/逐篇分析/MljXDw-Cloudy_spikeball.md)：云状 spikeball 体积 shader。学习序 547，L3，核心
+- [`Xd23zh` Storm](../01-深读源文档/逐篇分析/Xd23zh-Storm.md)：基于体积 raymarch 的风暴云 shader。学习序 548，L3，核心
+- [`XlBSRz` VolumetricIntegration](../01-深读源文档/逐篇分析/XlBSRz-VolumetricIntegration.md)：参与介质体积积分教学 shader。学习序 549，L4，教程
+- [`4lGGRG` Cartoon Galaxy](../01-深读源文档/逐篇分析/4lGGRG-Cartoon_Galaxy.md)：可调参数的体积卡通星系。学习序 550，L5，核心
+- [`lsVXRh` Lightsaber Duel](../01-深读源文档/逐篇分析/lsVXRh-Lightsaber_Duel.md)：程序动画光剑对决 shader。学习序 551，L5，封顶
 
 ### 7.2 体积受光、阴影密度与发光载荷（3）
 
@@ -934,9 +933,9 @@
 
 前置：密度采样、吸收与前到后体积合成 -> Diffuse、Specular、Rim 与经验补光
 
-- [`WcdczB` Dark Transit](../01-深读源文档/逐篇分析/WcdczB-Dark_Transit.md)：极短的低步数隧道 raymarch。学习序 553，L1，案例
-- [`ll2SWd` Above the clouds](../01-深读源文档/逐篇分析/ll2SWd-Above_the_clouds.md)：经典体积云海 shader。学习序 554，L3，核心
-- [`Mt3GWs` Structured Vol Sampling](../01-深读源文档/逐篇分析/Mt3GWs-Structured_Vol_Sampling.md)：体积云采样算法演示。学习序 555，L4，参考
+- [`WcdczB` Dark Transit](../01-深读源文档/逐篇分析/WcdczB-Dark_Transit.md)：极短的低步数隧道 raymarch。学习序 552，L1，案例
+- [`ll2SWd` Above the clouds](../01-深读源文档/逐篇分析/ll2SWd-Above_the_clouds.md)：经典体积云海 shader。学习序 553，L3，核心
+- [`Mt3GWs` Structured Vol Sampling](../01-深读源文档/逐篇分析/Mt3GWs-Structured_Vol_Sampling.md)：体积云采样算法演示。学习序 554，L4，参考
 
 ### 7.3 云、烟、雾的多尺度密度场（18）
 
@@ -944,24 +943,24 @@
 
 前置：体积受光、阴影密度与发光载荷 -> Domain Warp、湍流与嵌套噪声
 
-- [`WfKGRD` Nox](../01-深读源文档/逐篇分析/WfKGRD-Nox.md)：单 pass 短代码月夜云雾 shader。学习序 556，L2，教程
-- [`lsBfDz` [SH17A] Tiny Clouds](../01-深读源文档/逐篇分析/lsBfDz-_SH17A_Tiny_Clouds.md)：极短体积云 shader。学习序 557，L2，案例
-- [`WslGWl` Cloud raymarching](../01-深读源文档/逐篇分析/WslGWl-Cloud_raymarching.md)：教学型体积云 marcher。学习序 558，L2，教程
-- [`Xsc3R4` Cheap Cloud Flythrough](../01-深读源文档/逐篇分析/Xsc3R4-Cheap_Cloud_Flythrough.md)：低成本云层穿飞 shader。学习序 559，L2，核心
-- [`XsVGz3` Sky001](../01-深读源文档/逐篇分析/XsVGz3-Sky001_.md)：单 pass 体积云入门 shader。学习序 560，L3，核心
-- [`XlSSzV` Another Cloudy Tunnel 2](../01-深读源文档/逐篇分析/XlSSzV-Another_Cloudy_Tunnel_2.md)：基于噪声纹理的体积云隧道样本。学习序 561，L3，核心
-- [`MdjGWc` smoke columns](../01-深读源文档/逐篇分析/MdjGWc-smoke_columns.md)：体积烟柱 raymarch shader。学习序 562，L3，核心
-- [`3l23Rh` Protean clouds](../01-深读源文档/逐篇分析/3l23Rh-Protean_clouds.md)：完全程序化的三维体积云/星云 shader。学习序 563，L3，进阶
-- [`XlB3zV` Magnetismic](../01-深读源文档/逐篇分析/XlB3zV-Magnetismic.md)：扭曲磁场感的体积云 shader。学习序 564，L3，进阶
-- [`WdXGRj` Cloudy Shapes](../01-深读源文档/逐篇分析/WdXGRj-Cloudy_Shapes.md)：程序化体积云形态实验。学习序 565，L3，核心
-- [`XtBXDw` Horizon Clouds](../01-深读源文档/逐篇分析/XtBXDw-Horizon_Clouds.md)：地平线体积云 raymarch shader。学习序 566，L4，教程
-- [`XtS3DD` Cloud Ten](../01-深读源文档/逐篇分析/XtS3DD-Cloud_Ten.md)：低空穿越云海的体积云 shader。学习序 567，L4，核心
-- [`XslGRr` Clouds](../01-深读源文档/逐篇分析/XslGRr-Clouds.md)：基于 fbm 密度场的体积云 raymarcher。学习序 568，L4，核心
-- [`Xttcz2` Volumetric Overcast Clouds](../01-深读源文档/逐篇分析/Xttcz2-Volumetric_Overcast_Clouds.md)：仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区。学习序 569，L4，进阶
-- [`4dsXWn` Weather](../01-深读源文档/逐篇分析/4dsXWn-Weather.md)：快速海上天气 shader。学习序 570，L4，核心
-- [`4ldGRf` Volumetric cloud](../01-深读源文档/逐篇分析/4ldGRf-Volumetric_cloud.md)：球形包围体内的体积云 raymarch shader。学习序 571，L4，进阶
-- [`tsScDG` Volumetric Raymarching Sample](../01-深读源文档/逐篇分析/tsScDG-Volumetric_Raymarching_Sample.md)：多点光体积 raymarch 教学 shader。学习序 572，L4，进阶
-- [`DtdSz7` STELLAR CLOUDS](../01-深读源文档/逐篇分析/DtdSz7-STELLAR_CLOUDS.md)：这是一个高质量体积星云 raymarch 案例。学习序 573，L5，进阶
+- [`WfKGRD` Nox](../01-深读源文档/逐篇分析/WfKGRD-Nox.md)：单 pass 短代码月夜云雾 shader。学习序 555，L2，教程
+- [`lsBfDz` [SH17A] Tiny Clouds](../01-深读源文档/逐篇分析/lsBfDz-_SH17A_Tiny_Clouds.md)：极短体积云 shader。学习序 556，L2，案例
+- [`WslGWl` Cloud raymarching](../01-深读源文档/逐篇分析/WslGWl-Cloud_raymarching.md)：教学型体积云 marcher。学习序 557，L2，教程
+- [`Xsc3R4` Cheap Cloud Flythrough](../01-深读源文档/逐篇分析/Xsc3R4-Cheap_Cloud_Flythrough.md)：低成本云层穿飞 shader。学习序 558，L2，核心
+- [`XsVGz3` Sky001](../01-深读源文档/逐篇分析/XsVGz3-Sky001_.md)：单 pass 体积云入门 shader。学习序 559，L3，核心
+- [`XlSSzV` Another Cloudy Tunnel 2](../01-深读源文档/逐篇分析/XlSSzV-Another_Cloudy_Tunnel_2.md)：基于噪声纹理的体积云隧道样本。学习序 560，L3，核心
+- [`MdjGWc` smoke columns](../01-深读源文档/逐篇分析/MdjGWc-smoke_columns.md)：体积烟柱 raymarch shader。学习序 561，L3，核心
+- [`3l23Rh` Protean clouds](../01-深读源文档/逐篇分析/3l23Rh-Protean_clouds.md)：完全程序化的三维体积云/星云 shader。学习序 562，L3，进阶
+- [`XlB3zV` Magnetismic](../01-深读源文档/逐篇分析/XlB3zV-Magnetismic.md)：扭曲磁场感的体积云 shader。学习序 563，L3，进阶
+- [`WdXGRj` Cloudy Shapes](../01-深读源文档/逐篇分析/WdXGRj-Cloudy_Shapes.md)：程序化体积云形态实验。学习序 564，L3，核心
+- [`XtBXDw` Horizon Clouds](../01-深读源文档/逐篇分析/XtBXDw-Horizon_Clouds.md)：地平线体积云 raymarch shader。学习序 565，L4，教程
+- [`XtS3DD` Cloud Ten](../01-深读源文档/逐篇分析/XtS3DD-Cloud_Ten.md)：低空穿越云海的体积云 shader。学习序 566，L4，核心
+- [`XslGRr` Clouds](../01-深读源文档/逐篇分析/XslGRr-Clouds.md)：基于 fbm 密度场的体积云 raymarcher。学习序 567，L4，核心
+- [`Xttcz2` Volumetric Overcast Clouds](../01-深读源文档/逐篇分析/Xttcz2-Volumetric_Overcast_Clouds.md)：仰视厚云层：蓝天被大片灰白积云和层云遮住，太阳在云隙附近形成亮区。学习序 568，L4，进阶
+- [`4dsXWn` Weather](../01-深读源文档/逐篇分析/4dsXWn-Weather.md)：快速海上天气 shader。学习序 569，L4，核心
+- [`4ldGRf` Volumetric cloud](../01-深读源文档/逐篇分析/4ldGRf-Volumetric_cloud.md)：球形包围体内的体积云 raymarch shader。学习序 570，L4，进阶
+- [`tsScDG` Volumetric Raymarching Sample](../01-深读源文档/逐篇分析/tsScDG-Volumetric_Raymarching_Sample.md)：多点光体积 raymarch 教学 shader。学习序 571，L4，进阶
+- [`DtdSz7` STELLAR CLOUDS](../01-深读源文档/逐篇分析/DtdSz7-STELLAR_CLOUDS.md)：这是一个高质量体积星云 raymarch 案例。学习序 572，L5，进阶
 
 ### 7.4 光学深度、大气散射与行星天空（10）
 
@@ -969,16 +968,16 @@
 
 前置：密度采样、吸收与前到后体积合成
 
-- [`lslXDr` Atmospheric Scattering Sample](../01-深读源文档/逐篇分析/lslXDr-Atmospheric_Scattering_Sample.md)：大气散射教学样本。学习序 574，L3，进阶
-- [`XtBXDz` Atmosphere system test](../01-深读源文档/逐篇分析/XtBXDz-Atmosphere_system_test.md)：真实尺度参数的大气散射测试。学习序 575，L4，进阶
-- [`ldS3Wm` doski canady](../01-深读源文档/逐篇分析/ldS3Wm-doski_canady.md)：球形大气散射和反射云海 shader。学习序 576，L4，核心
-- [`wlBXWK` Atmospheric scattering explained](../01-深读源文档/逐篇分析/wlBXWK-Atmospheric_scattering_explained.md)：MIT 许可的大气散射教学 shader。学习序 577，L4，进阶
-- [`MstBWs` Real time PBR Volumetric Clouds](../01-深读源文档/逐篇分析/MstBWs-Real_time_PBR_Volumetric_Clouds.md)：实时体积云学习案例。学习序 578，L4，进阶
-- [`tdSXzD` The sun, the sky and the clouds](../01-深读源文档/逐篇分析/tdSXzD-The_sun_the_sky_and_the_clouds.md)：天空现象混合实验 shader。学习序 579，L4，参考
-- [`4lVGRy` Orbital Flights](../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md)：单 Image pass 的地球轨道飞行 shader。学习序 580，L5，参考
-- [`cdlyWr` Imposter Syndrome](../01-深读源文档/逐篇分析/cdlyWr-Imposter_Syndrome.md)：把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...。学习序 581，L5，参考
-- [`lcfSRl` Fast Atmosphere](../01-深读源文档/逐篇分析/lcfSRl-Fast_Atmosphere.md)：面向实时用途的半物理大气散射 shader。学习序 582，L5，参考
-- [`tl33Rn` Overcast Cloud](../01-深读源文档/逐篇分析/tl33Rn-Overcast_Cloud.md)：Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。学习序 583，L5，封顶
+- [`lslXDr` Atmospheric Scattering Sample](../01-深读源文档/逐篇分析/lslXDr-Atmospheric_Scattering_Sample.md)：大气散射教学样本。学习序 573，L3，进阶
+- [`XtBXDz` Atmosphere system test](../01-深读源文档/逐篇分析/XtBXDz-Atmosphere_system_test.md)：真实尺度参数的大气散射测试。学习序 574，L4，进阶
+- [`ldS3Wm` doski canady](../01-深读源文档/逐篇分析/ldS3Wm-doski_canady.md)：球形大气散射和反射云海 shader。学习序 575，L4，核心
+- [`wlBXWK` Atmospheric scattering explained](../01-深读源文档/逐篇分析/wlBXWK-Atmospheric_scattering_explained.md)：MIT 许可的大气散射教学 shader。学习序 576，L4，进阶
+- [`MstBWs` Real time PBR Volumetric Clouds](../01-深读源文档/逐篇分析/MstBWs-Real_time_PBR_Volumetric_Clouds.md)：实时体积云学习案例。学习序 577，L4，进阶
+- [`tdSXzD` The sun, the sky and the clouds](../01-深读源文档/逐篇分析/tdSXzD-The_sun_the_sky_and_the_clouds.md)：天空现象混合实验 shader。学习序 578，L4，参考
+- [`4lVGRy` Orbital Flights](../01-深读源文档/逐篇分析/4lVGRy-Orbital_Flights.md)：单 Image pass 的地球轨道飞行 shader。学习序 579，L5，参考
+- [`cdlyWr` Imposter Syndrome](../01-深读源文档/逐篇分析/cdlyWr-Imposter_Syndrome.md)：把多个 Shadertoy 天气/天空/海面技巧拼成单 pas...。学习序 580，L5，参考
+- [`lcfSRl` Fast Atmosphere](../01-深读源文档/逐篇分析/lcfSRl-Fast_Atmosphere.md)：面向实时用途的半物理大气散射 shader。学习序 581，L5，参考
+- [`tl33Rn` Overcast Cloud](../01-深读源文档/逐篇分析/tl33Rn-Overcast_Cloud.md)：Overcast Cloud 可作为“高成本大气云层镜头”的综合案例。学习序 582，L5，封顶
 
 ### 7.5 火焰、等离子与燃烧密度场（25）
 
@@ -986,31 +985,31 @@
 
 前置：密度采样、吸收与前到后体积合成 -> Domain Warp、湍流与嵌套噪声
 
-- [`XsXSWS` Fires](../01-深读源文档/逐篇分析/XsXSWS-Fires.md)：二维程序火焰对照实验。学习序 584，L1，教程
-- [`4dSfDK` glow shader test 2](../01-深读源文档/逐篇分析/4dSfDK-glow_shader_test_2.md)：极坐标噪声驱动的发光环测试 shader。学习序 585，L2，教程
-- [`MdX3zr` Flame](../01-深读源文档/逐篇分析/MdX3zr-Flame.md)：简洁的距离场火焰 shader。学习序 586，L2，核心
-- [`4tXXRn` Flame in the wind](../01-深读源文档/逐篇分析/4tXXRn-Flame_in_the_wind.md)：低成本程序火焰 shader。学习序 587，L2，案例
-- [`lcKGRc` Bim Boom Bam](../01-深读源文档/逐篇分析/lcKGRc-Bim_Boom_Bam.md)：程序爆炸 atlas generator。学习序 588，L2，案例
-- [`ltXczj` Plasma Waves](../01-深读源文档/逐篇分析/ltXczj-Plasma_Waves.md)：纯 2D 的发光曲线壁纸 shader。学习序 589，L2，核心
-- [`3XXSWS` 3D Fire [340]](../01-深读源文档/逐篇分析/3XXSWS-3D_Fire_340_.md)：340 字符级 3D 火焰 raymarch。学习序 590，L2，案例
-- [`MsjSW3` Ether](../01-深读源文档/逐篇分析/MsjSW3-Ether.md)：极简体积距离场练习。学习序 591，L2，案例
-- [`7cfGzn` Disco Sun Vortex](../01-深读源文档/逐篇分析/7cfGzn-Disco_Sun_Vortex.md)：暖色抽象太阳涡旋。学习序 592，L2，案例
-- [`4tlSzl` Combustible Voronoi](../01-深读源文档/逐篇分析/4tlSzl-Combustible_Voronoi.md)：用多层 3D Voronoi 噪声生成的燃烧烟云 shader。学习序 593，L2，核心
-- [`lt2fDz` Torus_Thingy_8](../01-深读源文档/逐篇分析/lt2fDz-Torus_Thingy_8.md)：raymarched 发光 torus/knot 小品。学习序 594，L3，案例
-- [`Xss3DS` Anatomy of an explosion](../01-深读源文档/逐篇分析/Xss3DS-Anatomy_of_an_explosion.md)：体积爆炸入门 shader。学习序 595，L3，核心
-- [`MslGRn` electron](../01-深读源文档/逐篇分析/MslGRn-electron.md)：球体内的电子云/等离子体体积效果。学习序 596，L3，核心
-- [`4tB3zV` Promethean](../01-深读源文档/逐篇分析/4tB3zV-Promethean.md)：无状态体积火焰/粒子感 shader。学习序 597，L3，核心
-- [`MsXGRf` Flames](../01-深读源文档/逐篇分析/MsXGRf-Flames.md)：空间反演和体积噪声结合的火焰 shader。学习序 598，L3，核心
-- [`MdfGRX` Hell](../01-深读源文档/逐篇分析/MdfGRX-Hell.md)：体积地狱/火焰云 shader。学习序 599，L3，进阶
-- [`XlSSzK` Sun surface](../01-深读源文档/逐篇分析/XlSSzK-Sun_surface.md)：太阳表面体积 raymarch shader。学习序 600，L4，核心
-- [`XsjXRm` Plasma Globe](../01-深读源文档/逐篇分析/XsjXRm-Plasma_Globe.md)：程序化等离子球 shader。学习序 601，L4，核心
-- [`lsyXDK` Type 2 Supernova](../01-深读源文档/逐篇分析/lsyXDK-Type_2_Supernova.md)：单 pass 超新星残骸体积渲染。学习序 602，L4，核心
-- [`MdKXzc` Supernova remnant](../01-深读源文档/逐篇分析/MdKXzc-Supernova_remnant.md)：超新星残骸体积云渲染器。学习序 603，L4，核心
-- [`4dGyRh` Re-entry](../01-深读源文档/逐篇分析/4dGyRh-Re-entry.md)：单 pass 的重返大气体积火球。学习序 604，L4，核心
-- [`lsySzd` Volumetric explosion](../01-深读源文档/逐篇分析/lsySzd-Volumetric_explosion.md)：球形体积爆炸 shader。学习序 605，L4，核心
-- [`sdGBzt` Fire!Fire!](../01-深读源文档/逐篇分析/sdGBzt-Fire_Fire_.md)：三 buffer 假流体火焰 shader。学习序 606，L5，进阶
-- [`Wtc3W2` Campfire at night](../01-深读源文档/逐篇分析/Wtc3W2-Campfire_at_night.md)：高完成度的夜间篝火 shader。学习序 607，L5，封顶
-- [`MlscWX` Turn n' Burn](../01-深读源文档/逐篇分析/MlscWX-Turn_n_Burn.md)：多 pass 飞行演示 shader。学习序 608，L5，封顶
+- [`XsXSWS` Fires](../01-深读源文档/逐篇分析/XsXSWS-Fires.md)：二维程序火焰对照实验。学习序 583，L1，教程
+- [`4dSfDK` glow shader test 2](../01-深读源文档/逐篇分析/4dSfDK-glow_shader_test_2.md)：极坐标噪声驱动的发光环测试 shader。学习序 584，L2，教程
+- [`MdX3zr` Flame](../01-深读源文档/逐篇分析/MdX3zr-Flame.md)：简洁的距离场火焰 shader。学习序 585，L2，核心
+- [`4tXXRn` Flame in the wind](../01-深读源文档/逐篇分析/4tXXRn-Flame_in_the_wind.md)：低成本程序火焰 shader。学习序 586，L2，案例
+- [`lcKGRc` Bim Boom Bam](../01-深读源文档/逐篇分析/lcKGRc-Bim_Boom_Bam.md)：程序爆炸 atlas generator。学习序 587，L2，案例
+- [`ltXczj` Plasma Waves](../01-深读源文档/逐篇分析/ltXczj-Plasma_Waves.md)：纯 2D 的发光曲线壁纸 shader。学习序 588，L2，核心
+- [`3XXSWS` 3D Fire [340]](../01-深读源文档/逐篇分析/3XXSWS-3D_Fire_340_.md)：340 字符级 3D 火焰 raymarch。学习序 589，L2，案例
+- [`MsjSW3` Ether](../01-深读源文档/逐篇分析/MsjSW3-Ether.md)：极简体积距离场练习。学习序 590，L2，案例
+- [`7cfGzn` Disco Sun Vortex](../01-深读源文档/逐篇分析/7cfGzn-Disco_Sun_Vortex.md)：暖色抽象太阳涡旋。学习序 591，L2，案例
+- [`4tlSzl` Combustible Voronoi](../01-深读源文档/逐篇分析/4tlSzl-Combustible_Voronoi.md)：用多层 3D Voronoi 噪声生成的燃烧烟云 shader。学习序 592，L2，核心
+- [`lt2fDz` Torus_Thingy_8](../01-深读源文档/逐篇分析/lt2fDz-Torus_Thingy_8.md)：raymarched 发光 torus/knot 小品。学习序 593，L3，案例
+- [`Xss3DS` Anatomy of an explosion](../01-深读源文档/逐篇分析/Xss3DS-Anatomy_of_an_explosion.md)：体积爆炸入门 shader。学习序 594，L3，核心
+- [`MslGRn` electron](../01-深读源文档/逐篇分析/MslGRn-electron.md)：球体内的电子云/等离子体体积效果。学习序 595，L3，核心
+- [`4tB3zV` Promethean](../01-深读源文档/逐篇分析/4tB3zV-Promethean.md)：无状态体积火焰/粒子感 shader。学习序 596，L3，核心
+- [`MsXGRf` Flames](../01-深读源文档/逐篇分析/MsXGRf-Flames.md)：空间反演和体积噪声结合的火焰 shader。学习序 597，L3，核心
+- [`MdfGRX` Hell](../01-深读源文档/逐篇分析/MdfGRX-Hell.md)：体积地狱/火焰云 shader。学习序 598，L3，进阶
+- [`XlSSzK` Sun surface](../01-深读源文档/逐篇分析/XlSSzK-Sun_surface.md)：太阳表面体积 raymarch shader。学习序 599，L4，核心
+- [`XsjXRm` Plasma Globe](../01-深读源文档/逐篇分析/XsjXRm-Plasma_Globe.md)：程序化等离子球 shader。学习序 600，L4，核心
+- [`lsyXDK` Type 2 Supernova](../01-深读源文档/逐篇分析/lsyXDK-Type_2_Supernova.md)：单 pass 超新星残骸体积渲染。学习序 601，L4，核心
+- [`MdKXzc` Supernova remnant](../01-深读源文档/逐篇分析/MdKXzc-Supernova_remnant.md)：超新星残骸体积云渲染器。学习序 602，L4，核心
+- [`4dGyRh` Re-entry](../01-深读源文档/逐篇分析/4dGyRh-Re-entry.md)：单 pass 的重返大气体积火球。学习序 603，L4，核心
+- [`lsySzd` Volumetric explosion](../01-深读源文档/逐篇分析/lsySzd-Volumetric_explosion.md)：球形体积爆炸 shader。学习序 604，L4，核心
+- [`sdGBzt` Fire!Fire!](../01-深读源文档/逐篇分析/sdGBzt-Fire_Fire_.md)：三 buffer 假流体火焰 shader。学习序 605，L5，进阶
+- [`Wtc3W2` Campfire at night](../01-深读源文档/逐篇分析/Wtc3W2-Campfire_at_night.md)：高完成度的夜间篝火 shader。学习序 606，L5，封顶
+- [`MlscWX` Turn n' Burn](../01-深读源文档/逐篇分析/MlscWX-Turn_n_Burn.md)：多 pass 飞行演示 shader。学习序 607，L5，封顶
 
 ### 7.6 闪电、极光、霓虹与发光能量线（23）
 
@@ -1018,29 +1017,29 @@
 
 前置：体积受光、阴影密度与发光载荷 -> 距离倒数、Glow 与二维发光轮廓
 
-- [`msjXRK` Cosmic [256 Chars]](../01-深读源文档/逐篇分析/msjXRK-Cosmic_256_Chars_.md)：256 字符级别的彩色宇宙轨道 shader。学习序 609，L1，案例
-- [`lljGDt` Light rays](../01-深读源文档/逐篇分析/lljGDt-Light_rays.md)：非常干净的 2D light rays 函数样本。学习序 610，L1，教程
-- [`XfXGz4` sincos 3d](../01-深读源文档/逐篇分析/XfXGz4-sincos_3d.md)：极简 3D sine/cosine 霓虹曲线 shader。学习序 611，L1，案例
-- [`cltfRf` Shield [284]](../01-深读源文档/逐篇分析/cltfRf-Shield_284_.md)：极短的科幻 hex shield shader。学习序 612，L1，案例
-- [`Wcc3z2` Waveform [315]](../01-深读源文档/逐篇分析/Wcc3z2-Waveform_315_.md)：极短的霓虹波形 raymarch。学习序 613，L1，案例
-- [`3XdXRr` Just another cube](../01-深读源文档/逐篇分析/3XdXRr-Just_another_cube.md)：极简但完整的发光圆角立方体 raymarch shader。学习序 614，L1，核心
-- [`4scGWj` Electro](../01-深读源文档/逐篇分析/4scGWj-Electro.md)：横向电弧 glow shader。学习序 615，L2，教程
-- [`cdV3DW` Electric Eel Universe](../01-深读源文档/逐篇分析/cdV3DW-Electric_Eel_Universe.md)：圆柱坐标电弧光轨 shader。学习序 616，L2，案例
-- [`7cjGRR` Blue Red Shiny 2](../01-深读源文档/逐篇分析/7cjGRR-Blue_Red_Shiny_2.md)：极简霓虹隧道 raymarch shader。学习序 617，L2，核心
-- [`XXyGzh` Zippy Zaps [394 Chars]](../01-深读源文档/逐篇分析/XXyGzh-Zippy_Zaps_394_Chars_.md)：394 字符级别的压缩闪电 shader。学习序 618，L2，案例
-- [`ctd3Rl` AI not included](../01-深读源文档/逐篇分析/ctd3Rl-AI_not_included.md)：CC0 的霓虹心形 shader。学习序 619，L3，核心
-- [`XtGGRt` Auroras](../01-深读源文档/逐篇分析/XtGGRt-Auroras.md)：全程序极光 shader。学习序 620，L3，核心
-- [`tlGfzd` Liberation of the True Self](../01-深读源文档/逐篇分析/tlGfzd-Liberation_of_the_True_Self.md)：反射式分形结构 raymarch shader。学习序 621，L3，进阶
-- [`WdB3Dw` Bubble rings](../01-深读源文档/逐篇分析/WdB3Dw-Bubble_rings.md)：用 stereographic projection 渲染 4...。学习序 622，L3，进阶
-- [`tsVcWt` Storm in a teacup](../01-深读源文档/逐篇分析/tsVcWt-Storm_in_a_teacup.md)：单 pass 微缩 SDF 场景。学习序 623，L3，核心
-- [`4lGyW1` Shaderdough fairy](../01-深读源文档/逐篇分析/4lGyW1-Shaderdough_fairy.md)：二十面体折叠和扭曲生成的霓虹抽象体。学习序 624，L4，核心
-- [`MsVfz1` Neon Lit Hexagons](../01-深读源文档/逐篇分析/MsVfz1-Neon_Lit_Hexagons.md)：实时 raymarch 的霓虹六边形科幻地面。学习序 625，L4，核心
-- [`ltlSWf` Flux Core](../01-深读源文档/逐篇分析/ltlSWf-Flux_Core.md)：CC0 的科幻能量核心 raymarch shader。学习序 626，L4，核心
-- [`ddcGW8` For the neon style enjoyers](../01-深读源文档/逐篇分析/ddcGW8-For_the_neon_style_enjoyers.md)：程序化 synthwave 霓虹场景。学习序 627，L4，核心
-- [`XlsGRs` jetstream](../01-深读源文档/逐篇分析/XlsGRs-jetstream.md)：圆柱壳体积云隧道 shader。学习序 628，L4，核心
-- [`XdB3Dw` The Popular Shader](../01-深读源文档/逐篇分析/XdB3Dw-The_Popular_Shader.md)：demoscene 风格的机器人舞台 shader。学习序 629，L4，参考
-- [`4dtSzX` Aurora Explorer [re]](../01-深读源文档/逐篇分析/4dtSzX-Aurora_Explorer_re_.md)：交互式体积分形探索 shader。学习序 630，L5，进阶
-- [`WscyWB` LIGHTNING](../01-深读源文档/逐篇分析/WscyWB-LIGHTNING.md)：雷暴体积云 shader。学习序 631，L5，参考
+- [`msjXRK` Cosmic [256 Chars]](../01-深读源文档/逐篇分析/msjXRK-Cosmic_256_Chars_.md)：256 字符级别的彩色宇宙轨道 shader。学习序 608，L1，案例
+- [`lljGDt` Light rays](../01-深读源文档/逐篇分析/lljGDt-Light_rays.md)：非常干净的 2D light rays 函数样本。学习序 609，L1，教程
+- [`XfXGz4` sincos 3d](../01-深读源文档/逐篇分析/XfXGz4-sincos_3d.md)：极简 3D sine/cosine 霓虹曲线 shader。学习序 610，L1，案例
+- [`cltfRf` Shield [284]](../01-深读源文档/逐篇分析/cltfRf-Shield_284_.md)：极短的科幻 hex shield shader。学习序 611，L1，案例
+- [`Wcc3z2` Waveform [315]](../01-深读源文档/逐篇分析/Wcc3z2-Waveform_315_.md)：极短的霓虹波形 raymarch。学习序 612，L1，案例
+- [`3XdXRr` Just another cube](../01-深读源文档/逐篇分析/3XdXRr-Just_another_cube.md)：极简但完整的发光圆角立方体 raymarch shader。学习序 613，L1，核心
+- [`4scGWj` Electro](../01-深读源文档/逐篇分析/4scGWj-Electro.md)：横向电弧 glow shader。学习序 614，L2，教程
+- [`cdV3DW` Electric Eel Universe](../01-深读源文档/逐篇分析/cdV3DW-Electric_Eel_Universe.md)：圆柱坐标电弧光轨 shader。学习序 615，L2，案例
+- [`7cjGRR` Blue Red Shiny 2](../01-深读源文档/逐篇分析/7cjGRR-Blue_Red_Shiny_2.md)：极简霓虹隧道 raymarch shader。学习序 616，L2，核心
+- [`XXyGzh` Zippy Zaps [394 Chars]](../01-深读源文档/逐篇分析/XXyGzh-Zippy_Zaps_394_Chars_.md)：394 字符级别的压缩闪电 shader。学习序 617，L2，案例
+- [`ctd3Rl` AI not included](../01-深读源文档/逐篇分析/ctd3Rl-AI_not_included.md)：CC0 的霓虹心形 shader。学习序 618，L3，核心
+- [`XtGGRt` Auroras](../01-深读源文档/逐篇分析/XtGGRt-Auroras.md)：全程序极光 shader。学习序 619，L3，核心
+- [`tlGfzd` Liberation of the True Self](../01-深读源文档/逐篇分析/tlGfzd-Liberation_of_the_True_Self.md)：反射式分形结构 raymarch shader。学习序 620，L3，进阶
+- [`WdB3Dw` Bubble rings](../01-深读源文档/逐篇分析/WdB3Dw-Bubble_rings.md)：用 stereographic projection 渲染 4...。学习序 621，L3，进阶
+- [`tsVcWt` Storm in a teacup](../01-深读源文档/逐篇分析/tsVcWt-Storm_in_a_teacup.md)：单 pass 微缩 SDF 场景。学习序 622，L3，核心
+- [`4lGyW1` Shaderdough fairy](../01-深读源文档/逐篇分析/4lGyW1-Shaderdough_fairy.md)：二十面体折叠和扭曲生成的霓虹抽象体。学习序 623，L4，核心
+- [`MsVfz1` Neon Lit Hexagons](../01-深读源文档/逐篇分析/MsVfz1-Neon_Lit_Hexagons.md)：实时 raymarch 的霓虹六边形科幻地面。学习序 624，L4，核心
+- [`ltlSWf` Flux Core](../01-深读源文档/逐篇分析/ltlSWf-Flux_Core.md)：CC0 的科幻能量核心 raymarch shader。学习序 625，L4，核心
+- [`ddcGW8` For the neon style enjoyers](../01-深读源文档/逐篇分析/ddcGW8-For_the_neon_style_enjoyers.md)：程序化 synthwave 霓虹场景。学习序 626，L4，核心
+- [`XlsGRs` jetstream](../01-深读源文档/逐篇分析/XlsGRs-jetstream.md)：圆柱壳体积云隧道 shader。学习序 627，L4，核心
+- [`XdB3Dw` The Popular Shader](../01-深读源文档/逐篇分析/XdB3Dw-The_Popular_Shader.md)：demoscene 风格的机器人舞台 shader。学习序 628，L4，参考
+- [`4dtSzX` Aurora Explorer [re]](../01-深读源文档/逐篇分析/4dtSzX-Aurora_Explorer_re_.md)：交互式体积分形探索 shader。学习序 629，L5，进阶
+- [`WscyWB` LIGHTNING](../01-深读源文档/逐篇分析/WscyWB-LIGHTNING.md)：雷暴体积云 shader。学习序 630，L5，参考
 
 ### 7.7 程序地形、LOD 与大尺度景观（13）
 
@@ -1048,19 +1047,19 @@
 
 前置：高度场步进、割线与单值表面求根 -> fBM、Ridged 与多频分形信号
 
-- [`ltcGDl` desert](../01-深读源文档/逐篇分析/ltcGDl-desert.md)：轻量沙丘高度场 shader。学习序 632，L2，核心
-- [`MlSBDt` RME4 - Crater](../01-深读源文档/逐篇分析/MlSBDt-RME4_-_Crater.md)：程序化陨石坑地貌 shader。学习序 633，L4，核心
-- [`tsScRK` another synthwave sunset thing](../01-深读源文档/逐篇分析/tsScRK-another_synthwave_sunset_thing.md)：程序化 synthwave 日落 shader。学习序 634，L4，核心
-- [`ld3BzM` Desert Sand](../01-深读源文档/逐篇分析/ld3BzM-Desert_Sand.md)：程序化沙漠地形 shader。学习序 635，L4，核心
-- [`ttXGWH` Abstract Terrain Objects](../01-深读源文档/逐篇分析/ttXGWH-Abstract_Terrain_Objects.md)：抽象科幻地形装置 shader。学习序 636，L4，核心
-- [`MsB3WR` Misty Lake](../01-深读源文档/逐篇分析/MsB3WR-Misty_Lake.md)：湖面晨雾风景 shader。学习序 637，L4，核心
-- [`MtGcWh` Eroded Terrain Noise](../01-深读源文档/逐篇分析/MtGcWh-Eroded_Terrain_Noise.md)：用解析导数噪声模拟侵蚀沟壑的 procedural terra...。学习序 638，L4，进阶
-- [`4slGD4` Mountains](../01-深读源文档/逐篇分析/4slGD4-Mountains.md)：程序山脉/森林海岸地形 shader。学习序 639，L4，核心
-- [`lslfRN` Dry Rocky Gorge](../01-深读源文档/逐篇分析/lslfRN-Dry_Rocky_Gorge.md)：单 pass 的峡谷飞行 terrain shader。学习序 640，L4，核心
-- [`4sjXzG` Terrain Tubes](../01-深读源文档/逐篇分析/4sjXzG-Terrain_Tubes.md)：“高度场地形 + SDF 管道”的完整场景 shader。学习序 641，L5，核心
-- [`tl3GW2` Portal 1](../01-深读源文档/逐篇分析/tl3GW2-Portal_1.md)：把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...。学习序 642，L5，进阶
-- [`4ttSWf` Rainforest](../01-深读源文档/逐篇分析/4ttSWf-Rainforest.md)：程序化山地雨林渲染器。学习序 643，L5，封顶
-- [`sf23W1` Mouse-Paint Eroded Mountains](../01-深读源文档/逐篇分析/sf23W1-Mouse-Paint_Eroded_Mountains.md)：可鼠标绘制的实时侵蚀山地 shader。学习序 644，L5，进阶
+- [`ltcGDl` desert](../01-深读源文档/逐篇分析/ltcGDl-desert.md)：轻量沙丘高度场 shader。学习序 631，L2，核心
+- [`MlSBDt` RME4 - Crater](../01-深读源文档/逐篇分析/MlSBDt-RME4_-_Crater.md)：程序化陨石坑地貌 shader。学习序 632，L4，核心
+- [`tsScRK` another synthwave sunset thing](../01-深读源文档/逐篇分析/tsScRK-another_synthwave_sunset_thing.md)：程序化 synthwave 日落 shader。学习序 633，L4，核心
+- [`ld3BzM` Desert Sand](../01-深读源文档/逐篇分析/ld3BzM-Desert_Sand.md)：程序化沙漠地形 shader。学习序 634，L4，核心
+- [`ttXGWH` Abstract Terrain Objects](../01-深读源文档/逐篇分析/ttXGWH-Abstract_Terrain_Objects.md)：抽象科幻地形装置 shader。学习序 635，L4，核心
+- [`MsB3WR` Misty Lake](../01-深读源文档/逐篇分析/MsB3WR-Misty_Lake.md)：湖面晨雾风景 shader。学习序 636，L4，核心
+- [`MtGcWh` Eroded Terrain Noise](../01-深读源文档/逐篇分析/MtGcWh-Eroded_Terrain_Noise.md)：用解析导数噪声模拟侵蚀沟壑的 procedural terra...。学习序 637，L4，进阶
+- [`4slGD4` Mountains](../01-深读源文档/逐篇分析/4slGD4-Mountains.md)：程序山脉/森林海岸地形 shader。学习序 638，L4，核心
+- [`lslfRN` Dry Rocky Gorge](../01-深读源文档/逐篇分析/lslfRN-Dry_Rocky_Gorge.md)：单 pass 的峡谷飞行 terrain shader。学习序 639，L4，核心
+- [`4sjXzG` Terrain Tubes](../01-深读源文档/逐篇分析/4sjXzG-Terrain_Tubes.md)：“高度场地形 + SDF 管道”的完整场景 shader。学习序 640，L5，核心
+- [`tl3GW2` Portal 1](../01-深读源文档/逐篇分析/tl3GW2-Portal_1.md)：把程序地形、圆角门框 SDF 和 Droste 坐标变换组合起...。学习序 641，L5，进阶
+- [`4ttSWf` Rainforest](../01-深读源文档/逐篇分析/4ttSWf-Rainforest.md)：程序化山地雨林渲染器。学习序 642，L5，封顶
+- [`sf23W1` Mouse-Paint Eroded Mountains](../01-深读源文档/逐篇分析/sf23W1-Mouse-Paint_Eroded_Mountains.md)：可鼠标绘制的实时侵蚀山地 shader。学习序 643，L5，进阶
 
 ### 7.8 波面、海洋、水滴与水面光学（33）
 
@@ -1068,39 +1067,39 @@
 
 前置：高度场步进、割线与单值表面求根 -> 光学界面、折射、Fresnel 与全反射
 
-- [`llcXW7` Foamy water](../01-深读源文档/逐篇分析/llcXW7-Foamy_water.md)：低成本 2D 水面泡沫纹理。学习序 645，L1，教程
-- [`MsSGWK` A river](../01-深读源文档/逐篇分析/MsSGWK-A_river.md)：短小的 3D 高度场河流 shader。学习序 646，L2，核心
-- [`lsGGDd` Load Custom Textures](../01-深读源文档/逐篇分析/lsGGDd-Load_Custom_Textures.md)：自定义纹理加载示例和地球渲染 demo。学习序 647，L2，教程
-- [`ltfGD7` Wind Waker Ocean](../01-深读源文档/逐篇分析/ltfGD7-Wind_Waker_Ocean.md)：Wind Waker 风格的程序海面 shader。学习序 648，L2，核心
-- [`3scfD7` Even faster procedural ocean](../01-深读源文档/逐篇分析/3scfD7-Even_faster_procedural_ocean.md)：追求速度的单 pass 程序海面。学习序 649，L3，教程
-- [`MlXGWf` Xor - Cool Lake](../01-深读源文档/逐篇分析/MlXGWf-Xor_-_Cool_Lake.md)：短小的水面折射/反射参考。学习序 650，L3，核心
-- [`MdXyzX` Very fast procedural ocean](../01-深读源文档/逐篇分析/MdXyzX-Very_fast_procedural_ocean.md)：追求速度的程序海面 shader。学习序 651，L3，核心
-- [`tdlXDM` Underwater Sun Rays](../01-深读源文档/逐篇分析/tdlXDM-Underwater_Sun_Rays.md)：水下仰视场景 shader。学习序 652，L3，核心
-- [`NlKGWK` Lonely Waters](../01-深读源文档/逐篇分析/NlKGWK-Lonely_Waters.md)：轻量程序海洋 shader。学习序 653，L3，核心
-- [`Ms2SD1` Seascape](../01-深读源文档/逐篇分析/Ms2SD1-Seascape.md)：完全程序生成的海面 shader。学习序 654，L3，核心
-- [`4l23Rh` Elevated coast](../01-深读源文档/逐篇分析/4l23Rh-Elevated_coast.md)：适合学习“海岸线 = 地形 SDF 与海面高度场取 min”的...。学习序 655，L4，核心
-- [`4ljXWh` Beneath the Sea](../01-深读源文档/逐篇分析/4ljXWh-Beneath_the_Sea.md)：海底高度场场景 shader。学习序 656，L4，核心
-- [`4dd3Rl` Stockholms Ström](../01-深读源文档/逐篇分析/4dd3Rl-Stockholms_Str_m.md)：水流高度场 shader。学习序 657，L4，核心
-- [`MljXzz` Isometric City 2.5D](../01-深读源文档/逐篇分析/MljXzz-Isometric_City_2.5D.md)：纯 2D 片元实现的等距城市。学习序 658，L4，核心
-- [`MstGWX` Drippy Room](../01-深读源文档/逐篇分析/MstGWX-Drippy_Room.md)：早期 multipass 水面房间示例。学习序 659，L4，进阶
-- [`ldyXRw` Tiny Planet Clouds](../01-深读源文档/逐篇分析/ldyXRw-Tiny_Planet_Clouds.md)：球面地形与体积云结合的 tiny planet shader。学习序 660，L4，核心
-- [`XdBSWd` Postcard](../01-深读源文档/逐篇分析/XdBSWd-Postcard.md)：动态云层明信片风景。学习序 661，L4，核心
-- [`4sXGRM` Oceanic](../01-深读源文档/逐篇分析/4sXGRM-Oceanic.md)：早期 Shadertoy 程序海洋场景。学习序 662，L4，核心
-- [`Mst3Wr` La calanque](../01-深读源文档/逐篇分析/Mst3Wr-La_calanque.md)：峡湾浅海 raymarch shader。学习序 663，L4，核心
-- [`ldj3Dm` Fish swimming](../01-深读源文档/逐篇分析/ldj3Dm-Fish_swimming.md)：用骨架式 SDF 建模的游鱼 shader。学习序 664，L4，核心
-- [`XdsGDB` Buoy](../01-深读源文档/逐篇分析/XdsGDB-Buoy.md)：浮标与程序海面的交互渲染器。学习序 665，L5，核心
-- [`Xl2XRW` Where the River Goes](../01-深读源文档/逐篇分析/Xl2XRW-Where_the_River_Goes.md)：河流地形与水流渲染器。学习序 666，L5，核心
-- [`lsBSWm` Waterworld](../01-深读源文档/逐篇分析/lsBSWm-Waterworld.md)：完整的程序化海岸地形 shader。学习序 667，L5，参考
-- [`4sS3zG` Dolphin](../01-深读源文档/逐篇分析/4sS3zG-Dolphin.md)：无模型的程序化海豚 shader。学习序 668，L5，核心
-- [`ttB3Rt` Waving particle surface](../01-深读源文档/逐篇分析/ttB3Rt-Waving_particle_surface.md)：多 pass 粒子波面 shader。学习序 669，L5，核心
-- [`Xd3fR7` Terrian](../01-深读源文档/逐篇分析/Xd3fR7-Terrian.md)：程序雪山峡谷与水面场景。学习序 670，L5，核心
-- [`3ddGzn` Then and Before - PC4k by Altair](../01-深读源文档/逐篇分析/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)：PC 4k intro 式的灰阶多场景 madtracing...。学习序 671，L5，封顶
-- [`dscfRf` 3D Water Box](../01-深读源文档/逐篇分析/dscfRf-3D_Water_Box.md)：3D SPH 水箱流体模拟。学习序 672，L5，参考
-- [`fldSRB` Malmousque](../01-深读源文档/逐篇分析/fldSRB-Malmousque.md)：多 pass 海岸 raymarch shader。学习序 673，L5，参考
-- [`tlXyzr` International Shipping](../01-深读源文档/逐篇分析/tlXyzr-International_Shipping.md)：CC0 折纸船水面 heightmap shader。学习序 674，L5，参考
-- [`wl3czN` Day at the Lake](../01-深读源文档/逐篇分析/wl3czN-Day_at_the_Lake.md)：Nimitz 风格 cyclic noise 湖景 shader。学习序 675，L5，参考
-- [`wXcfWn` Advanced Terrain Erosion Filter](../01-深读源文档/逐篇分析/wXcfWn-Advanced_Terrain_Erosion_Filter.md)：程序地形侵蚀滤镜。学习序 676，L5，参考
-- [`MdGfDG` Space Glider 2020 VR](../01-深读源文档/逐篇分析/MdGfDG-Space_Glider_2020_VR.md)：把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。学习序 677，L5，封顶
+- [`llcXW7` Foamy water](../01-深读源文档/逐篇分析/llcXW7-Foamy_water.md)：低成本 2D 水面泡沫纹理。学习序 644，L1，教程
+- [`MsSGWK` A river](../01-深读源文档/逐篇分析/MsSGWK-A_river.md)：短小的 3D 高度场河流 shader。学习序 645，L2，核心
+- [`lsGGDd` Load Custom Textures](../01-深读源文档/逐篇分析/lsGGDd-Load_Custom_Textures.md)：自定义纹理加载示例和地球渲染 demo。学习序 646，L2，教程
+- [`ltfGD7` Wind Waker Ocean](../01-深读源文档/逐篇分析/ltfGD7-Wind_Waker_Ocean.md)：Wind Waker 风格的程序海面 shader。学习序 647，L2，核心
+- [`3scfD7` Even faster procedural ocean](../01-深读源文档/逐篇分析/3scfD7-Even_faster_procedural_ocean.md)：追求速度的单 pass 程序海面。学习序 648，L3，教程
+- [`MlXGWf` Xor - Cool Lake](../01-深读源文档/逐篇分析/MlXGWf-Xor_-_Cool_Lake.md)：短小的水面折射/反射参考。学习序 649，L3，核心
+- [`MdXyzX` Very fast procedural ocean](../01-深读源文档/逐篇分析/MdXyzX-Very_fast_procedural_ocean.md)：追求速度的程序海面 shader。学习序 650，L3，核心
+- [`tdlXDM` Underwater Sun Rays](../01-深读源文档/逐篇分析/tdlXDM-Underwater_Sun_Rays.md)：水下仰视场景 shader。学习序 651，L3，核心
+- [`NlKGWK` Lonely Waters](../01-深读源文档/逐篇分析/NlKGWK-Lonely_Waters.md)：轻量程序海洋 shader。学习序 652，L3，核心
+- [`Ms2SD1` Seascape](../01-深读源文档/逐篇分析/Ms2SD1-Seascape.md)：完全程序生成的海面 shader。学习序 653，L3，核心
+- [`4l23Rh` Elevated coast](../01-深读源文档/逐篇分析/4l23Rh-Elevated_coast.md)：适合学习“海岸线 = 地形 SDF 与海面高度场取 min”的...。学习序 654，L4，核心
+- [`4ljXWh` Beneath the Sea](../01-深读源文档/逐篇分析/4ljXWh-Beneath_the_Sea.md)：海底高度场场景 shader。学习序 655，L4，核心
+- [`4dd3Rl` Stockholms Ström](../01-深读源文档/逐篇分析/4dd3Rl-Stockholms_Str_m.md)：水流高度场 shader。学习序 656，L4，核心
+- [`MljXzz` Isometric City 2.5D](../01-深读源文档/逐篇分析/MljXzz-Isometric_City_2.5D.md)：纯 2D 片元实现的等距城市。学习序 657，L4，核心
+- [`MstGWX` Drippy Room](../01-深读源文档/逐篇分析/MstGWX-Drippy_Room.md)：早期 multipass 水面房间示例。学习序 658，L4，进阶
+- [`ldyXRw` Tiny Planet Clouds](../01-深读源文档/逐篇分析/ldyXRw-Tiny_Planet_Clouds.md)：球面地形与体积云结合的 tiny planet shader。学习序 659，L4，核心
+- [`XdBSWd` Postcard](../01-深读源文档/逐篇分析/XdBSWd-Postcard.md)：动态云层明信片风景。学习序 660，L4，核心
+- [`4sXGRM` Oceanic](../01-深读源文档/逐篇分析/4sXGRM-Oceanic.md)：早期 Shadertoy 程序海洋场景。学习序 661，L4，核心
+- [`Mst3Wr` La calanque](../01-深读源文档/逐篇分析/Mst3Wr-La_calanque.md)：峡湾浅海 raymarch shader。学习序 662，L4，核心
+- [`ldj3Dm` Fish swimming](../01-深读源文档/逐篇分析/ldj3Dm-Fish_swimming.md)：用骨架式 SDF 建模的游鱼 shader。学习序 663，L4，核心
+- [`XdsGDB` Buoy](../01-深读源文档/逐篇分析/XdsGDB-Buoy.md)：浮标与程序海面的交互渲染器。学习序 664，L5，核心
+- [`Xl2XRW` Where the River Goes](../01-深读源文档/逐篇分析/Xl2XRW-Where_the_River_Goes.md)：河流地形与水流渲染器。学习序 665，L5，核心
+- [`lsBSWm` Waterworld](../01-深读源文档/逐篇分析/lsBSWm-Waterworld.md)：完整的程序化海岸地形 shader。学习序 666，L5，参考
+- [`4sS3zG` Dolphin](../01-深读源文档/逐篇分析/4sS3zG-Dolphin.md)：无模型的程序化海豚 shader。学习序 667，L5，核心
+- [`ttB3Rt` Waving particle surface](../01-深读源文档/逐篇分析/ttB3Rt-Waving_particle_surface.md)：多 pass 粒子波面 shader。学习序 668，L5，核心
+- [`Xd3fR7` Terrian](../01-深读源文档/逐篇分析/Xd3fR7-Terrian.md)：程序雪山峡谷与水面场景。学习序 669，L5，核心
+- [`3ddGzn` Then and Before - PC4k by Altair](../01-深读源文档/逐篇分析/3ddGzn-Then_and_Before_-_PC4k_by_Altair.md)：PC 4k intro 式的灰阶多场景 madtracing...。学习序 670，L5，封顶
+- [`dscfRf` 3D Water Box](../01-深读源文档/逐篇分析/dscfRf-3D_Water_Box.md)：3D SPH 水箱流体模拟。学习序 671，L5，参考
+- [`fldSRB` Malmousque](../01-深读源文档/逐篇分析/fldSRB-Malmousque.md)：多 pass 海岸 raymarch shader。学习序 672，L5，参考
+- [`tlXyzr` International Shipping](../01-深读源文档/逐篇分析/tlXyzr-International_Shipping.md)：CC0 折纸船水面 heightmap shader。学习序 673，L5，参考
+- [`wl3czN` Day at the Lake](../01-深读源文档/逐篇分析/wl3czN-Day_at_the_Lake.md)：Nimitz 风格 cyclic noise 湖景 shader。学习序 674，L5，参考
+- [`wXcfWn` Advanced Terrain Erosion Filter](../01-深读源文档/逐篇分析/wXcfWn-Advanced_Terrain_Erosion_Filter.md)：程序地形侵蚀滤镜。学习序 675，L5，参考
+- [`MdGfDG` Space Glider 2020 VR](../01-深读源文档/逐篇分析/MdGfDG-Space_Glider_2020_VR.md)：把 Shadertoy 当小型飞行模拟器和行星渲染器使用的大型工程。学习序 676，L5，封顶
 
 ### 7.9 星空、星云、行星与弯曲射线路径（29）
 
@@ -1108,37 +1107,37 @@
 
 前置：体积受光、阴影密度与发光载荷 -> 镜面反射、环境贴图与二次射线
 
-- [`3csSWB` Singularity [381]](../01-深读源文档/逐篇分析/3csSWB-Singularity_381_.md)：极短公式写成的旋转黑洞视觉。学习序 678，L1，案例
-- [`4tjSDt` Warp Speed 2](../01-深读源文档/逐篇分析/4tjSDt-Warp_Speed_2.md)：单 pass 短代码 warp/starfield shader。学习序 679，L1，案例
-- [`Msl3WH` Warp speed](../01-深读源文档/逐篇分析/Msl3WH-Warp_speed.md)：极简的 warp speed shader。学习序 680，L1，案例
-- [`MsGczV` Planetary gears](../01-深读源文档/逐篇分析/MsGczV-Planetary_gears.md)：2D 程序齿轮动画。学习序 681，L2，教程
-- [`XlfGRj` Star Nest](../01-深读源文档/逐篇分析/XlfGRj-Star_Nest.md)：体积化的 kaliset 分形星云 shader。学习序 682，L2，核心
-- [`XdjXDy` BlackHole](../01-深读源文档/逐篇分析/XdjXDy-BlackHole.md)：朴素黑洞引力弯曲 shader。学习序 683，L2，案例
-- [`ltB3DG` Ethereal](../01-深读源文档/逐篇分析/ltB3DG-Ethereal.md)：短代码的体积分形渲染。学习序 684，L2，案例
-- [`4lf3Rj` Hot Shower](../01-深读源文档/逐篇分析/4lf3Rj-Hot_Shower.md)：短小的热流冲刷行星 shader。学习序 685，L2，案例
-- [`DlySDD` Nebula Explained](../01-深读源文档/逐篇分析/DlySDD-Nebula_Explained.md)：极短的反馈式体积星云 shader。学习序 686，L2，案例
-- [`4lfSzS` Awesome star](../01-深读源文档/逐篇分析/4lfSzS-Awesome_star.md)：程序化恒星 shader。学习序 687，L3，核心
-- [`stBcW1` Stars and galaxy](../01-深读源文档/逐篇分析/stBcW1-Stars_and_galaxy.md)：CC0 的程序星空与银河背景 shader。学习序 688，L3，核心
-- [`lty3Rt` Pegasus Galaxy](../01-深读源文档/逐篇分析/lty3Rt-Pegasus_Galaxy.md)：4k intro 风格的银河生成 shader。学习序 689，L3，核心
-- [`XsfGzH` Star Nursery](../01-深读源文档/逐篇分析/XsfGzH-Star_Nursery.md)：基于 IQ Clouds 的星云育星区 shader。学习序 690，L3，核心
-- [`ldy3zK` Gravitational waves](../01-深读源文档/逐篇分析/ldy3zK-Gravitational_waves.md)：把水波反馈用于引力波视觉化的 shader。学习序 691，L4，核心
-- [`MdtGRl` Protoplanetary disk](../01-深读源文档/逐篇分析/MdtGRl-Protoplanetary_disk.md)：圆柱包围内的体积尘埃盘 renderer。学习序 692，L4，核心
-- [`MsVXWW` Dusty nebula 4](../01-深读源文档/逐篇分析/MsVXWW-Dusty_nebula_4.md)：体积星云 shader。学习序 693，L4，核心
-- [`tsBXW3` Black hole with accretion disk](../01-深读源文档/逐篇分析/tsBXW3-Black_hole_with_accretion_disk.md)：近似黑洞透镜 shader。学习序 694，L4，核心
-- [`XsjGRd` Kepler 256o](../01-深读源文档/逐篇分析/XsjGRd-Kepler_256o.md)：解析球体行星渲染样本。学习序 695，L4，核心
-- [`DldXDX` Sunrise on saturn](../01-深读源文档/逐篇分析/DldXDX-Sunrise_on_saturn.md)：CC0 的环状行星日出 shader。学习序 696，L4，核心
-- [`XsyGWV` Sirenian Dawn](../01-深读源文档/逐篇分析/XsyGWV-Sirenian_Dawn.md)：程序化外星黎明地形 shader。学习序 697，L4，核心
-- [`ltj3zR` [NV15] Impact](../01-深读源文档/逐篇分析/ltj3zR-_NV15_Impact.md)：包含自生成音频的行星撞击短片。学习序 698，L4，封顶
-- [`4tXcRl` Simple Greeble - Split4](../01-深读源文档/逐篇分析/4tXcRl-Simple_Greeble_-_Split4.md)：用 Split4 shape grammar 生成科幻 gre...。学习序 699，L5，参考
-- [`MtcGDf` No Man's Starfield](../01-深读源文档/逐篇分析/MtcGDf-No_Man_s_Starfield.md)：程序化星图飞行 shader。学习序 700，L5，核心
-- [`4fsXDj` Space Orb](../01-深读源文档/逐篇分析/4fsXDj-Space_Orb.md)：2D 风格化行星 renderer。学习序 701，L5，核心
-- [`llj3Rz` [NV15] Space Curvature](../01-深读源文档/逐篇分析/llj3Rz-_NV15_Space_Curvature.md)：空间弯曲主题的科幻 shader。学习序 702，L5，案例
-- [`XXjSRc` Jupiter and Io](../01-深读源文档/逐篇分析/XXjSRc-Jupiter_and_Io.md)：billboard 行星渲染示例。学习序 703，L5，核心
-- [`XlcSDr` Clickable Starfield](../01-深读源文档/逐篇分析/XlcSDr-Clickable_Starfield.md)：可点击的程序化星场/宇宙浏览 shader。学习序 704，L5，参考
-- [`ll3fz4` I've seen...](../01-深读源文档/逐篇分析/ll3fz4-I_ve_seen.md)：Blade Runner 氛围的外星前哨/体素城市场景。学习序 705，L5，参考
-- [`wXdfzj` Kerr Newman Black Hole](../01-深读源文档/逐篇分析/wXdfzj-Kerr_Newman_Black_Hole.md)：以 Kerr-Newman 时空为核心的实时黑洞渲染器。学习序 706，L5，封顶
+- [`3csSWB` Singularity [381]](../01-深读源文档/逐篇分析/3csSWB-Singularity_381_.md)：极短公式写成的旋转黑洞视觉。学习序 677，L1，案例
+- [`4tjSDt` Warp Speed 2](../01-深读源文档/逐篇分析/4tjSDt-Warp_Speed_2.md)：单 pass 短代码 warp/starfield shader。学习序 678，L1，案例
+- [`Msl3WH` Warp speed](../01-深读源文档/逐篇分析/Msl3WH-Warp_speed.md)：极简的 warp speed shader。学习序 679，L1，案例
+- [`MsGczV` Planetary gears](../01-深读源文档/逐篇分析/MsGczV-Planetary_gears.md)：2D 程序齿轮动画。学习序 680，L2，教程
+- [`XlfGRj` Star Nest](../01-深读源文档/逐篇分析/XlfGRj-Star_Nest.md)：体积化的 kaliset 分形星云 shader。学习序 681，L2，核心
+- [`XdjXDy` BlackHole](../01-深读源文档/逐篇分析/XdjXDy-BlackHole.md)：朴素黑洞引力弯曲 shader。学习序 682，L2，案例
+- [`ltB3DG` Ethereal](../01-深读源文档/逐篇分析/ltB3DG-Ethereal.md)：短代码的体积分形渲染。学习序 683，L2，案例
+- [`4lf3Rj` Hot Shower](../01-深读源文档/逐篇分析/4lf3Rj-Hot_Shower.md)：短小的热流冲刷行星 shader。学习序 684，L2，案例
+- [`DlySDD` Nebula Explained](../01-深读源文档/逐篇分析/DlySDD-Nebula_Explained.md)：极短的反馈式体积星云 shader。学习序 685，L2，案例
+- [`4lfSzS` Awesome star](../01-深读源文档/逐篇分析/4lfSzS-Awesome_star.md)：程序化恒星 shader。学习序 686，L3，核心
+- [`stBcW1` Stars and galaxy](../01-深读源文档/逐篇分析/stBcW1-Stars_and_galaxy.md)：CC0 的程序星空与银河背景 shader。学习序 687，L3，核心
+- [`lty3Rt` Pegasus Galaxy](../01-深读源文档/逐篇分析/lty3Rt-Pegasus_Galaxy.md)：4k intro 风格的银河生成 shader。学习序 688，L3，核心
+- [`XsfGzH` Star Nursery](../01-深读源文档/逐篇分析/XsfGzH-Star_Nursery.md)：基于 IQ Clouds 的星云育星区 shader。学习序 689，L3，核心
+- [`ldy3zK` Gravitational waves](../01-深读源文档/逐篇分析/ldy3zK-Gravitational_waves.md)：把水波反馈用于引力波视觉化的 shader。学习序 690，L4，核心
+- [`MdtGRl` Protoplanetary disk](../01-深读源文档/逐篇分析/MdtGRl-Protoplanetary_disk.md)：圆柱包围内的体积尘埃盘 renderer。学习序 691，L4，核心
+- [`MsVXWW` Dusty nebula 4](../01-深读源文档/逐篇分析/MsVXWW-Dusty_nebula_4.md)：体积星云 shader。学习序 692，L4，核心
+- [`tsBXW3` Black hole with accretion disk](../01-深读源文档/逐篇分析/tsBXW3-Black_hole_with_accretion_disk.md)：近似黑洞透镜 shader。学习序 693，L4，核心
+- [`XsjGRd` Kepler 256o](../01-深读源文档/逐篇分析/XsjGRd-Kepler_256o.md)：解析球体行星渲染样本。学习序 694，L4，核心
+- [`DldXDX` Sunrise on saturn](../01-深读源文档/逐篇分析/DldXDX-Sunrise_on_saturn.md)：CC0 的环状行星日出 shader。学习序 695，L4，核心
+- [`XsyGWV` Sirenian Dawn](../01-深读源文档/逐篇分析/XsyGWV-Sirenian_Dawn.md)：程序化外星黎明地形 shader。学习序 696，L4，核心
+- [`ltj3zR` [NV15] Impact](../01-深读源文档/逐篇分析/ltj3zR-_NV15_Impact.md)：包含自生成音频的行星撞击短片。学习序 697，L4，封顶
+- [`4tXcRl` Simple Greeble - Split4](../01-深读源文档/逐篇分析/4tXcRl-Simple_Greeble_-_Split4.md)：用 Split4 shape grammar 生成科幻 gre...。学习序 698，L5，参考
+- [`MtcGDf` No Man's Starfield](../01-深读源文档/逐篇分析/MtcGDf-No_Man_s_Starfield.md)：程序化星图飞行 shader。学习序 699，L5，核心
+- [`4fsXDj` Space Orb](../01-深读源文档/逐篇分析/4fsXDj-Space_Orb.md)：2D 风格化行星 renderer。学习序 700，L5，核心
+- [`llj3Rz` [NV15] Space Curvature](../01-深读源文档/逐篇分析/llj3Rz-_NV15_Space_Curvature.md)：空间弯曲主题的科幻 shader。学习序 701，L5，案例
+- [`XXjSRc` Jupiter and Io](../01-深读源文档/逐篇分析/XXjSRc-Jupiter_and_Io.md)：billboard 行星渲染示例。学习序 702，L5，核心
+- [`XlcSDr` Clickable Starfield](../01-深读源文档/逐篇分析/XlcSDr-Clickable_Starfield.md)：可点击的程序化星场/宇宙浏览 shader。学习序 703，L5，参考
+- [`ll3fz4` I've seen...](../01-深读源文档/逐篇分析/ll3fz4-I_ve_seen.md)：Blade Runner 氛围的外星前哨/体素城市场景。学习序 704，L5，参考
+- [`wXdfzj` Kerr Newman Black Hole](../01-深读源文档/逐篇分析/wXdfzj-Kerr_Newman_Black_Hole.md)：以 Kerr-Newman 时空为核心的实时黑洞渲染器。学习序 705，L5，封顶
 
-## 第 8 阶段：08 纹理采样与屏幕空间处理（83）
+## 第 8 阶段：08 纹理采样与屏幕空间处理（84）
 
 从一次纹理读取进入邻域过滤、镜头效果、时域重建和显示风格。
 
@@ -1148,16 +1147,16 @@
 
 前置：坐标归一化、时间动画与程序调色
 
-- [`Ms2SWW` Deform - square tunnel](../01-深读源文档/逐篇分析/Ms2SWW-Deform_-_square_tunnel.md)：2D 方形 tunnel 平面变形 shader。学习序 707，L1，案例
-- [`XsfGDn` Texture - Better Filtering](../01-深读源文档/逐篇分析/XsfGDn-Texture_-_Better_Filtering.md)：单次纹理采样的改进滤波演示。学习序 708，L1，教程
-- [`Xtl3zf` Texture Repetition V](../01-深读源文档/逐篇分析/Xtl3zf-Texture_Repetition_V.md)：iq 的纹理去重复示例。学习序 709，L2，教程
-- [`mds3R4` Fractal Texturing](../01-深读源文档/逐篇分析/mds3R4-Fractal_Texturing.md)：多尺度纹理采样教学 shader。学习序 710，L3，教程
-- [`Xlf3Rj` Creepy Mountains](../01-深读源文档/逐篇分析/Xlf3Rj-Creepy_Mountains.md)：很适合学习 2D 氛围剪影的样本。学习序 711，L3，核心
-- [`XlcSz2` filtered checker (box, 2D)](../01-深读源文档/逐篇分析/XlcSz2-filtered_checker_box_2D_.md)：程序棋盘格解析滤波教学 shader。学习序 712，L3，教程
-- [`4dtGWM` Arlo](../01-深读源文档/逐篇分析/4dtGWM-Arlo.md)：Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。学习序 713，L5，参考
-- [`WdlyWs` Voxel Cone Tracing](../01-深读源文档/逐篇分析/WdlyWs-Voxel_Cone_Tracing.md)：把 SDF 场景离散成体素 mipmap。学习序 714，L5，参考
-- [`lsKGDW` oilArt](../01-深读源文档/逐篇分析/lsKGDW-oilArt.md)：把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...。学习序 715，L5，进阶
-- [`wdKBz1` Morning Commute](../01-深读源文档/逐篇分析/wdKBz1-Morning_Commute.md)：清晨列车通勤场景。学习序 716，L5，封顶
+- [`Ms2SWW` Deform - square tunnel](../01-深读源文档/逐篇分析/Ms2SWW-Deform_-_square_tunnel.md)：2D 方形 tunnel 平面变形 shader。学习序 706，L1，案例
+- [`XsfGDn` Texture - Better Filtering](../01-深读源文档/逐篇分析/XsfGDn-Texture_-_Better_Filtering.md)：单次纹理采样的改进滤波演示。学习序 707，L1，教程
+- [`Xtl3zf` Texture Repetition V](../01-深读源文档/逐篇分析/Xtl3zf-Texture_Repetition_V.md)：iq 的纹理去重复示例。学习序 708，L2，教程
+- [`mds3R4` Fractal Texturing](../01-深读源文档/逐篇分析/mds3R4-Fractal_Texturing.md)：多尺度纹理采样教学 shader。学习序 709，L3，教程
+- [`Xlf3Rj` Creepy Mountains](../01-深读源文档/逐篇分析/Xlf3Rj-Creepy_Mountains.md)：很适合学习 2D 氛围剪影的样本。学习序 710，L3，核心
+- [`XlcSz2` filtered checker (box, 2D)](../01-深读源文档/逐篇分析/XlcSz2-filtered_checker_box_2D_.md)：程序棋盘格解析滤波教学 shader。学习序 711，L3，教程
+- [`4dtGWM` Arlo](../01-深读源文档/逐篇分析/4dtGWM-Arlo.md)：Arlo 是 iq 用单 pass SDF 重建的卡通恐龙角色场景。学习序 712，L5，参考
+- [`WdlyWs` Voxel Cone Tracing](../01-深读源文档/逐篇分析/WdlyWs-Voxel_Cone_Tracing.md)：把 SDF 场景离散成体素 mipmap。学习序 713，L5，参考
+- [`lsKGDW` oilArt](../01-深读源文档/逐篇分析/lsKGDW-oilArt.md)：把图像藏进 mp3 音频流、再在 Shadertoy 中恢复成...。学习序 714，L5，进阶
+- [`wdKBz1` Morning Commute](../01-深读源文档/逐篇分析/wdKBz1-Morning_Commute.md)：清晨列车通勤场景。学习序 715，L5，封顶
 
 ### 8.2 Gaussian Splat、点基重构与椭圆核（1）
 
@@ -1165,7 +1164,7 @@
 
 前置：纹理坐标、过滤、LOD 与重采样
 
-- [`dtSfDD` Gaussian Splatting 3](../01-深读源文档/逐篇分析/dtSfDD-Gaussian_Splatting_3.md)：2D 各向异性 Gaussian splat 图像重构 demo。学习序 717，L3，参考
+- [`dtSfDD` Gaussian Splatting 3](../01-深读源文档/逐篇分析/dtSfDD-Gaussian_Splatting_3.md)：2D 各向异性 Gaussian splat 图像重构 demo。学习序 716，L3，参考
 
 ### 8.3 卷积、模糊、Bloom 与邻域核（18）
 
@@ -1173,24 +1172,24 @@
 
 前置：纹理坐标、过滤、LOD 与重采样
 
-- [`3s3GDn` GLOW TUTORIAL](../01-深读源文档/逐篇分析/3s3GDn-GLOW_TUTORIAL.md)：极简 glow 教学 shader。学习序 718，L1，教程
-- [`Mdf3zr` edge glow](../01-深读源文档/逐篇分析/Mdf3zr-edge_glow.md)：视频后处理边缘发光 shader。学习序 719，L1，教程
-- [`4sfGRn` Radial Blur](../01-深读源文档/逐篇分析/4sfGRn-Radial_Blur.md)：经典径向模糊 shader。学习序 720，L1，教程
-- [`XdfGDH` Gaussian Blur](../01-深读源文档/逐篇分析/XdfGDH-Gaussian_Blur.md)：单 pass 视频高斯模糊示例。学习序 721，L2，教程
-- [`ltScRG` Single-pass gaussian blur - fast](../01-深读源文档/逐篇分析/ltScRG-Single-pass_gaussian_blur_-_fast.md)：单 pass 大半径高斯模糊优化 shader。学习序 722，L2，教程
-- [`DtscRf` GM Shaders: CRT](../01-深读源文档/逐篇分析/DtscRf-GM_Shaders_CRT.md)：结构清楚的 CRT 后处理教程。学习序 723，L3，教程
-- [`wl2Gzc` Sparks from fire](../01-深读源文档/逐篇分析/wl2Gzc-Sparks_from_fire.md)：纯 2D 火星素材生成 shader。学习序 724，L3，核心
-- [`lsBfRc` Buffer pass bloom](../01-深读源文档/逐篇分析/lsBfRc-Buffer_pass_bloom.md)：buffer atlas 版 bloom pipeline。学习序 725，L3，教程
-- [`XdS3RW` Photoshop blends](../01-深读源文档/逐篇分析/XdS3RW-Photoshop_blends.md)：GLSL 图层混合公式库。学习序 726，L4，参考
-- [`XtdSDn` SmoothLife(L)](../01-深读源文档/逐篇分析/XtdSDn-SmoothLife_L_.md)：SmoothLife 连续细胞自动机实现。学习序 727，L4，进阶
-- [`XsKGRW` Full Scene Radial Blur](../01-深读源文档/逐篇分析/XsKGRW-Full_Scene_Radial_Blur.md)：展示全场景径向模糊/god rays 后处理的 shader。学习序 728，L4，进阶
-- [`4lcGWr` [SH16B]Escape](../01-深读源文档/逐篇分析/4lcGWr-_SH16B_Escape.md)：高速隧道逃离场景。学习序 729，L5，核心
-- [`lfscD7` Hex Glitch](../01-深读源文档/逐篇分析/lfscD7-Hex_Glitch.md)：复杂的六边形故障/干扰 shader。学习序 730，L5，进阶
-- [`3sBBRK` [4k] The vanishing of Ashlar](../01-深读源文档/逐篇分析/3sBBRK-_4k_The_vanishing_of_Ashlar.md)：PC 4k intro 风格的路径追踪/解析几何演出案例。学习序 731，L5，参考
-- [`WtXfDs` Face Generator](../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md)：把小型 FFHQ 生成器完整写进 GLSL 的 shader。学习序 732，L5，参考
-- [`msVXWD` Handwritten Digit Recognizer CNN](../01-深读源文档/逐篇分析/msVXWD-Handwritten_Digit_Recognizer_CNN.md)：把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...。学习序 733，L5，参考
-- [`4slyRs` Alien corridor](../01-深读源文档/逐篇分析/4slyRs-Alien_corridor.md)：多 pass 异星有机走廊。学习序 734，L5，核心
-- [`lstSRS` Gargantua With HDR Bloom](../01-深读源文档/逐篇分析/lstSRS-Gargantua_With_HDR_Bloom.md)：四 pass 的 Gargantua 黑洞复刻 shader。学习序 735，L5，封顶
+- [`3s3GDn` GLOW TUTORIAL](../01-深读源文档/逐篇分析/3s3GDn-GLOW_TUTORIAL.md)：极简 glow 教学 shader。学习序 717，L1，教程
+- [`Mdf3zr` edge glow](../01-深读源文档/逐篇分析/Mdf3zr-edge_glow.md)：视频后处理边缘发光 shader。学习序 718，L1，教程
+- [`4sfGRn` Radial Blur](../01-深读源文档/逐篇分析/4sfGRn-Radial_Blur.md)：经典径向模糊 shader。学习序 719，L1，教程
+- [`XdfGDH` Gaussian Blur](../01-深读源文档/逐篇分析/XdfGDH-Gaussian_Blur.md)：单 pass 视频高斯模糊示例。学习序 720，L2，教程
+- [`ltScRG` Single-pass gaussian blur - fast](../01-深读源文档/逐篇分析/ltScRG-Single-pass_gaussian_blur_-_fast.md)：单 pass 大半径高斯模糊优化 shader。学习序 721，L2，教程
+- [`DtscRf` GM Shaders: CRT](../01-深读源文档/逐篇分析/DtscRf-GM_Shaders_CRT.md)：结构清楚的 CRT 后处理教程。学习序 722，L3，教程
+- [`wl2Gzc` Sparks from fire](../01-深读源文档/逐篇分析/wl2Gzc-Sparks_from_fire.md)：纯 2D 火星素材生成 shader。学习序 723，L3，核心
+- [`lsBfRc` Buffer pass bloom](../01-深读源文档/逐篇分析/lsBfRc-Buffer_pass_bloom.md)：buffer atlas 版 bloom pipeline。学习序 724，L3，教程
+- [`XdS3RW` Photoshop blends](../01-深读源文档/逐篇分析/XdS3RW-Photoshop_blends.md)：GLSL 图层混合公式库。学习序 725，L4，参考
+- [`XtdSDn` SmoothLife(L)](../01-深读源文档/逐篇分析/XtdSDn-SmoothLife_L_.md)：SmoothLife 连续细胞自动机实现。学习序 726，L4，进阶
+- [`XsKGRW` Full Scene Radial Blur](../01-深读源文档/逐篇分析/XsKGRW-Full_Scene_Radial_Blur.md)：展示全场景径向模糊/god rays 后处理的 shader。学习序 727，L4，进阶
+- [`4lcGWr` [SH16B]Escape](../01-深读源文档/逐篇分析/4lcGWr-_SH16B_Escape.md)：高速隧道逃离场景。学习序 728，L5，核心
+- [`lfscD7` Hex Glitch](../01-深读源文档/逐篇分析/lfscD7-Hex_Glitch.md)：复杂的六边形故障/干扰 shader。学习序 729，L5，进阶
+- [`3sBBRK` [4k] The vanishing of Ashlar](../01-深读源文档/逐篇分析/3sBBRK-_4k_The_vanishing_of_Ashlar.md)：PC 4k intro 风格的路径追踪/解析几何演出案例。学习序 730，L5，参考
+- [`WtXfDs` Face Generator](../01-深读源文档/逐篇分析/WtXfDs-Face_Generator_.md)：把小型 FFHQ 生成器完整写进 GLSL 的 shader。学习序 731，L5，参考
+- [`msVXWD` Handwritten Digit Recognizer CNN](../01-深读源文档/逐篇分析/msVXWD-Handwritten_Digit_Recognizer_CNN.md)：把手写数字识别 CNN 搬进 Shadertoy 的交互 sh...。学习序 732，L5，参考
+- [`4slyRs` Alien corridor](../01-深读源文档/逐篇分析/4slyRs-Alien_corridor.md)：多 pass 异星有机走廊。学习序 733，L5，核心
+- [`lstSRS` Gargantua With HDR Bloom](../01-深读源文档/逐篇分析/lstSRS-Gargantua_With_HDR_Bloom.md)：四 pass 的 Gargantua 黑洞复刻 shader。学习序 734，L5，封顶
 
 ### 8.4 屏幕空间扭曲、折射与法线偏移（2）
 
@@ -1198,8 +1197,8 @@
 
 前置：纹理坐标、过滤、LOD 与重采样 -> Value、Gradient、Perlin 与 Simplex Noise
 
-- [`ldfyzl` Rainier mood](../01-深读源文档/逐篇分析/ldfyzl-Rainier_mood.md)：用哈希网格生成雨滴涟漪的折射 shader。学习序 736，L2，核心
-- [`ltffzl` Heartfelt](../01-深读源文档/逐篇分析/ltffzl-Heartfelt.md)：屏幕空间雨窗 shader。学习序 737，L3，核心
+- [`ldfyzl` Rainier mood](../01-深读源文档/逐篇分析/ldfyzl-Rainier_mood.md)：用哈希网格生成雨滴涟漪的折射 shader。学习序 735，L2，核心
+- [`ltffzl` Heartfelt](../01-深读源文档/逐篇分析/ltffzl-Heartfelt.md)：屏幕空间雨窗 shader。学习序 736，L3，核心
 
 ### 8.5 梯度导向滤镜、轮廓扩散与图像 NPR（1）
 
@@ -1207,7 +1206,7 @@
 
 前置：纹理坐标、过滤、LOD 与重采样 -> 屏幕导数、像素覆盖率与抗锯齿
 
-- [`ltyGRV` watercolor](../01-深读源文档/逐篇分析/ltyGRV-watercolor.md)：视频水彩风格化 shader。学习序 738，L3，核心
+- [`ltyGRV` watercolor](../01-深读源文档/逐篇分析/ltyGRV-watercolor.md)：视频水彩风格化 shader。学习序 737，L3，核心
 
 ### 8.6 景深、CoC、Bokeh 与镜头采样（18）
 
@@ -1215,24 +1214,24 @@
 
 前置：卷积、模糊、Bloom 与邻域核
 
-- [`4s2yW1` Bokeh Paralax](../01-深读源文档/逐篇分析/4s2yW1-Bokeh_Paralax.md)：程序化 2D bokeh 背景。学习序 739，L1，案例
-- [`MssXDn` Camera Obsession #1](../01-深读源文档/逐篇分析/MssXDn-Camera_Obsession_1.md)：相机景深与衍射星芒粒子 shader。学习序 740，L2，教程
-- [`4d2Xzw` Bokeh disc](../01-深读源文档/逐篇分析/4d2Xzw-Bokeh_disc.md)：圆盘 bokeh 后处理 shader。学习序 741，L2，教程
-- [`4scBW8` Blurry Spheres](../01-深读源文档/逐篇分析/4scBW8-Blurry_Spheres.md)：紧凑的单 pass 景深示例。学习序 742，L3，教程
-- [`MdfBRX` The Drive Home](../01-深读源文档/逐篇分析/MdfBRX-The_Drive_Home.md)：雨夜驾驶镜头 shader。学习序 743，L3，案例
-- [`ldf3RN` Bokeh blur](../01-深读源文档/逐篇分析/ldf3RN-Bokeh_blur.md)：解析式 bokeh blur 实验。学习序 744，L3，进阶
-- [`4dl3z7` Haunted Forest](../01-深读源文档/逐篇分析/4dl3z7-Haunted_Forest.md)：2D 树剪影加程序大气的月夜森林 shader。学习序 745，L4，核心
-- [`ssG3Wt` Sea the Night](../01-深读源文档/逐篇分析/ssG3Wt-Sea_the_Night.md)：夜色海面摄影感 shader。学习序 746，L5，核心
-- [`Ns2fzy` Kleinian Seahorse](../01-深读源文档/逐篇分析/Ns2fzy-Kleinian_Seahorse.md)：带路径追踪积累的 Kleinian 分形海马。学习序 747，L5，参考
-- [`lst3Df` post: bokeh blur, octagon 4pass](../01-深读源文档/逐篇分析/lst3Df-post_bokeh_blur_octagon_4pass.md)：四 buffer 的八边形 bokeh blur 后处理。学习序 748，L5，教程
-- [`XtX3Rr` Neptune Racing](../01-深读源文档/逐篇分析/XtX3Rr-Neptune_Racing.md)：带声音的外星地形竞速飞行 shader。学习序 749，L5，核心
-- [`MsG3Dz` Three Pass DOF Example](../01-深读源文档/逐篇分析/MsG3Dz-Three_Pass_DOF_Example.md)：多 pass 景深示例。学习序 750，L5，进阶
-- [`wtlfz8` Unstable Universe](../01-深读源文档/逐篇分析/wtlfz8-Unstable_Universe.md)：多 pass 后处理链条示例。学习序 751，L5，核心
-- [`4tByz3` Ladybug](../01-深读源文档/逐篇分析/4tByz3-Ladybug.md)：高度手工建模的 IQ 微距 SDF 场景。学习序 752，L5，封顶
-- [`3dXGWB` Stop Motion Fox](../01-深读源文档/逐篇分析/3dXGWB-Stop_Motion_Fox.md)：“shader 内嵌低模网格 + buffer 顶点动画 +...。学习序 753，L5，参考
-- [`XdG3zd` Where the River Goes (+ PostFX)](../01-深读源文档/逐篇分析/XdG3zd-Where_the_River_Goes_PostFX_.md)：程序化河流漫游场景。学习序 754，L5，参考
-- [`XXscRs` Polar Grid Raymarch Traversal](../01-深读源文档/逐篇分析/XXscRs-Polar_Grid_Raymarch_Traversal.md)：极坐标网格 traversal 与 SDF raymarch...。学习序 755，L5，参考
-- [`MdyGRW` Fractal Explorer DOF](../01-深读源文档/逐篇分析/MdyGRW-Fractal_Explorer_DOF.md)：交互式分形浏览器。学习序 756，L5，参考
+- [`4s2yW1` Bokeh Paralax](../01-深读源文档/逐篇分析/4s2yW1-Bokeh_Paralax.md)：程序化 2D bokeh 背景。学习序 738，L1，案例
+- [`MssXDn` Camera Obsession #1](../01-深读源文档/逐篇分析/MssXDn-Camera_Obsession_1.md)：相机景深与衍射星芒粒子 shader。学习序 739，L2，教程
+- [`4d2Xzw` Bokeh disc](../01-深读源文档/逐篇分析/4d2Xzw-Bokeh_disc.md)：圆盘 bokeh 后处理 shader。学习序 740，L2，教程
+- [`4scBW8` Blurry Spheres](../01-深读源文档/逐篇分析/4scBW8-Blurry_Spheres.md)：紧凑的单 pass 景深示例。学习序 741，L3，教程
+- [`MdfBRX` The Drive Home](../01-深读源文档/逐篇分析/MdfBRX-The_Drive_Home.md)：雨夜驾驶镜头 shader。学习序 742，L3，案例
+- [`ldf3RN` Bokeh blur](../01-深读源文档/逐篇分析/ldf3RN-Bokeh_blur.md)：解析式 bokeh blur 实验。学习序 743，L3，进阶
+- [`4dl3z7` Haunted Forest](../01-深读源文档/逐篇分析/4dl3z7-Haunted_Forest.md)：2D 树剪影加程序大气的月夜森林 shader。学习序 744，L4，核心
+- [`ssG3Wt` Sea the Night](../01-深读源文档/逐篇分析/ssG3Wt-Sea_the_Night.md)：夜色海面摄影感 shader。学习序 745，L5，核心
+- [`Ns2fzy` Kleinian Seahorse](../01-深读源文档/逐篇分析/Ns2fzy-Kleinian_Seahorse.md)：带路径追踪积累的 Kleinian 分形海马。学习序 746，L5，参考
+- [`lst3Df` post: bokeh blur, octagon 4pass](../01-深读源文档/逐篇分析/lst3Df-post_bokeh_blur_octagon_4pass.md)：四 buffer 的八边形 bokeh blur 后处理。学习序 747，L5，教程
+- [`XtX3Rr` Neptune Racing](../01-深读源文档/逐篇分析/XtX3Rr-Neptune_Racing.md)：带声音的外星地形竞速飞行 shader。学习序 748，L5，核心
+- [`MsG3Dz` Three Pass DOF Example](../01-深读源文档/逐篇分析/MsG3Dz-Three_Pass_DOF_Example.md)：多 pass 景深示例。学习序 749，L5，进阶
+- [`wtlfz8` Unstable Universe](../01-深读源文档/逐篇分析/wtlfz8-Unstable_Universe.md)：多 pass 后处理链条示例。学习序 750，L5，核心
+- [`4tByz3` Ladybug](../01-深读源文档/逐篇分析/4tByz3-Ladybug.md)：高度手工建模的 IQ 微距 SDF 场景。学习序 751，L5，封顶
+- [`3dXGWB` Stop Motion Fox](../01-深读源文档/逐篇分析/3dXGWB-Stop_Motion_Fox.md)：“shader 内嵌低模网格 + buffer 顶点动画 +...。学习序 752，L5，参考
+- [`XdG3zd` Where the River Goes (+ PostFX)](../01-深读源文档/逐篇分析/XdG3zd-Where_the_River_Goes_PostFX_.md)：程序化河流漫游场景。学习序 753，L5，参考
+- [`XXscRs` Polar Grid Raymarch Traversal](../01-深读源文档/逐篇分析/XXscRs-Polar_Grid_Raymarch_Traversal.md)：极坐标网格 traversal 与 SDF raymarch...。学习序 754，L5，参考
+- [`MdyGRW` Fractal Explorer DOF](../01-深读源文档/逐篇分析/MdyGRW-Fractal_Explorer_DOF.md)：交互式分形浏览器。学习序 755，L5，参考
 
 ### 8.7 运动模糊、重投影与时域屏幕效果（17）
 
@@ -1240,23 +1239,23 @@
 
 前置：纹理坐标、过滤、LOD 与重采样 -> 相机基底、视锥与射线生成
 
-- [`XdXXz4` Motion Blur Visualization](../01-深读源文档/逐篇分析/XdXXz4-Motion_Blur_Visualization.md)：极简 motion blur 教学 shader。学习序 757，L2，教程
-- [`Xl2GRc` Twisted Columns](../01-深读源文档/逐篇分析/Xl2GRc-Twisted_Columns.md)：2D 纹理扭曲/柱阵旋涡 shader。学习序 758，L2，案例
-- [`Xd2XDm` The Eye](../01-深读源文档/逐篇分析/Xd2XDm-The_Eye.md)：极坐标重复盒子加时间采样模糊的 2D shader。学习序 759，L2，案例
-- [`MdSGDm` Analytic Motionblur 2D](../01-深读源文档/逐篇分析/MdSGDm-Analytic_Motionblur_2D.md)：解析 2D 运动模糊示例。学习序 760，L2，教程
-- [`XdBSzd` Tissue](../01-深读源文档/逐篇分析/XdBSzd-Tissue.md)：把二维纹理堆叠成组织隧道的 shader。学习序 761，L2，核心
-- [`XdlGzH` Reprojection](../01-深读源文档/逐篇分析/XdlGzH-Reprojection.md)：2D 图像到 3D proxy 场景的重投影 demo。学习序 762，L3，核心
-- [`md2GWW` [Inércia 2022] Glowing Fibers](../01-深读源文档/逐篇分析/md2GWW-_In_rcia_2022_Glowing_Fibers.md)：live coding 风格的发光纤维 raycasting...。学习序 763，L3，案例
-- [`Msf3z4` Reprojection II](../01-深读源文档/逐篇分析/Msf3z4-Reprojection_II.md)：cubemap 重投影实验。学习序 764，L4，核心
-- [`XldGR7` [SH16B] valley flight](../01-深读源文档/逐篇分析/XldGR7-_SH16B_valley_flight.md)：山谷飞行 raymarch。学习序 765，L5，核心
-- [`MdlGW7` Cloudy Terrain](../01-深读源文档/逐篇分析/MdlGW7-Cloudy_Terrain.md)：体积树林和云层的地形飞行场景。学习序 766，L5，封顶
-- [`XsX3RB` Volcanic](../01-深读源文档/逐篇分析/XsX3RB-Volcanic.md)：外星火山地形 shader。学习序 767，L5，封顶
-- [`stVfWc` Reservoir sampling](../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md)：神庙廊柱场景中的储层采样环境遮蔽案例。学习序 768，L5，参考
-- [`3dGSWR` Sphere FBM Terrain](../01-深读源文档/逐篇分析/3dGSWR-Sphere_FBM_Terrain.md)：Sphere FBM Terrain 的核心不是“噪声高度地形”。学习序 769，L5，参考
-- [`dsGBzW` Screen Space Horizon GI](../01-深读源文档/逐篇分析/dsGBzW-Screen_Space_Horizon_GI.md)：基于屏幕空间 horizon integral 的多反弹 GI...。学习序 770，L5，参考
-- [`MlKGWK` ValleyRace](../01-深读源文档/逐篇分析/MlKGWK-ValleyRace.md)：面向速度感的多 pass 程序场景。学习序 771，L5，参考
-- [`msG3zG` LEGO Denoising](../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md)：这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...。学习序 772，L5，封顶
-- [`fsXXzX` English Lane](../01-深读源文档/逐篇分析/fsXXzX-English_Lane.md)：无限英式乡间小路场景系统。学习序 773，L5，封顶
+- [`XdXXz4` Motion Blur Visualization](../01-深读源文档/逐篇分析/XdXXz4-Motion_Blur_Visualization.md)：极简 motion blur 教学 shader。学习序 756，L2，教程
+- [`Xl2GRc` Twisted Columns](../01-深读源文档/逐篇分析/Xl2GRc-Twisted_Columns.md)：2D 纹理扭曲/柱阵旋涡 shader。学习序 757，L2，案例
+- [`Xd2XDm` The Eye](../01-深读源文档/逐篇分析/Xd2XDm-The_Eye.md)：极坐标重复盒子加时间采样模糊的 2D shader。学习序 758，L2，案例
+- [`MdSGDm` Analytic Motionblur 2D](../01-深读源文档/逐篇分析/MdSGDm-Analytic_Motionblur_2D.md)：解析 2D 运动模糊示例。学习序 759，L2，教程
+- [`XdBSzd` Tissue](../01-深读源文档/逐篇分析/XdBSzd-Tissue.md)：把二维纹理堆叠成组织隧道的 shader。学习序 760，L2，核心
+- [`XdlGzH` Reprojection](../01-深读源文档/逐篇分析/XdlGzH-Reprojection.md)：2D 图像到 3D proxy 场景的重投影 demo。学习序 761，L3，核心
+- [`md2GWW` [Inércia 2022] Glowing Fibers](../01-深读源文档/逐篇分析/md2GWW-_In_rcia_2022_Glowing_Fibers.md)：live coding 风格的发光纤维 raycasting...。学习序 762，L3，案例
+- [`Msf3z4` Reprojection II](../01-深读源文档/逐篇分析/Msf3z4-Reprojection_II.md)：cubemap 重投影实验。学习序 763，L4，核心
+- [`XldGR7` [SH16B] valley flight](../01-深读源文档/逐篇分析/XldGR7-_SH16B_valley_flight.md)：山谷飞行 raymarch。学习序 764，L5，核心
+- [`MdlGW7` Cloudy Terrain](../01-深读源文档/逐篇分析/MdlGW7-Cloudy_Terrain.md)：体积树林和云层的地形飞行场景。学习序 765，L5，封顶
+- [`XsX3RB` Volcanic](../01-深读源文档/逐篇分析/XsX3RB-Volcanic.md)：外星火山地形 shader。学习序 766，L5，封顶
+- [`stVfWc` Reservoir sampling](../01-深读源文档/逐篇分析/stVfWc-Reservoir_sampling.md)：神庙廊柱场景中的储层采样环境遮蔽案例。学习序 767，L5，参考
+- [`3dGSWR` Sphere FBM Terrain](../01-深读源文档/逐篇分析/3dGSWR-Sphere_FBM_Terrain.md)：Sphere FBM Terrain 的核心不是“噪声高度地形”。学习序 768，L5，参考
+- [`dsGBzW` Screen Space Horizon GI](../01-深读源文档/逐篇分析/dsGBzW-Screen_Space_Horizon_GI.md)：基于屏幕空间 horizon integral 的多反弹 GI...。学习序 769，L5，参考
+- [`MlKGWK` ValleyRace](../01-深读源文档/逐篇分析/MlKGWK-ValleyRace.md)：面向速度感的多 pass 程序场景。学习序 770，L5，参考
+- [`msG3zG` LEGO Denoising](../01-深读源文档/逐篇分析/msG3zG-LEGO_Denoising.md)：这是一个把“LEGO SDF 场景”和“实时路径追踪降噪管线”...。学习序 771，L5，封顶
+- [`fsXXzX` English Lane](../01-深读源文档/逐篇分析/fsXXzX-English_Lane.md)：无限英式乡间小路场景系统。学习序 772，L5，封顶
 
 ### 8.8 曝光、Tone Mapping、Gamma 与调色（3）
 
@@ -1264,9 +1263,9 @@
 
 前置：坐标归一化、时间动画与程序调色
 
-- [`ttcyRS` oklab - optimized color mix](../01-深读源文档/逐篇分析/ttcyRS-oklab_-_optimized_color_mix.md)：OKLab 感知混色优化演示。学习序 774，L1，教程
-- [`Xdl3D2` Interstellar](../01-深读源文档/逐篇分析/Xdl3D2-Interstellar.md)：高效的星场穿越效果。学习序 775，L2，核心
-- [`sldGDf` in space](../01-深读源文档/逐篇分析/sldGDf-in_space.md)：极坐标线场与行星地平线合成的太空图形 shader。学习序 776，L2，核心
+- [`ttcyRS` oklab - optimized color mix](../01-深读源文档/逐篇分析/ttcyRS-oklab_-_optimized_color_mix.md)：OKLab 感知混色优化演示。学习序 773，L1，教程
+- [`Xdl3D2` Interstellar](../01-深读源文档/逐篇分析/Xdl3D2-Interstellar.md)：高效的星场穿越效果。学习序 774，L2，核心
+- [`sldGDf` in space](../01-深读源文档/逐篇分析/sldGDf-in_space.md)：极坐标线场与行星地平线合成的太空图形 shader。学习序 775，L2，核心
 
 ### 8.9 Dithering、量化与抗色带噪声（4）
 
@@ -1274,19 +1273,20 @@
 
 前置：曝光、Tone Mapping、Gamma 与调色 -> Hash、伪随机与采样序列
 
-- [`tljXWy` Endless living creature](../01-深读源文档/逐篇分析/tljXWy-Endless_living_creature.md)：极简有机体 raymarch shader。学习序 777，L2，案例
-- [`ltsyWl` Simpler dither godrays](../01-深读源文档/逐篇分析/ltsyWl-Simpler_dither_godrays.md)：单 pass、无 buffer 的屏幕空间 god rays 示例。学习序 778，L3，教程
-- [`MslGR8` dithering: Color Banding Removal](../01-深读源文档/逐篇分析/MslGR8-dithering_Color_Banding_Removal.md)：专门展示色带消除方法的诊断 shader。学习序 779，L3，教程
-- [`MtjGRd` Palette Dithering Test](../01-深读源文档/逐篇分析/MtjGRd-Palette_Dithering_Test.md)：C64 调色板抖动实验。学习序 780，L3，核心
+- [`tljXWy` Endless living creature](../01-深读源文档/逐篇分析/tljXWy-Endless_living_creature.md)：极简有机体 raymarch shader。学习序 776，L2，案例
+- [`ltsyWl` Simpler dither godrays](../01-深读源文档/逐篇分析/ltsyWl-Simpler_dither_godrays.md)：单 pass、无 buffer 的屏幕空间 god rays 示例。学习序 777，L3，教程
+- [`MslGR8` dithering: Color Banding Removal](../01-深读源文档/逐篇分析/MslGR8-dithering_Color_Banding_Removal.md)：专门展示色带消除方法的诊断 shader。学习序 778，L3，教程
+- [`MtjGRd` Palette Dithering Test](../01-深读源文档/逐篇分析/MtjGRd-Palette_Dithering_Test.md)：C64 调色板抖动实验。学习序 779，L3，核心
 
-### 8.10 CRT、Glitch、像素化与显示设备模拟（9）
+### 8.10 CRT、Glitch、像素化与显示设备模拟（10）
 
 用扫描线、色散、量化、反馈破坏和低分辨率画布模拟显示风格。
 
 前置：纹理坐标、过滤、LOD 与重采样
 
-- [`XXtBRr` Balatro Background Shaders](../01-深读源文档/逐篇分析/XXtBRr-Balatro_Background_Shaders.md)：Balatro 风格的程序化旋涡背景。学习序 781，L1，核心
-- [`Md2GDw` mpeg artifacts](../01-深读源文档/逐篇分析/Md2GDw-mpeg_artifacts.md)：视频故障后处理 shader。学习序 782，L2，核心
+- [`XXtBRr` Balatro Background Shaders](../01-深读源文档/逐篇分析/XXtBRr-Balatro_Background_Shaders.md)：Balatro 风格的程序化旋涡背景。学习序 780，L1，核心
+- [`Md2GDw` mpeg artifacts](../01-深读源文档/逐篇分析/Md2GDw-mpeg_artifacts.md)：视频故障后处理 shader。学习序 781，L2，核心
+- [`ldXGW4` Distorted TV](../01-深读源文档/逐篇分析/ldXGW4-Distorted_TV.md)：电视故障后处理 shader。学习序 782，L2，核心
 - [`XtK3W3` Video Glitch](../01-深读源文档/逐篇分析/XtK3W3-Video_Glitch.md)：经典视频故障后处理 shader。学习序 783，L2，核心
 - [`ldjGzV` VCR distortion](../01-深读源文档/逐篇分析/ldjGzV-VCR_distortion.md)：单 pass 老录像带劣化滤镜。学习序 784，L2，核心
 - [`XsjSzR` FixingPixelArt](../01-深读源文档/逐篇分析/XsjSzR-FixingPixelArt.md)：公共领域 CRT 像素艺术后处理 shader。学习序 785，L3，参考

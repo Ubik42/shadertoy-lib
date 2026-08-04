@@ -107,7 +107,7 @@
 | 101 | Fourier - interpolation / 很适合作教学的 DFT 曲线插值 shader | 线段、Bezier、曲线距离与描边 | 3 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/4lGSDw-Fourier_-_interpolation.md) |
 | 102 | Shaderdough fairy / 二十面体折叠和扭曲生成的霓虹抽象体 | 闪电、极光、霓虹与发光能量线 | 4 | core | 89 | [doc](../../01-深读源文档/逐篇分析/4lGyW1-Shaderdough_fairy.md) |
 | 103 | Waves Remix / 音频响应版发光波形 shader | 音频纹理、频谱分析与音画映射 | 2 | core | 88 | [doc](../../01-深读源文档/逐篇分析/4ljGD1-Waves_Remix.md) |
-| 104 | Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 镜面反射、环境贴图与二次射线 | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/4ljGRd-Annotated_Ray_Tracing.md) |
+| 104 | Annotated Ray Tracing / 带大量注释的基础 ray tracing 教学 shader | 相机基底、视锥与射线生成 | 2 | tutorial | 95 | [doc](../../01-深读源文档/逐篇分析/4ljGRd-Annotated_Ray_Tracing.md) |
 | 105 | Gabor^2 / 用 128 个 Gabor 基函数重建人像的 shader | Cubemap、视频、体纹理与外部数据解码 | 3 | case-study | 90 | [doc](../../01-深读源文档/逐篇分析/4ljSRR-Gabor_2.md) |
 | 106 | Rain Screen / Rain Screen 可作为“背景纹理折射类雨窗”的最小实现 | 光学界面、折射、Fresnel 与全反射 | 2 | tutorial | 91 | [doc](../../01-深读源文档/逐篇分析/4ljXDy-Rain_Screen.md) |
 | 107 | Beneath the Sea / 海底高度场场景 shader | 波面、海洋、水滴与水面光学 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/4ljXWh-Beneath_the_Sea.md) |
@@ -334,7 +334,7 @@
 | 328 | Wet stone / 程序化湿石材质/形体 shader | fBM、Ridged 与多频分形信号 | 3 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ldSSzV-Wet_stone.md) |
 | 329 | ballpoint sketch / 粒子笔尖驱动的圆珠笔速写 shader | 状态纹理布局、寻址与紧凑数据结构 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ldtcWS-ballpoint_sketch.md) |
 | 330 | Precalculated Voronoi Heightmap / 把多尺度 Voronoi 预计算成 heightmap 再 r... | Voronoi、Worley 与最近特征点搜索 | 4 | core | 91 | [doc](../../01-深读源文档/逐篇分析/ldtGWj-Precalculated_Voronoi_Heightmap.md) |
-| 331 | Distorted TV / 电视故障后处理 shader | Value、Gradient、Perlin 与 Simplex Noise | 2 | core | 89 | [doc](../../01-深读源文档/逐篇分析/ldXGW4-Distorted_TV.md) |
+| 331 | Distorted TV / 电视故障后处理 shader | CRT、Glitch、像素化与显示设备模拟 | 2 | core | 89 | [doc](../../01-深读源文档/逐篇分析/ldXGW4-Distorted_TV.md) |
 | 332 | Music - Pirates / 以程序音乐为核心的 shader | Sound Pass、振荡器与程序编曲 | 4 | case-study | 90 | [doc](../../01-深读源文档/逐篇分析/ldXXDj-Music_-_Pirates.md) |
 | 333 | Gravitational waves / 把水波反馈用于引力波视觉化的 shader | 星空、星云、行星与弯曲射线路径 | 4 | core | 92 | [doc](../../01-深读源文档/逐篇分析/ldy3zK-Gravitational_waves.md) |
 | 334 | Menger Sponge Variation / 木纹化的 Menger 分形走廊 | 差分凹凸、Triplanar 与无 UV 纹理投影 | 4 | core | 90 | [doc](../../01-深读源文档/逐篇分析/ldyGWm-Menger_Sponge_Variation.md) |

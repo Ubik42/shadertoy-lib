@@ -174,7 +174,7 @@ Pass/模块依赖
 - 做 bloom 来源追踪。Buffer A HDR、Buffer B mip/bloom、C/D blur、Image 合成逐层截图，并标记 Sonic Ether 后处理来源需追溯。
 - 前端展示建议：提供 geodesic path debugger、disk layer toggles、parameter state UI、mode screenshot queue、bloom pipeline 和 capstone/reference 提示。
 
-+### 二次复查记录
+### 二次复查记录
 
 - 复查日期：2026-07-03
 - 入库理由：高优先级，原因包括复杂技术、交互审计、多 pass 反馈和预览能力缺口；需要把 GR 核心、交互状态和 bloom 后处理链路分开归档。

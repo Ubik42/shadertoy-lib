@@ -4,12 +4,12 @@
 
 - 已分类 Shader：1000。
 - 实际读取 GLSL pass：1812。
-- 技术章节：87，已使用 86。
+- 技术章节：87，已使用 87。
 - 含公共逻辑引用：863。
-- 人工路径覆写：64。
-- 低置信度：167；接近候选：221。
-- 缺少主章节源码正则证据：673；这不等于未读源码，复杂度与报告仍使用了完整源码。
-- 稀疏章节（少于 4 篇）：21；过大章节（超过 35 篇）：0。
+- 人工路径覆写：65。
+- 低置信度：166；接近候选：219。
+- 缺少主章节源码正则证据：675；这不等于未读源码，复杂度与报告仍使用了完整源码。
+- 稀疏章节（少于 4 篇）：22；过大章节（超过 35 篇）：0。
 
 ## 章节分布
 
@@ -26,13 +26,14 @@
 | 109 | 程序 Sprite、图标与像素资产生成 | 1 |
 | 110 | 字形寻址、位图数据与 Shader 排版 | 23 |
 | 201 | Hash、伪随机与采样序列 | 11 |
-| 202 | Value、Gradient、Perlin 与 Simplex Noise | 16 |
+| 202 | Value、Gradient、Perlin 与 Simplex Noise | 15 |
 | 203 | fBM、Ridged 与多频分形信号 | 28 |
 | 204 | Domain Warp、湍流与嵌套噪声 | 10 |
 | 205 | Voronoi、Worley 与最近特征点搜索 | 34 |
 | 206 | Truchet、六边形与结构化格网 | 19 |
 | 207 | 无状态粒子场、视差层与程序星点 | 2 |
 | 208 | 复平面迭代、Mandelbrot 与 Julia 集 | 5 |
+| 301 | 相机基底、视锥与射线生成 | 1 |
 | 302 | 球、平面、盒与解析最近命中 | 17 |
 | 303 | 曲线、多项式与特殊隐式面求交 | 2 |
 | 304 | 高度场步进、割线与单值表面求根 | 2 |
@@ -54,7 +55,7 @@
 | 504 | 轨道陷阱、迭代统计与分形材质 | 8 |
 | 601 | Diffuse、Specular、Rim 与经验补光 | 4 |
 | 602 | 差分凹凸、Triplanar 与无 UV 纹理投影 | 15 |
-| 603 | 镜面反射、环境贴图与二次射线 | 14 |
+| 603 | 镜面反射、环境贴图与二次射线 | 13 |
 | 604 | 光学界面、折射、Fresnel 与全反射 | 33 |
 | 605 | 实体玻璃、内部追踪、Beer 吸收与色散 | 9 |
 | 606 | 多层透明、Alpha 顺序与薄表面合成 | 1 |
@@ -78,7 +79,7 @@
 | 807 | 运动模糊、重投影与时域屏幕效果 | 17 |
 | 808 | 曝光、Tone Mapping、Gamma 与调色 | 3 |
 | 809 | Dithering、量化与抗色带噪声 | 4 |
-| 810 | CRT、Glitch、像素化与显示设备模拟 | 9 |
+| 810 | CRT、Glitch、像素化与显示设备模拟 | 10 |
 | 901 | Buffer 管线、反馈初始化与状态生命周期 | 18 |
 | 902 | 状态纹理布局、寻址与紧凑数据结构 | 7 |
 | 903 | 反向平流、反馈拖尾与自平流场 | 7 |
@@ -109,37 +110,38 @@
 | 33cGDj Clearly a bug | 扭曲、弯曲、位移与非严格距离场 | 0.53 | 28 / 1 | 扭曲、弯曲、位移与非严格距离场 58 / 闪电、极光、霓虹与发光能量线 55 / 体积受光、阴影密度与发光载荷 53 |
 | WdB3Dw Bubble rings | 闪电、极光、霓虹与发光能量线 | 0.53 | 94 / 1 | 闪电、极光、霓虹与发光能量线 55 / 体积受光、阴影密度与发光载荷 53 / 火焰、等离子与燃烧密度场 49 |
 | ldcSDB Anisotropic Blur Image Warp | 反向平流、反馈拖尾与自平流场 | 0.53 | 197 / 3 | 反向平流、反馈拖尾与自平流场 115 / 显式图层、插画构图与 NPR 合成 109 / Buffer 管线、反馈初始化与状态生命周期 84 |
+| W3V3zR Snub Polygon Raymarch Traversal | 距离场重复、格元实例化与局部坐标 | 0.54 | 411 / 2 | 距离场重复、格元实例化与局部坐标 63 / 扭曲、弯曲、位移与非严格距离场 59 / 规则网格 DDA、体素与单元内求交 52 |
 | ltlSWf Flux Core | 闪电、极光、霓虹与发光能量线 | 0.54 | 461 / 1 | 闪电、极光、霓虹与发光能量线 65 / 卷积、模糊、Bloom 与邻域核 60 / 平铺、极坐标、对称与重复图案 58 |
 | lcfXD8 kbmarcher genuary14 2024 | 性能预算、压缩表达与 Demoscene | 0.54 | 35 / 1 | 性能预算、压缩表达与 Demoscene 39 / CRT、Glitch、像素化与显示设备模拟 36 / Sphere Tracing、命中条件与法线估计 25 |
 | MtdSWS Industrial Complex | 平铺、极坐标、对称与重复图案 | 0.55 | 239 / 1 | 平铺、极坐标、对称与重复图案 44 / 扭曲、弯曲、位移与非严格距离场 44 / 预计算缓存、昂贵查询复用与加速层 43 |
 | MfVfz3 大龙猫 - Tunnel Cable | 扭曲、弯曲、位移与非严格距离场 | 0.55 | 55 / 1 | 扭曲、弯曲、位移与非严格距离场 58 / Sphere Tracing、命中条件与法线估计 50 / Hash、伪随机与采样序列 38 |
 | XsSGzG AsciiArt Teapot -  1117ch | Cubemap、视频、体纹理与外部数据解码 | 0.55 | 28 / 1 | Cubemap、视频、体纹理与外部数据解码 67 / 线段、Bezier、曲线距离与描边 60 / 字形寻址、位图数据与 Shader 排版 58 |
-| W3V3zR Snub Polygon Raymarch Traversal | 距离场重复、格元实例化与局部坐标 | 0.56 | 411 / 2 | 距离场重复、格元实例化与局部坐标 63 / 扭曲、弯曲、位移与非严格距离场 53 / 规则网格 DDA、体素与单元内求交 52 |
 | 3s3GDn GLOW TUTORIAL | 卷积、模糊、Bloom 与邻域核 | 0.56 | 11 / 2 | 卷积、模糊、Bloom 与邻域核 67 / 曝光、Tone Mapping、Gamma 与调色 56 / 预计算缓存、昂贵查询复用与加速层 35 |
 | MlXSWX Abstract Corridor | 扭曲、弯曲、位移与非严格距离场 | 0.57 | 116 / 1 | 扭曲、弯曲、位移与非严格距离场 58 / Sphere Tracing、命中条件与法线估计 47 / 相机基底、视锥与射线生成 43 |
 | MdG3Dd Synaptic | 粒子状态更新、邻域与屏幕贡献 | 0.57 | 102 / 3 | 粒子状态更新、邻域与屏幕贡献 99 / 状态纹理布局、寻址与紧凑数据结构 96 / 反向平流、反馈拖尾与自平流场 74 |
 | 4ljSRR Gabor^2 | Cubemap、视频、体纹理与外部数据解码 | 0.57 | 153 / 1 | Cubemap、视频、体纹理与外部数据解码 67 / 字形寻址、位图数据与 Shader 排版 52 / 性能预算、压缩表达与 Demoscene 39 |
 | Ms2fWW [SH17B] HellCarting | 完整 Demo 的模块、镜头与叙事组织 | 0.57 | 31 / 1 | 完整 Demo 的模块、镜头与叙事组织 68 / 运动模糊、重投影与时域屏幕效果 55 / 扭曲、弯曲、位移与非严格距离场 35 |
 | lssGRM Angels | 镜像、极坐标折叠与万花筒对称 | 0.58 | 166 / 1 | 镜像、极坐标折叠与万花筒对称 74 / 平铺、极坐标、对称与重复图案 68 / 距离场重复、格元实例化与局部坐标 63 |
-| wdVGD3 Abandoned Construction | 扭曲、弯曲、位移与非严格距离场 | 0.60 | 319 / 1 | 扭曲、弯曲、位移与非严格距离场 81 / 云、烟、雾的多尺度密度场 80 / MIS、显式光源采样与光谱传输 76 |
 | tt2XzG Sphere Gears | 包围代理、分层查询与混合加速 | 0.60 | 323 / 2 | 包围代理、分层查询与混合加速 95 / 材质载荷、对象装配与复杂 Map 查询 94 / 平铺、极坐标、对称与重复图案 91 |
-| ld3GWS Magic Particles Multi-Pass | 粒子状态更新、邻域与屏幕贡献 | 0.60 | 173 / 2 | 粒子状态更新、邻域与屏幕贡献 99 / 运动模糊、重投影与时域屏幕效果 83 / 反向平流、反馈拖尾与自平流场 74 |
 | ttBcWm Everflow | 粒子状态更新、邻域与屏幕贡献 | 0.60 | 265 / 5 | 粒子状态更新、邻域与屏幕贡献 86 / Buffer 管线、反馈初始化与状态生命周期 73 / Diffuse、Specular、Rim 与经验补光 43 |
 | MdcXzn Geomechanical | Truchet、六边形与结构化格网 | 0.61 | 477 / 1 | Truchet、六边形与结构化格网 92 / GGX 微表面、PBR 与环境光照 90 / Sphere Tracing、命中条件与法线估计 69 |
 | tlXSzB Triangulated Heightfield Trick 2 | 高度场步进、割线与单值表面求根 | 0.61 | 155 / 2 | 高度场步进、割线与单值表面求根 62 / 线段、Bezier、曲线距离与描边 60 / Sphere Tracing、命中条件与法线估计 50 |
+| wdVGD3 Abandoned Construction | 扭曲、弯曲、位移与非严格距离场 | 0.61 | 319 / 1 | 扭曲、弯曲、位移与非严格距离场 81 / MIS、显式光源采样与光谱传输 76 / 云、烟、雾的多尺度密度场 74 |
 | wtcSzN DVD Bounce | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.61 | 204 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 85 / 音频纹理、频谱分析与音画映射 83 / Shaping、阈值、Mask 与图层混合 52 |
 | ldl3zN Piano | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.61 | 354 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 128 / 材质载荷、对象装配与复杂 Map 查询 123 / 距离场重复、格元实例化与局部坐标 104 |
 | Xsd3DB Wave Propagation Effect | 流体压力、散度、旋度与固定子步 | 0.61 | 82 / 3 | 流体压力、散度、旋度与固定子步 91 / Buffer 管线、反馈初始化与状态生命周期 73 / 扭曲、弯曲、位移与非严格距离场 58 |
 | ts33DS Branching Paths | 流体压力、散度、旋度与固定子步 | 0.61 | 148 / 5 | 流体压力、散度、旋度与固定子步 91 / Buffer 管线、反馈初始化与状态生命周期 73 / 反应扩散、元胞自动机与邻域迭代 32 |
+| ld3GWS Magic Particles Multi-Pass | 粒子状态更新、邻域与屏幕贡献 | 0.61 | 173 / 2 | 粒子状态更新、邻域与屏幕贡献 99 / 运动模糊、重投影与时域屏幕效果 77 / 反向平流、反馈拖尾与自平流场 74 |
 | XdSGDc Rainy London | 音频纹理、频谱分析与音画映射 | 0.61 | 257 / 1 | 音频纹理、频谱分析与音画映射 53 / 预计算缓存、昂贵查询复用与加速层 43 / Diffuse、Specular、Rim 与经验补光 41 |
 | MdGfzh Himalayas | 随机采样、跨帧累积与历史有效性 | 0.61 | 659 / 6 | 随机采样、跨帧累积与历史有效性 105 / 云、烟、雾的多尺度密度场 102 / 预计算缓存、昂贵查询复用与加速层 90 |
-| lX2GzD MountainBytes: PPPP 4KiB Windows | 预计算缓存、昂贵查询复用与加速层 | 0.61 | 398 / 4 | 预计算缓存、昂贵查询复用与加速层 121 / 星空、星云、行星与弯曲射线路径 117 / 音频纹理、频谱分析与音画映射 94 |
+| lX2GzD MountainBytes: PPPP 4KiB Windows | 预计算缓存、昂贵查询复用与加速层 | 0.61 | 398 / 4 | 预计算缓存、昂贵查询复用与加速层 121 / 星空、星云、行星与弯曲射线路径 117 / 音频纹理、频谱分析与音画映射 87 |
 | ltfXzj [SIG15] sigmoids n sines | 线段、Bezier、曲线距离与描边 | 0.62 | 73 / 1 | 线段、Bezier、曲线距离与描边 52 / 平铺、极坐标、对称与重复图案 47 / Shaping、阈值、Mask 与图层混合 41 |
 | 4slGzn Rasterizer - Object | 线段、Bezier、曲线距离与描边 | 0.62 | 136 / 1 | 线段、Bezier、曲线距离与描边 60 / 平铺、极坐标、对称与重复图案 46 / 纹理坐标、过滤、LOD 与重采样 38 |
 | 4dBXWD Spherical polyhedra | 球、平面、盒与解析最近命中 | 0.62 | 193 / 1 | 球、平面、盒与解析最近命中 101 / 平铺、极坐标、对称与重复图案 93 / 线段、Bezier、曲线距离与描边 36 |
-| tsdXDB Extruded Video Image | Sphere Tracing、命中条件与法线估计 | 0.62 | 176 / 1 | Sphere Tracing、命中条件与法线估计 58 / Soft Shadow 与方向可见度步进 53 / Cubemap、视频、体纹理与外部数据解码 40 |
+| tsdXDB Extruded Video Image | Sphere Tracing、命中条件与法线估计 | 0.62 | 176 / 1 | Sphere Tracing、命中条件与法线估计 58 / Soft Shadow 与方向可见度步进 53 / Cubemap、视频、体纹理与外部数据解码 46 |
 | Xs33Df Desert Canyon | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.62 | 171 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 128 / 扭曲、弯曲、位移与非严格距离场 118 / 运动模糊、重投影与时域屏幕效果 55 |
 | Mds3z2 Bridge | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.62 | 322 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 128 / 材质载荷、对象装配与复杂 Map 查询 118 / 模块化 SDF 场景、材质 ID 与镜头组织 100 |
+| ldXGW4 Distorted TV | CRT、Glitch、像素化与显示设备模拟 | 0.62 | 76 / 1 | CRT、Glitch、像素化与显示设备模拟 87 / Value、Gradient、Perlin 与 Simplex Noise 81 / 卷积、模糊、Bloom 与邻域核 67 |
 | Xs2cRD maze worms / graffitis 3c | Buffer 管线、反馈初始化与状态生命周期 | 0.62 | 35 / 2 | Buffer 管线、反馈初始化与状态生命周期 113 / 状态纹理布局、寻址与紧凑数据结构 105 / 反向平流、反馈拖尾与自平流场 27 |
 | ttlXRf in my crawl space | Buffer 管线、反馈初始化与状态生命周期 | 0.62 | 200 / 2 | Buffer 管线、反馈初始化与状态生命周期 113 / 随机采样、跨帧累积与历史有效性 105 / 音频纹理、频谱分析与音画映射 53 |
 | MdXBD8 physics engine | Buffer 管线、反馈初始化与状态生命周期 | 0.62 | 861 / 5 | Buffer 管线、反馈初始化与状态生命周期 113 / 状态纹理布局、寻址与紧凑数据结构 105 / 纹理坐标、过滤、LOD 与重采样 38 |
@@ -154,10 +156,9 @@
 | ttyGzW Alexander horned sphere zoom | 轨道陷阱、迭代统计与分形材质 | 0.64 | 473 / 2 | 轨道陷阱、迭代统计与分形材质 46 / 纹理坐标、过滤、LOD 与重采样 38 / 小游戏、规则系统与状态机 33 |
 | ld2GRz Metaballs - Quintic | 镜面反射、环境贴图与二次射线 | 0.64 | 165 / 1 | 镜面反射、环境贴图与二次射线 80 / Sphere Tracing、命中条件与法线估计 78 / SDF 基元与距离函数语义 72 |
 | lsVXRh Lightsaber Duel | 密度采样、吸收与前到后体积合成 | 0.64 | 1041 / 1 | 密度采样、吸收与前到后体积合成 65 / fBM、Ridged 与多频分形信号 62 / 厚度、背光与次表面散射近似 62 |
-| XXyGzh Zippy Zaps [394 Chars] | 闪电、极光、霓虹与发光能量线 | 0.64 | 23 / 2 | 闪电、极光、霓虹与发光能量线 113 / 性能预算、压缩表达与 Demoscene 111 / 扭曲、弯曲、位移与非严格距离场 80 |
+| XXyGzh Zippy Zaps [394 Chars] | 闪电、极光、霓虹与发光能量线 | 0.64 | 23 / 2 | 闪电、极光、霓虹与发光能量线 113 / 性能预算、压缩表达与 Demoscene 111 / 字形寻址、位图数据与 Shader 排版 74 |
 | MljXzz Isometric City 2.5D | 波面、海洋、水滴与水面光学 | 0.64 | 254 / 1 | 波面、海洋、水滴与水面光学 60 / Shaping、阈值、Mask 与图层混合 41 / 平铺、极坐标、对称与重复图案 38 |
 | Xdl3D2 Interstellar | 曝光、Tone Mapping、Gamma 与调色 | 0.64 | 46 / 1 | 曝光、Tone Mapping、Gamma 与调色 56 / 平铺、极坐标、对称与重复图案 37 / 预计算缓存、昂贵查询复用与加速层 35 |
-| MlscDj Neon World | Buffer 管线、反馈初始化与状态生命周期 | 0.64 | 256 / 3 | Buffer 管线、反馈初始化与状态生命周期 102 / 闪电、极光、霓虹与发光能量线 83 / SDF 基元与距离函数语义 78 |
 | WdyGzy Lattice Boltzmann | Buffer 管线、反馈初始化与状态生命周期 | 0.64 | 102 / 5 | Buffer 管线、反馈初始化与状态生命周期 102 / 反向平流、反馈拖尾与自平流场 85 / 镜面反射、环境贴图与二次射线 52 |
 | ltjBzK Squishy balls | 状态纹理布局、寻址与紧凑数据结构 | 0.64 | 328 / 2 | 状态纹理布局、寻址与紧凑数据结构 105 / Shader GUI、编辑器与可视化工具 89 / Buffer 管线、反馈初始化与状态生命周期 84 |
 | 4ldGz4 [SH16B] Speed Drive 80 | 音频纹理、频谱分析与音画映射 | 0.64 | 831 / 3 | 音频纹理、频谱分析与音画映射 165 / 卷积、模糊、Bloom 与邻域核 137 / 平铺、极坐标、对称与重复图案 128 |
@@ -175,9 +176,9 @@
 | Mt3GWs Structured Vol Sampling | 体积受光、阴影密度与发光载荷 | 0.65 | 138 / 1 | 体积受光、阴影密度与发光载荷 108 / 云、烟、雾的多尺度密度场 102 / 火焰、等离子与燃烧密度场 57 |
 | msjXRK Cosmic [256 Chars] | 闪电、极光、霓虹与发光能量线 | 0.65 | 11 / 1 | 闪电、极光、霓虹与发光能量线 77 / 字形寻址、位图数据与 Shader 排版 74 / Shaping、阈值、Mask 与图层混合 58 |
 | MsB3WR Misty Lake | 程序地形、LOD 与大尺度景观 | 0.65 | 197 / 1 | 程序地形、LOD 与大尺度景观 124 / 光学界面、折射、Fresnel 与全反射 121 / 波面、海洋、水滴与水面光学 86 |
-| ltB3DG Ethereal | 星空、星云、行星与弯曲射线路径 | 0.65 | 35 / 1 | 星空、星云、行星与弯曲射线路径 88 / 性能预算、压缩表达与 Demoscene 86 / 曝光、Tone Mapping、Gamma 与调色 56 |
 | Xlf3Rj Creepy Mountains | 纹理坐标、过滤、LOD 与重采样 | 0.65 | 96 / 1 | 纹理坐标、过滤、LOD 与重采样 66 / 闪电、极光、霓虹与发光能量线 60 / Shaping、阈值、Mask 与图层混合 49 |
 | wdKBz1 Morning Commute | 纹理坐标、过滤、LOD 与重采样 | 0.65 | 305 / 5 | 纹理坐标、过滤、LOD 与重采样 66 / 闪电、极光、霓虹与发光能量线 60 / Buffer 管线、反馈初始化与状态生命周期 54 |
+| XdBSzd Tissue | 运动模糊、重投影与时域屏幕效果 | 0.65 | 40 / 1 | 运动模糊、重投影与时域屏幕效果 90 / 二维 SDF 基元、布尔组合与轮廓 72 / 纹理坐标、过滤、LOD 与重采样 56 |
 | ldtcWS ballpoint sketch | 状态纹理布局、寻址与紧凑数据结构 | 0.65 | 168 / 5 | 状态纹理布局、寻址与紧凑数据结构 105 / Buffer 管线、反馈初始化与状态生命周期 84 / 预计算缓存、昂贵查询复用与加速层 35 |
 | XttcWn [SH18] Humanity | 状态纹理布局、寻址与紧凑数据结构 | 0.65 | 1065 / 6 | 状态纹理布局、寻址与紧凑数据结构 105 / Buffer 管线、反馈初始化与状态生命周期 84 / 流体压力、散度、旋度与固定子步 69 |
 | XdcGWS Shader Rally | 状态纹理布局、寻址与紧凑数据结构 | 0.65 | 2134 / 4 | 状态纹理布局、寻址与紧凑数据结构 105 / Buffer 管线、反馈初始化与状态生命周期 102 / 景深、CoC、Bokeh 与镜头采样 66 |
@@ -190,11 +191,13 @@
 | tsScRK another synthwave sunset thing | 程序地形、LOD 与大尺度景观 | 0.66 | 193 / 1 | 程序地形、LOD 与大尺度景观 124 / 线段、Bezier、曲线距离与描边 113 / 闪电、极光、霓虹与发光能量线 113 |
 | ttB3Rt Waving particle surface | 波面、海洋、水滴与水面光学 | 0.66 | 147 / 6 | 波面、海洋、水滴与水面光学 113 / 卷积、模糊、Bloom 与邻域核 105 / Value、Gradient、Perlin 与 Simplex Noise 70 |
 | Msl3WH Warp speed | 星空、星云、行星与弯曲射线路径 | 0.66 | 23 / 1 | 星空、星云、行星与弯曲射线路径 118 / 轨道陷阱、迭代统计与分形材质 110 / 曝光、Tone Mapping、Gamma 与调色 56 |
+| ltB3DG Ethereal | 星空、星云、行星与弯曲射线路径 | 0.66 | 35 / 1 | 星空、星云、行星与弯曲射线路径 94 / 性能预算、压缩表达与 Demoscene 86 / 曝光、Tone Mapping、Gamma 与调色 56 |
 | 4tXcRl Simple Greeble - Split4 | 星空、星云、行星与弯曲射线路径 | 0.66 | 1050 / 1 | 星空、星云、行星与弯曲射线路径 113 / 包围代理、分层查询与混合加速 102 / SDF 基元与距离函数语义 66 |
 | ll3fz4 I've seen... | 星空、星云、行星与弯曲射线路径 | 0.66 | 647 / 2 | 星空、星云、行星与弯曲射线路径 117 / MIS、显式光源采样与光谱传输 105 / 差分凹凸、Triplanar 与无 UV 纹理投影 98 |
 | XdS3RW Photoshop blends | 卷积、模糊、Bloom 与邻域核 | 0.66 | 209 / 1 | 卷积、模糊、Bloom 与邻域核 91 / 景深、CoC、Bokeh 与镜头采样 69 / Shaping、阈值、Mask 与图层混合 64 |
-| XdBSzd Tissue | 运动模糊、重投影与时域屏幕效果 | 0.66 | 40 / 1 | 运动模糊、重投影与时域屏幕效果 90 / 二维 SDF 基元、布尔组合与轮廓 67 / 纹理坐标、过滤、LOD 与重采样 56 |
+| MlscDj Neon World | Buffer 管线、反馈初始化与状态生命周期 | 0.66 | 256 / 3 | Buffer 管线、反馈初始化与状态生命周期 102 / SDF 基元与距离函数语义 78 / 闪电、极光、霓虹与发光能量线 77 |
 | MlVfDR Fluid Mosaic | 反向平流、反馈拖尾与自平流场 | 0.66 | 145 / 5 | 反向平流、反馈拖尾与自平流场 116 / Voronoi、Worley 与最近特征点搜索 107 / Buffer 管线、反馈初始化与状态生命周期 73 |
+| l3cfW4 Starship [320] | 无状态粒子场、视差层与程序星点 | 0.67 | 14 / 1 | 无状态粒子场、视差层与程序星点 86 / 火焰、等离子与燃烧密度场 77 / 字形寻址、位图数据与 Shader 排版 74 |
 | XlfGDs Sparse grid marching | 规则网格 DDA、体素与单元内求交 | 0.67 | 210 / 1 | 规则网格 DDA、体素与单元内求交 147 / Sphere Tracing、命中条件与法线估计 131 / 相机基底、视锥与射线生成 44 |
 | 4sX3Rn Menger Sponge | 包围代理、分层查询与混合加速 | 0.67 | 156 / 1 | 包围代理、分层查询与混合加速 95 / Sphere Tracing、命中条件与法线估计 69 / SDF 基元与距离函数语义 68 |
 | WlKXzm Orbital Megastructure | 包围代理、分层查询与混合加速 | 0.67 | 1041 / 2 | 包围代理、分层查询与混合加速 114 / 材质载荷、对象装配与复杂 Map 查询 99 / 模块化 SDF 场景、材质 ID 与镜头组织 99 |
@@ -211,7 +214,6 @@
 | lsyfDV Noise Flow Lines | Value、Gradient、Perlin 与 Simplex Noise | 0.68 | 76 / 3 | Value、Gradient、Perlin 与 Simplex Noise 101 / fBM、Ridged 与多频分形信号 84 / Hash、伪随机与采样序列 61 |
 | XsfGD4 Woods | fBM、Ridged 与多频分形信号 | 0.68 | 414 / 1 | fBM、Ridged 与多频分形信号 103 / 差分凹凸、Triplanar 与无 UV 纹理投影 98 / Hash、伪随机与采样序列 39 |
 | 3ttSzr crumpledWave | Domain Warp、湍流与嵌套噪声 | 0.68 | 12 / 1 | Domain Warp、湍流与嵌套噪声 128 / 性能预算、压缩表达与 Demoscene 86 / 扭曲、弯曲、位移与非严格距离场 58 |
-| l3cfW4 Starship [320] | 无状态粒子场、视差层与程序星点 | 0.68 | 14 / 1 | 无状态粒子场、视差层与程序星点 93 / 火焰、等离子与燃烧密度场 77 / 字形寻址、位图数据与 Shader 排版 74 |
 | wdXSWn Crypt Roots | CSG、Smooth Blend 与距离布尔 | 0.68 | 105 / 1 | CSG、Smooth Blend 与距离布尔 138 / fBM、Ridged 与多频分形信号 136 / Dithering、量化与抗色带噪声 134 |
 | 3lsSzf Happy Jumping | 材质载荷、对象装配与复杂 Map 查询 | 0.68 | 366 / 1 | 材质载荷、对象装配与复杂 Map 查询 112 / Sphere Tracing、命中条件与法线估计 94 / 显式图层、插画构图与 NPR 合成 66 |
 | WtXcWB Whack-A-Mole Pistons | 材质载荷、对象装配与复杂 Map 查询 | 0.68 | 177 / 1 | 材质载荷、对象装配与复杂 Map 查询 112 / 二维 SDF 基元、布尔组合与轮廓 93 / 镜面反射、环境贴图与二次射线 52 |
@@ -221,6 +223,7 @@
 | ttXGWH Abstract Terrain Objects | 程序地形、LOD 与大尺度景观 | 0.68 | 296 / 1 | 程序地形、LOD 与大尺度景观 120 / 材质载荷、对象装配与复杂 Map 查询 99 / 完整 Demo 的模块、镜头与叙事组织 80 |
 | dscfRf 3D Water Box | 波面、海洋、水滴与水面光学 | 0.68 | 729 / 5 | 波面、海洋、水滴与水面光学 113 / 状态纹理布局、寻址与紧凑数据结构 96 / Buffer 管线、反馈初始化与状态生命周期 73 |
 | XdtSRn Light Propagation Volume | 状态纹理布局、寻址与紧凑数据结构 | 0.68 | 565 / 5 | 状态纹理布局、寻址与紧凑数据结构 114 / Buffer 管线、反馈初始化与状态生命周期 96 / 曝光、Tone Mapping、Gamma 与调色 46 |
+| Wt2BR1 Emergence of life | 粒子状态更新、邻域与屏幕贡献 | 0.68 | 310 / 6 | 粒子状态更新、邻域与屏幕贡献 111 / 反向平流、反馈拖尾与自平流场 91 / 流体压力、散度、旋度与固定子步 81 |
 | Xls3D2 Frozen wasteland | Sound Pass、振荡器与程序编曲 | 0.68 | 356 / 2 | Sound Pass、振荡器与程序编曲 129 / fBM、Ridged 与多频分形信号 103 / Diffuse、Specular、Rim 与经验补光 43 |
 | WXKGRd Phosphor 2 [318] | 性能预算、压缩表达与 Demoscene | 0.68 | 20 / 1 | 性能预算、压缩表达与 Demoscene 111 / 扭曲、弯曲、位移与非严格距离场 110 / 闪电、极光、霓虹与发光能量线 55 |
 | Msf3zX Foggy Mountains 2 | 性能预算、压缩表达与 Demoscene | 0.68 | 59 / 1 | 性能预算、压缩表达与 Demoscene 127 / 高度场步进、割线与单值表面求根 108 / 扭曲、弯曲、位移与非严格距离场 67 |
@@ -239,17 +242,14 @@
 | MscSzf Noise Contour | Sphere Tracing、命中条件与法线估计 | 0.70 | 141 / 3 | Sphere Tracing、命中条件与法线估计 60 / 显式图层、插画构图与 NPR 合成 52 / Buffer 管线、反馈初始化与状态生命周期 45 |
 | 4sXBRn Luminescence | 距离场重复、格元实例化与局部坐标 | 0.70 | 361 / 1 | 距离场重复、格元实例化与局部坐标 137 / 平铺、极坐标、对称与重复图案 128 / 线段、Bezier、曲线距离与描边 107 |
 | WfKGRD Nox | 云、烟、雾的多尺度密度场 | 0.70 | 26 / 1 | 云、烟、雾的多尺度密度场 97 / fBM、Ridged 与多频分形信号 90 / 性能预算、压缩表达与 Demoscene 86 |
-| DtdSz7 STELLAR CLOUDS | 云、烟、雾的多尺度密度场 | 0.70 | 304 / 4 | 云、烟、雾的多尺度密度场 102 / 星空、星云、行星与弯曲射线路径 94 / Diffuse、Specular、Rim 与经验补光 69 |
 | ltXczj Plasma Waves | 火焰、等离子与燃烧密度场 | 0.70 | 81 / 1 | 火焰、等离子与燃烧密度场 146 / 扭曲、弯曲、位移与非严格距离场 132 / 线段、Bezier、曲线距离与描边 91 |
 | XdB3Dw The Popular Shader | 闪电、极光、霓虹与发光能量线 | 0.70 | 285 / 1 | 闪电、极光、霓虹与发光能量线 113 / 性能预算、压缩表达与 Demoscene 86 / 扭曲、弯曲、位移与非严格距离场 58 |
 | XsX3RB Volcanic | 运动模糊、重投影与时域屏幕效果 | 0.70 | 258 / 2 | 运动模糊、重投影与时域屏幕效果 176 / 程序地形、LOD 与大尺度景观 165 / 高度场步进、割线与单值表面求根 108 |
 | ttcyRS oklab - optimized color mix | 曝光、Tone Mapping、Gamma 与调色 | 0.70 | 34 / 1 | 曝光、Tone Mapping、Gamma 与调色 90 / 火焰、等离子与燃烧密度场 77 / 字形寻址、位图数据与 Shader 排版 58 |
-| Wt2BR1 Emergence of life | 粒子状态更新、邻域与屏幕贡献 | 0.70 | 310 / 6 | 粒子状态更新、邻域与屏幕贡献 111 / 反向平流、反馈拖尾与自平流场 85 / 流体压力、散度、旋度与固定子步 81 |
 | ltlXzl [SIG15] Fight Club End Scene | Sound Pass、振荡器与程序编曲 | 0.70 | 911 / 2 | Sound Pass、振荡器与程序编曲 167 / 火焰、等离子与燃烧密度场 148 / 音频纹理、频谱分析与音画映射 112 |
 | 4lGSDw Fourier - interpolation | 线段、Bezier、曲线距离与描边 | 0.71 | 85 / 1 | 线段、Bezier、曲线距离与描边 82 / Shaping、阈值、Mask 与图层混合 44 / 预计算缓存、昂贵查询复用与加速层 42 |
 | WslyzX Impossible Ring | 平铺、极坐标、对称与重复图案 | 0.71 | 82 / 1 | 平铺、极坐标、对称与重复图案 53 / 二维 SDF 基元、布尔组合与轮廓 44 / 预计算缓存、昂贵查询复用与加速层 35 |
 | slBXWc Procedural Swords | 程序 Sprite、图标与像素资产生成 | 0.71 | 315 / 5 | 程序 Sprite、图标与像素资产生成 98 / 反应扩散、元胞自动机与邻域迭代 86 / Shaping、阈值、Mask 与图层混合 84 |
-| ldXGW4 Distorted TV | Value、Gradient、Perlin 与 Simplex Noise | 0.71 | 76 / 1 | Value、Gradient、Perlin 与 Simplex Noise 87 / CRT、Glitch、像素化与显示设备模拟 87 / 卷积、模糊、Bloom 与邻域核 67 |
 | 3tX3R4 Hologram Boxes | Value、Gradient、Perlin 与 Simplex Noise | 0.71 | 143 / 1 | Value、Gradient、Perlin 与 Simplex Noise 95 / 曝光、Tone Mapping、Gamma 与调色 80 / SDF 基元与距离函数语义 78 |
 | XsfGWN furball | 球、平面、盒与解析最近命中 | 0.71 | 120 / 1 | 球、平面、盒与解析最近命中 103 / 厚度、背光与次表面散射近似 84 / 密度采样、吸收与前到后体积合成 81 |
 | wsByWV Voxel game Evolution | 规则网格 DDA、体素与单元内求交 | 0.71 | 2240 / 6 | 规则网格 DDA、体素与单元内求交 138 / Shader GUI、编辑器与可视化工具 113 / 状态纹理布局、寻址与紧凑数据结构 105 |
@@ -263,18 +263,18 @@
 | 4l2XWK Bumped Sinusoidal Warp | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.71 | 45 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 110 / Domain Warp、湍流与嵌套噪声 108 / Diffuse、Specular、Rim 与经验补光 86 |
 | ldyGWm Menger Sponge Variation | 差分凹凸、Triplanar 与无 UV 纹理投影 | 0.71 | 117 / 1 | 差分凹凸、Triplanar 与无 UV 纹理投影 98 / 扭曲、弯曲、位移与非严格距离场 52 / Soft Shadow 与方向可见度步进 47 |
 | XtX3R2 Page Curl Effect on Ball | 镜面反射、环境贴图与二次射线 | 0.71 | 262 / 1 | 镜面反射、环境贴图与二次射线 128 / 材质载荷、对象装配与复杂 Map 查询 127 / Soft Shadow 与方向可见度步进 80 |
+| DtdSz7 STELLAR CLOUDS | 云、烟、雾的多尺度密度场 | 0.71 | 304 / 4 | 云、烟、雾的多尺度密度场 108 / 星空、星云、行星与弯曲射线路径 94 / Diffuse、Specular、Rim 与经验补光 64 |
 | tlGfzd Liberation of the True Self | 闪电、极光、霓虹与发光能量线 | 0.71 | 82 / 1 | 闪电、极光、霓虹与发光能量线 132 / IFS、KIFS 与固定轮数仿射折叠 113 / Mandelbox、Mandelbulb 与分形距离估计 72 |
 | MtGcWh Eroded Terrain Noise | 程序地形、LOD 与大尺度景观 | 0.71 | 132 / 2 | 程序地形、LOD 与大尺度景观 104 / fBM、Ridged 与多频分形信号 90 / 波面、海洋、水滴与水面光学 42 |
 | 4lfSzS Awesome star | 星空、星云、行星与弯曲射线路径 | 0.71 | 151 / 1 | 星空、星云、行星与弯曲射线路径 130 / 火焰、等离子与燃烧密度场 113 / 球、平面、盒与解析最近命中 90 |
 | XsfGzH Star Nursery | 星空、星云、行星与弯曲射线路径 | 0.71 | 112 / 1 | 星空、星云、行星与弯曲射线路径 138 / 云、烟、雾的多尺度密度场 120 / 火焰、等离子与燃烧密度场 57 |
 | XlsBDj ♫ Neuron proximitors | 状态纹理布局、寻址与紧凑数据结构 | 0.71 | 77 / 2 | 状态纹理布局、寻址与紧凑数据结构 114 / 粒子状态更新、邻域与屏幕贡献 80 / Hash、伪随机与采样序列 64 |
 | Md3yRB Wythoff explorer | 状态纹理布局、寻址与紧凑数据结构 | 0.71 | 932 / 4 | 状态纹理布局、寻址与紧凑数据结构 105 / 鼠标、键盘与交互状态 73 / Buffer 管线、反馈初始化与状态生命周期 54 |
-| 4dG3R1 2D Cloth | 网格波、布料与约束物理 | 0.71 | 93 / 2 | 网格波、布料与约束物理 102 / Buffer 管线、反馈初始化与状态生命周期 89 / Hash、伪随机与采样序列 38 |
 | 4cjBDc Basic Color Picker | Shader GUI、编辑器与可视化工具 | 0.71 | 95 / 3 | Shader GUI、编辑器与可视化工具 119 / 状态纹理布局、寻址与紧凑数据结构 105 / 预计算缓存、昂贵查询复用与加速层 70 |
 | Xs2fWD [SH17B] Pixel Shader Dungeon | 小游戏、规则系统与状态机 | 0.71 | 2401 / 5 | 小游戏、规则系统与状态机 119 / 状态纹理布局、寻址与紧凑数据结构 105 / Buffer 管线、反馈初始化与状态生命周期 102 |
 | Xllfzl Homeward | Sound Pass、振荡器与程序编曲 | 0.71 | 618 / 5 | Sound Pass、振荡器与程序编曲 118 / 完整 Demo 的模块、镜头与叙事组织 80 / Diffuse、Specular、Rim 与经验补光 68 |
 | ldd3DX Surfer Boy | 显式图层、插画构图与 NPR 合成 | 0.72 | 1027 / 5 | 显式图层、插画构图与 NPR 合成 109 / 材质载荷、对象装配与复杂 Map 查询 108 / Soft Shadow 与方向可见度步进 57 |
-| cl3XRX Enter The Matrix [399 chars] | 字形寻址、位图数据与 Shader 排版 | 0.72 | 19 / 1 | 字形寻址、位图数据与 Shader 排版 132 / 性能预算、压缩表达与 Demoscene 130 / Shaping、阈值、Mask 与图层混合 66 |
+| cl3XRX Enter The Matrix [399 chars] | 字形寻址、位图数据与 Shader 排版 | 0.72 | 19 / 1 | 字形寻址、位图数据与 Shader 排版 132 / 性能预算、压缩表达与 Demoscene 130 / Shaping、阈值、Mask 与图层混合 61 |
 | ctGyWK Origami [318] | Soft Shadow 与方向可见度步进 | 0.72 | 12 / 1 | Soft Shadow 与方向可见度步进 113 / 字形寻址、位图数据与 Shader 排版 74 / 性能预算、压缩表达与 Demoscene 39 |
 | XlfBR7 Tribute to Marc-Antoine Mathieu | 模块化 SDF 场景、材质 ID 与镜头组织 | 0.72 | 171 / 1 | 模块化 SDF 场景、材质 ID 与镜头组织 137 / 距离场重复、格元实例化与局部坐标 131 / 扭曲、弯曲、位移与非严格距离场 93 |
 | 3lyXDm [TWITCH] Mandelbox Sweeper | Mandelbox、Mandelbulb 与分形距离估计 | 0.72 | 91 / 1 | Mandelbox、Mandelbulb 与分形距离估计 111 / 性能预算、压缩表达与 Demoscene 111 / 闪电、极光、霓虹与发光能量线 55 |
@@ -285,7 +285,6 @@
 | XXtBRr Balatro Background Shaders | CRT、Glitch、像素化与显示设备模拟 | 0.72 | 45 / 1 | CRT、Glitch、像素化与显示设备模拟 122 / 扭曲、弯曲、位移与非严格距离场 103 / 平铺、极坐标、对称与重复图案 54 |
 | Mstczn Satin Flow | 反向平流、反馈拖尾与自平流场 | 0.72 | 402 / 6 | 反向平流、反馈拖尾与自平流场 165 / GGX 微表面、PBR 与环境光照 164 / 卷积、模糊、Bloom 与邻域核 137 |
 | 4s23DG 2D Vector Field Flow | Shader GUI、编辑器与可视化工具 | 0.72 | 46 / 1 | Shader GUI、编辑器与可视化工具 80 / Shaping、阈值、Mask 与图层混合 54 / 屏幕导数、像素覆盖率与抗锯齿 39 |
-| tfK3Dy 4D Beats | 音频纹理、频谱分析与音画映射 | 0.72 | 25 / 1 | 音频纹理、频谱分析与音画映射 87 / Sound Pass、振荡器与程序编曲 43 / 线段、Bezier、曲线距离与描边 36 |
 | WsXcWn Non-Euclidean world | 材质载荷、对象装配与复杂 Map 查询 | 0.73 | 1188 / 3 | 材质载荷、对象装配与复杂 Map 查询 123 / 波面、海洋、水滴与水面光学 113 / 扭曲、弯曲、位移与非严格距离场 44 |
 | NlsXDH Exit the Matrix | 镜像、极坐标折叠与万花筒对称 | 0.73 | 94 / 1 | 镜像、极坐标折叠与万花筒对称 148 / IFS、KIFS 与固定轮数仿射折叠 139 / 平铺、极坐标、对称与重复图案 73 |
 | XcXXzS Full Spectrum Cyber | IFS、KIFS 与固定轮数仿射折叠 | 0.73 | 174 / 1 | IFS、KIFS 与固定轮数仿射折叠 142 / 线段、Bezier、曲线距离与描边 137 / 材质载荷、对象装配与复杂 Map 查询 112 |
@@ -297,6 +296,7 @@
 | 4dl3z7 Haunted Forest | 景深、CoC、Bokeh 与镜头采样 | 0.74 | 240 / 1 | 景深、CoC、Bokeh 与镜头采样 149 / fBM、Ridged 与多频分形信号 139 / Shaping、阈值、Mask 与图层混合 87 |
 | XXscRs Polar Grid Raymarch Traversal | 景深、CoC、Bokeh 与镜头采样 | 0.74 | 356 / 3 | 景深、CoC、Bokeh 与镜头采样 149 / 规则网格 DDA、体素与单元内求交 135 / 平铺、极坐标、对称与重复图案 128 |
 | Xtf3Rn Generators | CRT、Glitch、像素化与显示设备模拟 | 0.74 | 243 / 1 | CRT、Glitch、像素化与显示设备模拟 137 / Mandelbox、Mandelbulb 与分形距离估计 126 / 球、平面、盒与解析最近命中 118 |
+| tfK3Dy 4D Beats | 音频纹理、频谱分析与音画映射 | 0.74 | 25 / 1 | 音频纹理、频谱分析与音画映射 87 / 线段、Bezier、曲线距离与描边 36 / Sound Pass、振荡器与程序编曲 36 |
 | mtlBzX Radiance Cascades | MIS、显式光源采样与光谱传输 | 0.74 | 413 / 5 | MIS、显式光源采样与光谱传输 134 / Buffer 管线、反馈初始化与状态生命周期 125 / 状态纹理布局、寻址与紧凑数据结构 114 |
 | 4slyRs Alien corridor | 卷积、模糊、Bloom 与邻域核 | 0.75 | 192 / 5 | 卷积、模糊、Bloom 与邻域核 116 / 扭曲、弯曲、位移与非严格距离场 103 / Diffuse、Specular、Rim 与经验补光 98 |
 | XdSSz1 String theory | 音频纹理、频谱分析与音画映射 | 0.75 | 32 / 1 | 音频纹理、频谱分析与音画映射 149 / 镜像、极坐标折叠与万花筒对称 132 / 扭曲、弯曲、位移与非严格距离场 43 |
@@ -304,7 +304,7 @@
 | 4tc3DX Glorious Line Algorithm | 线段、Bezier、曲线距离与描边 | 0.76 | 80 / 1 | 线段、Bezier、曲线距离与描边 159 / 屏幕导数、像素覆盖率与抗锯齿 158 / Shaping、阈值、Mask 与图层混合 99 |
 | 4sf3zX Tilings | 平铺、极坐标、对称与重复图案 | 0.76 | 101 / 1 | 平铺、极坐标、对称与重复图案 100 / Mandelbox、Mandelbulb 与分形距离估计 66 / 轨道陷阱、迭代统计与分形材质 55 |
 | 3sySRK CineShader Lava | CSG、Smooth Blend 与距离布尔 | 0.76 | 54 / 1 | CSG、Smooth Blend 与距离布尔 117 / 厚度、背光与次表面散射近似 111 / SDF 基元与距离函数语义 78 |
-| 4tdcWS [SH18] Woman | CSG、Smooth Blend 与距离布尔 | 0.76 | 269 / 1 | CSG、Smooth Blend 与距离布尔 117 / 材质载荷、对象装配与复杂 Map 查询 112 / Hash、伪随机与采样序列 64 |
+| 4tdcWS [SH18] Woman | CSG、Smooth Blend 与距离布尔 | 0.76 | 269 / 1 | CSG、Smooth Blend 与距离布尔 117 / 材质载荷、对象装配与复杂 Map 查询 112 / Value、Gradient、Perlin 与 Simplex Noise 88 |
 | wsl3WB Hexagone | 距离场重复、格元实例化与局部坐标 | 0.76 | 106 / 1 | 距离场重复、格元实例化与局部坐标 103 / 音频纹理、频谱分析与音画映射 87 / Truchet、六边形与结构化格网 74 |
 | llGcDm Linear To Hilbert | 轨道陷阱、迭代统计与分形材质 | 0.76 | 80 / 1 | 轨道陷阱、迭代统计与分形材质 86 / Shaping、阈值、Mask 与图层混合 29 / Mandelbox、Mandelbulb 与分形距离估计 29 |
 | cdlyWr Imposter Syndrome | 光学深度、大气散射与行星天空 | 0.76 | 1562 / 1 | 光学深度、大气散射与行星天空 179 / 闪电、极光、霓虹与发光能量线 148 / 波面、海洋、水滴与水面光学 142 |
@@ -314,13 +314,13 @@
 | XsffWj Simplex Truchet Tubing | Truchet、六边形与结构化格网 | 0.77 | 199 / 1 | Truchet、六边形与结构化格网 199 / 差分凹凸、Triplanar 与无 UV 纹理投影 187 / Soft Shadow 与方向可见度步进 130 |
 | lljSDy quadtree 3 | Quadtree、Octree 与层次格网查询 | 0.77 | 18 / 1 | Quadtree、Octree 与层次格网查询 127 / 线段、Bezier、曲线距离与描边 60 / Shader GUI、编辑器与可视化工具 33 |
 | ltdyDl Puffy | CSG、Smooth Blend 与距离布尔 | 0.77 | 335 / 1 | CSG、Smooth Blend 与距离布尔 123 / 材质载荷、对象装配与复杂 Map 查询 112 / 扭曲、弯曲、位移与非严格距离场 81 |
-| 4s3SRN Fractal Flythrough | Sphere Tracing、命中条件与法线估计 | 0.77 | 187 / 1 | Sphere Tracing、命中条件与法线估计 108 / 差分凹凸、Triplanar 与无 UV 纹理投影 98 / Shaping、阈值、Mask 与图层混合 90 |
 | XdyyDV Shuto Highway 83 | 模块化 SDF 场景、材质 ID 与镜头组织 | 0.77 | 1877 / 1 | 模块化 SDF 场景、材质 ID 与镜头组织 161 / 规则网格 DDA、体素与单元内求交 152 / 包围代理、分层查询与混合加速 114 |
 | ltKGzc Rhodium Fractalscape | IFS、KIFS 与固定轮数仿射折叠 | 0.77 | 181 / 2 | IFS、KIFS 与固定轮数仿射折叠 160 / 光学界面、折射、Fresnel 与全反射 151 / 实体玻璃、内部追踪、Beer 吸收与色散 149 |
 | XsfGWj Realistic Eye | 厚度、背光与次表面散射近似 | 0.77 | 321 / 1 | 厚度、背光与次表面散射近似 146 / 光学界面、折射、Fresnel 与全反射 137 / 平铺、极坐标、对称与重复图案 44 |
 | DldXDX Sunrise on saturn | 星空、星云、行星与弯曲射线路径 | 0.77 | 191 / 3 | 星空、星云、行星与弯曲射线路径 158 / 光学界面、折射、Fresnel 与全反射 151 / 曝光、Tone Mapping、Gamma 与调色 138 |
 | 4fsXDj Space Orb | 星空、星云、行星与弯曲射线路径 | 0.77 | 198 / 3 | 星空、星云、行星与弯曲射线路径 151 / fBM、Ridged 与多频分形信号 145 / Shaping、阈值、Mask 与图层混合 110 |
 | lldGDr [SH16C] Doom | 小游戏、规则系统与状态机 | 0.77 | 9052 / 6 | 小游戏、规则系统与状态机 185 / Shader GUI、编辑器与可视化工具 175 / 状态纹理布局、寻址与紧凑数据结构 105 |
+| X3XfRM Radiance Cascades 3D | 固定反弹路径追踪与材质散射 | 0.77 | 395 / 3 | 固定反弹路径追踪与材质散射 125 / 镜面反射、环境贴图与二次射线 100 / Buffer 管线、反馈初始化与状态生命周期 67 |
 | Ndc3zl up in the cloud sea | 显式图层、插画构图与 NPR 合成 | 0.78 | 260 / 2 | 显式图层、插画构图与 NPR 合成 137 / 云、烟、雾的多尺度密度场 126 / Buffer 管线、反馈初始化与状态生命周期 83 |
 | XdtfzX vt220 coding at night edition | 字形寻址、位图数据与 Shader 排版 | 0.78 | 312 / 3 | 字形寻址、位图数据与 Shader 排版 145 / 卷积、模糊、Bloom 与邻域核 135 / CRT、Glitch、像素化与显示设备模拟 131 |
 | llj3zV Gas Giant! | 球、平面、盒与解析最近命中 | 0.78 | 200 / 1 | 球、平面、盒与解析最近命中 171 / 星空、星云、行星与弯曲射线路径 158 / 纹理坐标、过滤、LOD 与重采样 70 |
@@ -333,10 +333,8 @@
 | wXdfzj Kerr Newman Black Hole | 星空、星云、行星与弯曲射线路径 | 0.78 | 1779 / 5 | 星空、星云、行星与弯曲射线路径 151 / 卷积、模糊、Bloom 与邻域核 137 / 随机采样、跨帧累积与历史有效性 118 |
 | ltffzl Heartfelt | 屏幕空间扭曲、折射与法线偏移 | 0.78 | 146 / 1 | 屏幕空间扭曲、折射与法线偏移 170 / 波面、海洋、水滴与水面光学 154 / Hash、伪随机与采样序列 119 |
 | 4dXSzn The cubitree | Buffer 管线、反馈初始化与状态生命周期 | 0.78 | 141 / 2 | Buffer 管线、反馈初始化与状态生命周期 147 / 卷积、模糊、Bloom 与邻域核 137 / 镜像、极坐标折叠与万花筒对称 132 |
-| XddSRX Suture Fluid | 流体压力、散度、旋度与固定子步 | 0.78 | 125 / 2 | 流体压力、散度、旋度与固定子步 189 / 反向平流、反馈拖尾与自平流场 171 / Value、Gradient、Perlin 与 Simplex Noise 39 |
-| 4sKGWw Bloody | 网格波、布料与约束物理 | 0.78 | 167 / 3 | 网格波、布料与约束物理 135 / 高度场步进、割线与单值表面求根 122 / Cubemap、视频、体纹理与外部数据解码 95 |
+| 4sKGWw Bloody | 网格波、布料与约束物理 | 0.78 | 167 / 3 | 网格波、布料与约束物理 135 / 高度场步进、割线与单值表面求根 122 / Cubemap、视频、体纹理与外部数据解码 101 |
 | lsX3DH More spheres | 固定反弹路径追踪与材质散射 | 0.78 | 181 / 1 | 固定反弹路径追踪与材质散射 231 / 球、平面、盒与解析最近命中 212 / 运动模糊、重投影与时域屏幕效果 137 |
-| X3XfRM Radiance Cascades 3D | 固定反弹路径追踪与材质散射 | 0.78 | 395 / 3 | 固定反弹路径追踪与材质散射 125 / 镜面反射、环境贴图与二次射线 94 / Buffer 管线、反馈初始化与状态生命周期 67 |
 | WtfGDX Triangle Grid Contouring | Value、Gradient、Perlin 与 Simplex Noise | 0.79 | 189 / 1 | Value、Gradient、Perlin 与 Simplex Noise 98 / Shaping、阈值、Mask 与图层混合 70 / 预计算缓存、昂贵查询复用与加速层 35 |
 | wlSGWy Raymarching in Raymarching | Sphere Tracing、命中条件与法线估计 | 0.79 | 494 / 1 | Sphere Tracing、命中条件与法线估计 147 / 相机基底、视锥与射线生成 131 / 曝光、Tone Mapping、Gamma 与调色 52 |
 | MscSDB Cellular Tiled Tunnel | 扭曲、弯曲、位移与非严格距离场 | 0.79 | 147 / 1 | 扭曲、弯曲、位移与非严格距离场 155 / Voronoi、Worley 与最近特征点搜索 137 / Truchet、六边形与结构化格网 137 |
@@ -356,5 +354,8 @@
 | Wl2Gz1 mandelbrot orbit trap periods | 轨道陷阱、迭代统计与分形材质 | 0.80 | 79 / 1 | 轨道陷阱、迭代统计与分形材质 190 / 复平面迭代、Mandelbrot 与 Julia 集 188 / 卷积、模糊、Bloom 与邻域核 30 |
 | 4dl3zn Bubbles | 厚度、背光与次表面散射近似 | 0.80 | 20 / 1 | 厚度、背光与次表面散射近似 142 / 二维 SDF 基元、布尔组合与轮廓 95 / Hash、伪随机与采样序列 67 |
 | wljSz1 Subsurface lattice | 厚度、背光与次表面散射近似 | 0.80 | 153 / 1 | 厚度、背光与次表面散射近似 233 / GGX 微表面、PBR 与环境光照 233 / 距离场重复、格元实例化与局部坐标 80 |
+| lllBDM Goo | 厚度、背光与次表面散射近似 | 0.80 | 235 / 3 | 厚度、背光与次表面散射近似 233 / GGX 微表面、PBR 与环境光照 233 / 曝光、Tone Mapping、Gamma 与调色 150 |
+| XtBXDz Atmosphere system test | 光学深度、大气散射与行星天空 | 0.80 | 209 / 1 | 光学深度、大气散射与行星天空 175 / 星空、星云、行星与弯曲射线路径 148 / 厚度、背光与次表面散射近似 31 |
+| XlsGRs jetstream | 闪电、极光、霓虹与发光能量线 | 0.80 | 290 / 1 | 闪电、极光、霓虹与发光能量线 148 / 波面、海洋、水滴与水面光学 140 / 云、烟、雾的多尺度密度场 130 |
 
 完整评分证据与审计队列见 `artifacts/reports/shader-learning-path-audit.json`。

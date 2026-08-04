@@ -1,5 +1,7 @@
 import { execFile } from 'node:child_process';
-import { cp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { lstatSync } from 'node:fs';
+import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { promisify } from 'node:util';
 import { basename, dirname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,8 @@ interface KnowledgeRecord {
   id: string;
   name: string;
   document_path: string;
+  local_folder: string;
+  render_sample?: string | null;
   source_files?: string[];
   pass_types?: Record<string, number>;
   render_available?: boolean;
@@ -31,6 +35,8 @@ interface LearningPathMap {
 }
 
 const execFileAsync = promisify(execFile);
+const require = createRequire(import.meta.url);
+const ffmpegPath = require('ffmpeg-static') as string | null;
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const toolingDir = resolve(scriptDir, '..');
 const repoRoot = resolve(toolingDir, '..');
@@ -73,15 +79,22 @@ async function runFrontendBuild(): Promise<void> {
 }
 
 function frontendSourceFilter(source: string): boolean {
+  if (lstatSync(source).isSymbolicLink()) return false;
   const rel = normalizedPath(relative(resolve(repoRoot, 'frontend'), source));
   if (rel === '') return true;
   const segments = rel.split('/');
   if (segments.includes('node_modules') || segments.includes('dist')) return false;
-  if (segments.includes('.vite')) return false;
+  if (
+    segments.includes('.vite')
+    || segments.includes('.playwright-cli')
+    || segments.includes('playwright-report')
+    || segments.includes('test-results')
+  ) return false;
   return !/\.(?:log|err\.log)$/.test(rel);
 }
 
 function distributionContentFilter(source: string): boolean {
+  if (lstatSync(source).isSymbolicLink()) return false;
   const segments = normalizedPath(relative(repoRoot, source)).split('/');
   return !segments.includes('.vscode') && !segments.includes('.DS_Store');
 }
@@ -90,6 +103,94 @@ async function copyRequired(source: string, destination: string, filter?: (sourc
   await stat(source);
   await mkdir(dirname(destination), { recursive: true });
   await cp(source, destination, { recursive: true, filter, force: true });
+}
+
+async function fileExists(file: string): Promise<boolean> {
+  try {
+    return (await stat(file)).isFile();
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
+    throw error;
+  }
+}
+
+async function runConcurrent<T>(items: T[], concurrency: number, task: (item: T) => Promise<void>): Promise<void> {
+  let cursor = 0;
+  async function worker(): Promise<void> {
+    while (cursor < items.length) {
+      const item = items[cursor];
+      cursor += 1;
+      await task(item);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
+}
+
+async function optimizePreviewImages(records: KnowledgeRecord[]): Promise<number> {
+  if (!ffmpegPath) throw new Error('ffmpeg-static did not provide a binary for this platform.');
+  let optimized = 0;
+
+  await runConcurrent(records, 6, async (record) => {
+    const destination = resolve(packageDir, record.local_folder, 'thumbnail.jpg');
+    let source = destination;
+    if (!(await fileExists(source))) {
+      if (!record.render_sample) return;
+      source = resolve(repoRoot, record.render_sample);
+      if (!isInside(repoRoot, source) || !(await fileExists(source))) return;
+    }
+
+    const temporary = destination + '.optimized.jpg';
+    await mkdir(dirname(destination), { recursive: true });
+    await execFileAsync(ffmpegPath, [
+      '-hide_banner',
+      '-loglevel', 'error',
+      '-y',
+      '-i', source,
+      '-vf', "scale=w='min(640,iw)':h=-2",
+      '-frames:v', '1',
+      '-q:v', '5',
+      '-map_metadata', '-1',
+      temporary,
+    ], { maxBuffer: 2 * 1024 * 1024 });
+    await rm(destination, { force: true });
+    await rename(temporary, destination);
+    optimized += 1;
+  });
+
+  return optimized;
+}
+
+async function rewritePreviewReferences(records: KnowledgeRecord[]): Promise<number> {
+  const previews = new Map<string, string>();
+  for (const record of records) {
+    const thumbnail = resolve(packageDir, record.local_folder, 'thumbnail.jpg');
+    if (await fileExists(thumbnail)) {
+      previews.set(record.id, normalizedPath(record.local_folder + '/thumbnail.jpg'));
+    }
+  }
+
+  const candidates: string[] = [resolve(packageDir, 'README.md')];
+  async function collect(dir: string): Promise<void> {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const file = resolve(dir, entry.name);
+      if (entry.isDirectory()) await collect(file);
+      else if (entry.isFile() && /\.(?:md|json|jsonl)$/.test(entry.name)) candidates.push(file);
+    }
+  }
+  await collect(resolve(packageDir, 'curation'));
+  await collect(resolve(packageDir, 'docs'));
+
+  let rewritten = 0;
+  const renderSamplePattern = /artifacts\/render-samples\/([A-Za-z0-9]+)-[^"'`\s|)]+\.png/g;
+  for (const file of candidates) {
+    const original = await readFile(file, 'utf8');
+    const updated = original.replace(renderSamplePattern, (match, id: string) => previews.get(id) ?? match);
+    if (updated !== original) {
+      await writeFile(file, updated, 'utf8');
+      rewritten += 1;
+    }
+  }
+  return rewritten;
 }
 
 function markdownSection(markdown: string, level: number, heading: string): string {
@@ -199,6 +300,19 @@ async function validatePackage(records: KnowledgeRecord[]): Promise<void> {
   await assertFile(resolve(packageDir, indexRelative));
   await assertFile(resolve(packageDir, 'assets/love-top-1000/index.json'));
 
+  async function rejectLinks(dir: string): Promise<void> {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      const file = resolve(dir, entry.name);
+      if (entry.isSymbolicLink()) {
+        throw new Error('Distribution contains a non-portable filesystem link: ' + normalizedPath(relative(packageDir, file)));
+      }
+      if (entry.isDirectory()) await rejectLinks(file);
+    }
+  }
+  await rejectLinks(packageDir);
+
+  let previewImages = 0;
+
   for (const record of records) {
     await assertFile(resolve(packageDir, record.document_path));
     const distributedReport = await readFile(resolve(packageDir, record.document_path), 'utf8');
@@ -207,11 +321,33 @@ async function validatePackage(records: KnowledgeRecord[]): Promise<void> {
     if (JSON.stringify(topLevelHeadings) !== JSON.stringify(expectedHeadings)) {
       throw new Error('Distributed deep report contains a non-public section: ' + record.document_path);
     }
-    if (/^###\s+(?:学习拆解与改写|二次复查记录|质量审计记录)\s*$/m.test(distributedReport)) {
+    if (/^\+?\s*###\s+(?:学习拆解与改写|二次复查记录|质量审计记录)\s*$/m.test(distributedReport)) {
       throw new Error('Distributed deep report contains internal review text: ' + record.document_path);
     }
     for (const sourceFile of record.source_files ?? []) {
       await assertFile(resolve(packageDir, sourceFile));
+    }
+    if (await fileExists(resolve(packageDir, record.local_folder, 'thumbnail.jpg'))) previewImages += 1;
+  }
+
+  if (previewImages < 990) {
+    throw new Error('Distribution has too few preview thumbnails: ' + previewImages);
+  }
+
+  for (const root of [resolve(packageDir, 'curation'), resolve(packageDir, 'docs')]) {
+    const files: string[] = [];
+    async function collect(dir: string): Promise<void> {
+      for (const entry of await readdir(dir, { withFileTypes: true })) {
+        const file = resolve(dir, entry.name);
+        if (entry.isDirectory()) await collect(file);
+        else if (entry.isFile() && /\.(?:md|json|jsonl)$/.test(entry.name)) files.push(file);
+      }
+    }
+    await collect(root);
+    for (const file of files) {
+      if (/artifacts\/render-samples\/[A-Za-z0-9]+-[^"'`\s|)]+\.png/.test(await readFile(file, 'utf8'))) {
+        throw new Error('Distribution contains a removed render-sample reference: ' + normalizedPath(relative(packageDir, file)));
+      }
     }
   }
 
@@ -230,6 +366,11 @@ async function writeManifest(records: KnowledgeRecord[], pathMap: LearningPathMa
     for (const flag of record.rights_flags ?? []) rights[flag] = (rights[flag] ?? 0) + 1;
   }
 
+  let thumbnailPreviews = 0;
+  for (const record of records) {
+    if (await fileExists(resolve(packageDir, record.local_folder, 'thumbnail.jpg'))) thumbnailPreviews += 1;
+  }
+
   const stats = await listFileStats(packageDir);
   const populatedChapters = new Set(pathMap.records.map((record) => record.primary_chapter));
   const populatedStages = new Set(pathMap.records.map((record) => record.primary_stage));
@@ -245,7 +386,8 @@ async function writeManifest(records: KnowledgeRecord[], pathMap: LearningPathMa
         (sum, record) => sum + Object.values(record.pass_types ?? {}).reduce((passSum, count) => passSum + count, 0),
         0,
       ),
-      render_samples: records.filter((record) => record.render_available).length,
+      render_samples: 0,
+      thumbnail_previews: thumbnailPreviews,
     },
     learning_path: {
       stages: pathMap.stages.length,
@@ -285,11 +427,17 @@ async function writeManifest(records: KnowledgeRecord[], pathMap: LearningPathMa
 
 async function createArchive(): Promise<void> {
   await rm(archivePath, { force: true });
-  const tarCommand = process.platform === 'win32' ? 'tar.exe' : 'tar';
-  await execFileAsync(tarCommand, ['-a', '-c', '-f', basename(archivePath), packageName], {
-    cwd: outputRoot,
-    maxBuffer: 20 * 1024 * 1024,
-  });
+  if (process.platform === 'win32') {
+    await execFileAsync('7z', ['a', '-tzip', '-mx=9', basename(archivePath), packageName], {
+      cwd: outputRoot,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+  } else {
+    await execFileAsync('tar', ['-a', '-c', '-f', basename(archivePath), packageName], {
+      cwd: outputRoot,
+      maxBuffer: 20 * 1024 * 1024,
+    });
+  }
   await assertFile(archivePath);
 }
 
@@ -316,14 +464,34 @@ async function main(): Promise<void> {
     resolve(packageDir, 'preview/index.html'),
   );
   await copyRequired(resolve(repoRoot, 'frontend/dist/assets'), resolve(packageDir, 'assets'));
-  await copyRequired(resolve(repoRoot, 'assets/love-top-1000'), resolve(packageDir, 'assets/love-top-1000'));
-  await copyRequired(resolve(repoRoot, 'artifacts/render-samples'), resolve(packageDir, 'artifacts/render-samples'));
+  await copyRequired(
+    resolve(repoRoot, 'assets/love-top-1000'),
+    resolve(packageDir, 'assets/love-top-1000'),
+    distributionContentFilter,
+  );
+  await copyRequired(
+    resolve(repoRoot, 'artifacts/render-samples/render-report.json'),
+    resolve(packageDir, 'artifacts/render-samples/render-report.json'),
+  );
   await copyRequired(resolve(repoRoot, 'curation/01-深读源文档/说明.md'), resolve(packageDir, 'curation/01-深读源文档/说明.md'));
   await copyRequired(resolve(repoRoot, 'curation/01-深读源文档/公共逻辑'), resolve(packageDir, 'curation/01-深读源文档/公共逻辑'), distributionContentFilter);
   await writeDistributedDeepReports(records);
   await copyRequired(resolve(repoRoot, 'curation/02-知识系统'), resolve(packageDir, 'curation/02-知识系统'), distributionContentFilter);
   await copyRequired(resolve(repoRoot, 'docs'), resolve(packageDir, 'docs'), distributionContentFilter);
   await copyRequired(resolve(repoRoot, 'frontend'), resolve(packageDir, 'frontend'), frontendSourceFilter);
+  const rendererSource = resolve(repoRoot, 'frontend/vendor/shadertoy-package');
+  const rendererDestination = resolve(packageDir, 'frontend/vendor/shadertoy-package');
+  for (const file of ['package.json', 'README.md', 'LICENSE']) {
+    await copyRequired(resolve(rendererSource, file), resolve(rendererDestination, file));
+  }
+  await copyRequired(resolve(rendererSource, 'dist'), resolve(rendererDestination, 'dist'), distributionContentFilter);
+
+  const optimizedPreviews = await optimizePreviewImages(records);
+  const rewrittenPreviewFiles = await rewritePreviewReferences(records);
+  process.stdout.write(
+    '[distribution] optimized_previews=' + optimizedPreviews
+    + ' rewritten_preview_files=' + rewrittenPreviewFiles + '\n',
+  );
 
   await validatePackage(records);
   await writeManifest(records, pathMap);

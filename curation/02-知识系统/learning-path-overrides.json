@@ -65,6 +65,7 @@
     { "id": "W3fBR7", "primary_chapter": "sdf-rendering.sdf-material-payload-assembly", "reason": "复杂 map 查询、对象身份和材质载荷组织是主线，软阴影只是共用照明项" },
     { "id": "DlBcz1", "primary_chapter": "advanced-production.performance-codegolf", "reason": "156 字符条目的教学价值是把 raymarch 骨架压进变量复用和表达式折叠，不是霓虹表现" },
     { "id": "4ljXWh", "primary_chapter": "volume-natural.water-wave-surfaces", "reason": "海床高度场、程序焦散、水下光束、颗粒和指数雾共同构成水下视觉链" },
-    { "id": "3dl3RH", "primary_chapter": "interaction-media.shader-ui-tools", "reason": "GRIS Pause Menu 的主体是菜单布局、选中态和界面反馈，输入只是控件驱动" }
+    { "id": "3dl3RH", "primary_chapter": "interaction-media.shader-ui-tools", "reason": "GRIS Pause Menu 的主体是菜单布局、选中态和界面反馈，输入只是控件驱动" },
+    { "id": "4ljGRd", "primary_chapter": "ray-geometry.camera-rays", "reason": "Annotated Ray Tracing 从像素建立世界空间射线，并以解析球面、平面、阴影与反射链讲清相机射线的完整消费路径" }
   ]
 }

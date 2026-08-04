@@ -71,7 +71,7 @@ AI 应先阅读 [SKILL.md](SKILL.md)，并按以下优先级取证：
 | `preview/` | 已构建的本地查看器入口 |
 | `frontend/` | 查看器源码，可继续开发 |
 | `assets/love-top-1000/` | 1000 个案例的 GLSL、元数据与媒体 |
-| `artifacts/render-samples/` | 本地渲染图和缩略图 |
+| `assets/love-top-1000/*/thumbnail.jpg` | 统一压缩的案例预览图；索引中的本地渲染图引用也指向这里 |
 | `curation/01-深读源文档/逐篇分析/` | 1000 篇面向学习者的精简深读，只保留中文分析实际展示的内容 |
 | `curation/01-深读源文档/公共逻辑/` | 跨案例公共算法 |
 | `curation/02-知识系统/深度教学手册/` | 按技术路线组织的章节教材 |

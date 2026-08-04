@@ -1,18 +1,16 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-07-15T11:07:41.323Z",
+  "generated_at": "2026-07-16T11:57:45.575Z",
   "total": 1000,
   "taxonomy_chapters": 87,
-  "used_chapters": 86,
-  "unused_chapters": [
-    "ray-geometry.camera-rays"
-  ],
+  "used_chapters": 87,
+  "unused_chapters": [],
   "source_files_read": 1812,
   "with_public_logic_refs": 863,
-  "manual_path_overrides": 64,
-  "low_confidence_count": 167,
-  "close_candidate_count": 221,
-  "missing_source_evidence_count": 673,
+  "manual_path_overrides": 65,
+  "low_confidence_count": 166,
+  "close_candidate_count": 219,
+  "missing_source_evidence_count": 675,
   "sparse_chapters": [
     {
       "id": "folding-fractals.symmetry-kaleidoscope",
@@ -84,6 +82,10 @@
     },
     {
       "id": "pixel-foundations.procedural-sprites-icons",
+      "count": 1
+    },
+    {
+      "id": "ray-geometry.camera-rays",
       "count": 1
     },
     {
@@ -202,20 +204,16 @@
       "count": 16
     },
     {
-      "id": "procedural-signals.lattice-noise",
-      "count": 16
+      "id": "lighting-materials.normal-bump-projection",
+      "count": 15
     },
     {
-      "id": "lighting-materials.normal-bump-projection",
+      "id": "procedural-signals.lattice-noise",
       "count": 15
     },
     {
       "id": "sdf-rendering.sphere-tracing-normals",
       "count": 15
-    },
-    {
-      "id": "lighting-materials.reflection-environment",
-      "count": 14
     },
     {
       "id": "sdf-rendering.sdf-csg-materials",
@@ -227,6 +225,10 @@
     },
     {
       "id": "folding-fractals.ifs-kifs",
+      "count": 13
+    },
+    {
+      "id": "lighting-materials.reflection-environment",
       "count": 13
     },
     {
@@ -278,6 +280,10 @@
       "count": 10
     },
     {
+      "id": "screen-processing.crt-glitch-pixel",
+      "count": 10
+    },
+    {
       "id": "screen-processing.texture-sampling-filtering",
       "count": 10
     },
@@ -291,10 +297,6 @@
     },
     {
       "id": "lighting-materials.solid-dielectric-glass",
-      "count": 9
-    },
-    {
-      "id": "screen-processing.crt-glitch-pixel",
       "count": 9
     },
     {
@@ -434,6 +436,10 @@
       "count": 1
     },
     {
+      "id": "ray-geometry.camera-rays",
+      "count": 1
+    },
+    {
       "id": "screen-processing.gaussian-splats-point-rendering",
       "count": 1
     },
@@ -453,7 +459,7 @@
     },
     {
       "id": "procedural-signals",
-      "count": 125
+      "count": 124
     },
     {
       "id": "pixel-foundations",
@@ -465,7 +471,7 @@
     },
     {
       "id": "lighting-materials",
-      "count": 104
+      "count": 103
     },
     {
       "id": "interaction-media",
@@ -473,7 +479,7 @@
     },
     {
       "id": "screen-processing",
-      "count": 83
+      "count": 84
     },
     {
       "id": "state-simulation",
@@ -485,7 +491,7 @@
     },
     {
       "id": "ray-geometry",
-      "count": 50
+      "count": 51
     },
     {
       "id": "folding-fractals",
@@ -602,6 +608,35 @@
           "id": "state-simulation.multipass-feedback",
           "title": "Buffer 管线、反馈初始化与状态生命周期",
           "score": 84
+        }
+      ]
+    },
+    {
+      "id": "W3V3zR",
+      "name": "Snub Polygon Raymarch Traversal",
+      "chapter": "sdf-rendering.sdf-repetition-instancing",
+      "chapter_title": "距离场重复、格元实例化与局部坐标",
+      "confidence": 0.54,
+      "source_lines": 411,
+      "pass_count": 2,
+      "public_logic_refs": [
+        "单元边界约束的距离场步进"
+      ],
+      "candidates": [
+        {
+          "id": "sdf-rendering.sdf-repetition-instancing",
+          "title": "距离场重复、格元实例化与局部坐标",
+          "score": 63
+        },
+        {
+          "id": "sdf-rendering.sdf-deformation-displacement",
+          "title": "扭曲、弯曲、位移与非严格距离场",
+          "score": 59
+        },
+        {
+          "id": "ray-geometry.voxel-dda",
+          "title": "规则网格 DDA、体素与单元内求交",
+          "score": 52
         }
       ]
     },
@@ -743,35 +778,6 @@
           "id": "pixel-foundations.typography-glyphs",
           "title": "字形寻址、位图数据与 Shader 排版",
           "score": 58
-        }
-      ]
-    },
-    {
-      "id": "W3V3zR",
-      "name": "Snub Polygon Raymarch Traversal",
-      "chapter": "sdf-rendering.sdf-repetition-instancing",
-      "chapter_title": "距离场重复、格元实例化与局部坐标",
-      "confidence": 0.56,
-      "source_lines": 411,
-      "pass_count": 2,
-      "public_logic_refs": [
-        "单元边界约束的距离场步进"
-      ],
-      "candidates": [
-        {
-          "id": "sdf-rendering.sdf-repetition-instancing",
-          "title": "距离场重复、格元实例化与局部坐标",
-          "score": 63
-        },
-        {
-          "id": "sdf-rendering.sdf-deformation-displacement",
-          "title": "扭曲、弯曲、位移与非严格距离场",
-          "score": 53
-        },
-        {
-          "id": "ray-geometry.voxel-dda",
-          "title": "规则网格 DDA、体素与单元内求交",
-          "score": 52
         }
       ]
     },
@@ -952,36 +958,6 @@
       ]
     },
     {
-      "id": "wdVGD3",
-      "name": "Abandoned Construction",
-      "chapter": "sdf-rendering.sdf-deformation-displacement",
-      "chapter_title": "扭曲、弯曲、位移与非严格距离场",
-      "confidence": 0.6,
-      "source_lines": 319,
-      "pass_count": 1,
-      "public_logic_refs": [
-        "SDF光线步进与几何缓冲",
-        "多频信号叠加"
-      ],
-      "candidates": [
-        {
-          "id": "sdf-rendering.sdf-deformation-displacement",
-          "title": "扭曲、弯曲、位移与非严格距离场",
-          "score": 81
-        },
-        {
-          "id": "volume-natural.cloud-smoke-fog",
-          "title": "云、烟、雾的多尺度密度场",
-          "score": 80
-        },
-        {
-          "id": "advanced-production.mis-spectral-transport",
-          "title": "MIS、显式光源采样与光谱传输",
-          "score": 76
-        }
-      ]
-    },
-    {
       "id": "tt2XzG",
       "name": "Sphere Gears",
       "chapter": "sdf-rendering.hybrid-acceleration",
@@ -1009,36 +985,6 @@
           "id": "pixel-foundations.tiling-polar-symmetry",
           "title": "平铺、极坐标、对称与重复图案",
           "score": 91
-        }
-      ]
-    },
-    {
-      "id": "ld3GWS",
-      "name": "Magic Particles Multi-Pass",
-      "chapter": "state-simulation.particle-state",
-      "chapter_title": "粒子状态更新、邻域与屏幕贡献",
-      "confidence": 0.6,
-      "source_lines": 173,
-      "pass_count": 2,
-      "public_logic_refs": [
-        "反馈状态生命周期",
-        "屏幕空间粒子贡献与历史拖尾合成"
-      ],
-      "candidates": [
-        {
-          "id": "state-simulation.particle-state",
-          "title": "粒子状态更新、邻域与屏幕贡献",
-          "score": 99
-        },
-        {
-          "id": "screen-processing.motion-blur-reprojection",
-          "title": "运动模糊、重投影与时域屏幕效果",
-          "score": 83
-        },
-        {
-          "id": "state-simulation.advection-trails",
-          "title": "反向平流、反馈拖尾与自平流场",
-          "score": 74
         }
       ]
     },
@@ -1129,6 +1075,36 @@
           "id": "sdf-rendering.sphere-tracing-normals",
           "title": "Sphere Tracing、命中条件与法线估计",
           "score": 50
+        }
+      ]
+    },
+    {
+      "id": "wdVGD3",
+      "name": "Abandoned Construction",
+      "chapter": "sdf-rendering.sdf-deformation-displacement",
+      "chapter_title": "扭曲、弯曲、位移与非严格距离场",
+      "confidence": 0.61,
+      "source_lines": 319,
+      "pass_count": 1,
+      "public_logic_refs": [
+        "SDF光线步进与几何缓冲",
+        "多频信号叠加"
+      ],
+      "candidates": [
+        {
+          "id": "sdf-rendering.sdf-deformation-displacement",
+          "title": "扭曲、弯曲、位移与非严格距离场",
+          "score": 81
+        },
+        {
+          "id": "advanced-production.mis-spectral-transport",
+          "title": "MIS、显式光源采样与光谱传输",
+          "score": 76
+        },
+        {
+          "id": "volume-natural.cloud-smoke-fog",
+          "title": "云、烟、雾的多尺度密度场",
+          "score": 74
         }
       ]
     },
@@ -1255,6 +1231,36 @@
       ]
     },
     {
+      "id": "ld3GWS",
+      "name": "Magic Particles Multi-Pass",
+      "chapter": "state-simulation.particle-state",
+      "chapter_title": "粒子状态更新、邻域与屏幕贡献",
+      "confidence": 0.61,
+      "source_lines": 173,
+      "pass_count": 2,
+      "public_logic_refs": [
+        "反馈状态生命周期",
+        "屏幕空间粒子贡献与历史拖尾合成"
+      ],
+      "candidates": [
+        {
+          "id": "state-simulation.particle-state",
+          "title": "粒子状态更新、邻域与屏幕贡献",
+          "score": 99
+        },
+        {
+          "id": "screen-processing.motion-blur-reprojection",
+          "title": "运动模糊、重投影与时域屏幕效果",
+          "score": 77
+        },
+        {
+          "id": "state-simulation.advection-trails",
+          "title": "反向平流、反馈拖尾与自平流场",
+          "score": 74
+        }
+      ]
+    },
+    {
       "id": "XdSGDc",
       "name": "Rainy London",
       "chapter": "interaction-media.audio-analysis-visualization",
@@ -1341,7 +1347,7 @@
         {
           "id": "interaction-media.audio-analysis-visualization",
           "title": "音频纹理、频谱分析与音画映射",
-          "score": 94
+          "score": 87
         }
       ]
     },
@@ -1454,7 +1460,7 @@
         {
           "id": "interaction-media.external-media-data",
           "title": "Cubemap、视频、体纹理与外部数据解码",
-          "score": 40
+          "score": 46
         }
       ]
     },
@@ -1517,6 +1523,33 @@
           "id": "sdf-rendering.modular-sdf-scenes",
           "title": "模块化 SDF 场景、材质 ID 与镜头组织",
           "score": 100
+        }
+      ]
+    },
+    {
+      "id": "ldXGW4",
+      "name": "Distorted TV",
+      "chapter": "screen-processing.crt-glitch-pixel",
+      "chapter_title": "CRT、Glitch、像素化与显示设备模拟",
+      "confidence": 0.62,
+      "source_lines": 76,
+      "pass_count": 1,
+      "public_logic_refs": [],
+      "candidates": [
+        {
+          "id": "screen-processing.crt-glitch-pixel",
+          "title": "CRT、Glitch、像素化与显示设备模拟",
+          "score": 87
+        },
+        {
+          "id": "procedural-signals.lattice-noise",
+          "title": "Value、Gradient、Perlin 与 Simplex Noise",
+          "score": 81
+        },
+        {
+          "id": "screen-processing.blur-bloom-convolution",
+          "title": "卷积、模糊、Bloom 与邻域核",
+          "score": 67
         }
       ]
     },
@@ -1952,9 +1985,9 @@
           "score": 111
         },
         {
-          "id": "sdf-rendering.sdf-deformation-displacement",
-          "title": "扭曲、弯曲、位移与非严格距离场",
-          "score": 80
+          "id": "pixel-foundations.typography-glyphs",
+          "title": "字形寻址、位图数据与 Shader 排版",
+          "score": 74
         }
       ]
     },
@@ -2009,36 +2042,6 @@
           "id": "advanced-production.precompute-caching",
           "title": "预计算缓存、昂贵查询复用与加速层",
           "score": 35
-        }
-      ]
-    },
-    {
-      "id": "MlscDj",
-      "name": "Neon World",
-      "chapter": "state-simulation.multipass-feedback",
-      "chapter_title": "Buffer 管线、反馈初始化与状态生命周期",
-      "confidence": 0.64,
-      "source_lines": 256,
-      "pass_count": 3,
-      "public_logic_refs": [
-        "SDF光线步进与几何缓冲",
-        "反馈状态生命周期"
-      ],
-      "candidates": [
-        {
-          "id": "state-simulation.multipass-feedback",
-          "title": "Buffer 管线、反馈初始化与状态生命周期",
-          "score": 102
-        },
-        {
-          "id": "volume-natural.lightning-aurora-neon-fields",
-          "title": "闪电、极光、霓虹与发光能量线",
-          "score": 83
-        },
-        {
-          "id": "sdf-rendering.sdf-primitives",
-          "title": "SDF 基元与距离函数语义",
-          "score": 78
         }
       ]
     },
@@ -2550,35 +2553,6 @@
       ]
     },
     {
-      "id": "ltB3DG",
-      "name": "Ethereal",
-      "chapter": "volume-natural.celestial-relativistic",
-      "chapter_title": "星空、星云、行星与弯曲射线路径",
-      "confidence": 0.65,
-      "source_lines": 35,
-      "pass_count": 1,
-      "public_logic_refs": [
-        "固定深度层程序场累积"
-      ],
-      "candidates": [
-        {
-          "id": "volume-natural.celestial-relativistic",
-          "title": "星空、星云、行星与弯曲射线路径",
-          "score": 88
-        },
-        {
-          "id": "advanced-production.performance-codegolf",
-          "title": "性能预算、压缩表达与 Demoscene",
-          "score": 86
-        },
-        {
-          "id": "screen-processing.tone-mapping-color-grade",
-          "title": "曝光、Tone Mapping、Gamma 与调色",
-          "score": 56
-        }
-      ]
-    },
-    {
       "id": "Xlf3Rj",
       "name": "Creepy Mountains",
       "chapter": "screen-processing.texture-sampling-filtering",
@@ -2629,6 +2603,35 @@
           "id": "state-simulation.multipass-feedback",
           "title": "Buffer 管线、反馈初始化与状态生命周期",
           "score": 54
+        }
+      ]
+    },
+    {
+      "id": "XdBSzd",
+      "name": "Tissue",
+      "chapter": "screen-processing.motion-blur-reprojection",
+      "chapter_title": "运动模糊、重投影与时域屏幕效果",
+      "confidence": 0.65,
+      "source_lines": 40,
+      "pass_count": 1,
+      "public_logic_refs": [
+        "程序场的帧内时间超采样"
+      ],
+      "candidates": [
+        {
+          "id": "screen-processing.motion-blur-reprojection",
+          "title": "运动模糊、重投影与时域屏幕效果",
+          "score": 90
+        },
+        {
+          "id": "pixel-foundations.sdf-primitives-2d",
+          "title": "二维 SDF 基元、布尔组合与轮廓",
+          "score": 72
+        },
+        {
+          "id": "screen-processing.texture-sampling-filtering",
+          "title": "纹理坐标、过滤、LOD 与重采样",
+          "score": 56
         }
       ]
     },
@@ -2986,6 +2989,35 @@
       ]
     },
     {
+      "id": "ltB3DG",
+      "name": "Ethereal",
+      "chapter": "volume-natural.celestial-relativistic",
+      "chapter_title": "星空、星云、行星与弯曲射线路径",
+      "confidence": 0.66,
+      "source_lines": 35,
+      "pass_count": 1,
+      "public_logic_refs": [
+        "固定深度层程序场累积"
+      ],
+      "candidates": [
+        {
+          "id": "volume-natural.celestial-relativistic",
+          "title": "星空、星云、行星与弯曲射线路径",
+          "score": 94
+        },
+        {
+          "id": "advanced-production.performance-codegolf",
+          "title": "性能预算、压缩表达与 Demoscene",
+          "score": 86
+        },
+        {
+          "id": "screen-processing.tone-mapping-color-grade",
+          "title": "曝光、Tone Mapping、Gamma 与调色",
+          "score": 56
+        }
+      ]
+    },
+    {
       "id": "4tXcRl",
       "name": "Simple Greeble - Split4",
       "chapter": "volume-natural.celestial-relativistic",
@@ -3074,31 +3106,32 @@
       ]
     },
     {
-      "id": "XdBSzd",
-      "name": "Tissue",
-      "chapter": "screen-processing.motion-blur-reprojection",
-      "chapter_title": "运动模糊、重投影与时域屏幕效果",
+      "id": "MlscDj",
+      "name": "Neon World",
+      "chapter": "state-simulation.multipass-feedback",
+      "chapter_title": "Buffer 管线、反馈初始化与状态生命周期",
       "confidence": 0.66,
-      "source_lines": 40,
-      "pass_count": 1,
+      "source_lines": 256,
+      "pass_count": 3,
       "public_logic_refs": [
-        "程序场的帧内时间超采样"
+        "SDF光线步进与几何缓冲",
+        "反馈状态生命周期"
       ],
       "candidates": [
         {
-          "id": "screen-processing.motion-blur-reprojection",
-          "title": "运动模糊、重投影与时域屏幕效果",
-          "score": 90
+          "id": "state-simulation.multipass-feedback",
+          "title": "Buffer 管线、反馈初始化与状态生命周期",
+          "score": 102
         },
         {
-          "id": "pixel-foundations.sdf-primitives-2d",
-          "title": "二维 SDF 基元、布尔组合与轮廓",
-          "score": 67
+          "id": "sdf-rendering.sdf-primitives",
+          "title": "SDF 基元与距离函数语义",
+          "score": 78
         },
         {
-          "id": "screen-processing.texture-sampling-filtering",
-          "title": "纹理坐标、过滤、LOD 与重采样",
-          "score": 56
+          "id": "volume-natural.lightning-aurora-neon-fields",
+          "title": "闪电、极光、霓虹与发光能量线",
+          "score": 77
         }
       ]
     },
@@ -3130,6 +3163,35 @@
           "id": "state-simulation.multipass-feedback",
           "title": "Buffer 管线、反馈初始化与状态生命周期",
           "score": 73
+        }
+      ]
+    },
+    {
+      "id": "l3cfW4",
+      "name": "Starship [320]",
+      "chapter": "procedural-signals.stateless-particle-fields",
+      "chapter_title": "无状态粒子场、视差层与程序星点",
+      "confidence": 0.67,
+      "source_lines": 14,
+      "pass_count": 1,
+      "public_logic_refs": [
+        "余弦调色板"
+      ],
+      "candidates": [
+        {
+          "id": "procedural-signals.stateless-particle-fields",
+          "title": "无状态粒子场、视差层与程序星点",
+          "score": 86
+        },
+        {
+          "id": "volume-natural.fire-plasma-combustion",
+          "title": "火焰、等离子与燃烧密度场",
+          "score": 77
+        },
+        {
+          "id": "pixel-foundations.typography-glyphs",
+          "title": "字形寻址、位图数据与 Shader 排版",
+          "score": 74
         }
       ]
     },
@@ -3605,35 +3667,6 @@
       ]
     },
     {
-      "id": "l3cfW4",
-      "name": "Starship [320]",
-      "chapter": "procedural-signals.stateless-particle-fields",
-      "chapter_title": "无状态粒子场、视差层与程序星点",
-      "confidence": 0.68,
-      "source_lines": 14,
-      "pass_count": 1,
-      "public_logic_refs": [
-        "余弦调色板"
-      ],
-      "candidates": [
-        {
-          "id": "procedural-signals.stateless-particle-fields",
-          "title": "无状态粒子场、视差层与程序星点",
-          "score": 93
-        },
-        {
-          "id": "volume-natural.fire-plasma-combustion",
-          "title": "火焰、等离子与燃烧密度场",
-          "score": 77
-        },
-        {
-          "id": "pixel-foundations.typography-glyphs",
-          "title": "字形寻址、位图数据与 Shader 排版",
-          "score": 74
-        }
-      ]
-    },
-    {
       "id": "wdXSWn",
       "name": "Crypt Roots",
       "chapter": "sdf-rendering.sdf-csg-materials",
@@ -3907,6 +3940,37 @@
           "id": "screen-processing.tone-mapping-color-grade",
           "title": "曝光、Tone Mapping、Gamma 与调色",
           "score": 46
+        }
+      ]
+    },
+    {
+      "id": "Wt2BR1",
+      "name": "Emergence of life",
+      "chapter": "state-simulation.particle-state",
+      "chapter_title": "粒子状态更新、邻域与屏幕贡献",
+      "confidence": 0.68,
+      "source_lines": 310,
+      "pass_count": 6,
+      "public_logic_refs": [
+        "反馈状态生命周期",
+        "反馈场反向回采样与平流",
+        "像素粒子的邻域汇聚再积分"
+      ],
+      "candidates": [
+        {
+          "id": "state-simulation.particle-state",
+          "title": "粒子状态更新、邻域与屏幕贡献",
+          "score": 111
+        },
+        {
+          "id": "state-simulation.advection-trails",
+          "title": "反向平流、反馈拖尾与自平流场",
+          "score": 91
+        },
+        {
+          "id": "state-simulation.fluid-pressure-vorticity",
+          "title": "流体压力、散度、旋度与固定子步",
+          "score": 81
         }
       ]
     },
@@ -4440,36 +4504,6 @@
       ]
     },
     {
-      "id": "DtdSz7",
-      "name": "STELLAR CLOUDS",
-      "chapter": "volume-natural.cloud-smoke-fog",
-      "chapter_title": "云、烟、雾的多尺度密度场",
-      "confidence": 0.7,
-      "source_lines": 304,
-      "pass_count": 4,
-      "public_logic_refs": [
-        "多频信号叠加",
-        "固定步长前到后体积Alpha合成"
-      ],
-      "candidates": [
-        {
-          "id": "volume-natural.cloud-smoke-fog",
-          "title": "云、烟、雾的多尺度密度场",
-          "score": 102
-        },
-        {
-          "id": "volume-natural.celestial-relativistic",
-          "title": "星空、星云、行星与弯曲射线路径",
-          "score": 94
-        },
-        {
-          "id": "lighting-materials.empirical-lighting",
-          "title": "Diffuse、Specular、Rim 与经验补光",
-          "score": 69
-        }
-      ]
-    },
-    {
       "id": "ltXczj",
       "name": "Plasma Waves",
       "chapter": "volume-natural.fire-plasma-combustion",
@@ -4582,37 +4616,6 @@
           "id": "pixel-foundations.typography-glyphs",
           "title": "字形寻址、位图数据与 Shader 排版",
           "score": 58
-        }
-      ]
-    },
-    {
-      "id": "Wt2BR1",
-      "name": "Emergence of life",
-      "chapter": "state-simulation.particle-state",
-      "chapter_title": "粒子状态更新、邻域与屏幕贡献",
-      "confidence": 0.7,
-      "source_lines": 310,
-      "pass_count": 6,
-      "public_logic_refs": [
-        "反馈状态生命周期",
-        "反馈场反向回采样与平流",
-        "像素粒子的邻域汇聚再积分"
-      ],
-      "candidates": [
-        {
-          "id": "state-simulation.particle-state",
-          "title": "粒子状态更新、邻域与屏幕贡献",
-          "score": 111
-        },
-        {
-          "id": "state-simulation.advection-trails",
-          "title": "反向平流、反馈拖尾与自平流场",
-          "score": 85
-        },
-        {
-          "id": "state-simulation.fluid-pressure-vorticity",
-          "title": "流体压力、散度、旋度与固定子步",
-          "score": 81
         }
       ]
     },
@@ -4730,33 +4733,6 @@
           "id": "pixel-foundations.shaping-masks-blending",
           "title": "Shaping、阈值、Mask 与图层混合",
           "score": 84
-        }
-      ]
-    },
-    {
-      "id": "ldXGW4",
-      "name": "Distorted TV",
-      "chapter": "procedural-signals.lattice-noise",
-      "chapter_title": "Value、Gradient、Perlin 与 Simplex Noise",
-      "confidence": 0.71,
-      "source_lines": 76,
-      "pass_count": 1,
-      "public_logic_refs": [],
-      "candidates": [
-        {
-          "id": "procedural-signals.lattice-noise",
-          "title": "Value、Gradient、Perlin 与 Simplex Noise",
-          "score": 87
-        },
-        {
-          "id": "screen-processing.crt-glitch-pixel",
-          "title": "CRT、Glitch、像素化与显示设备模拟",
-          "score": 87
-        },
-        {
-          "id": "screen-processing.blur-bloom-convolution",
-          "title": "卷积、模糊、Bloom 与邻域核",
-          "score": 67
         }
       ]
     },
@@ -5152,6 +5128,36 @@
       ]
     },
     {
+      "id": "DtdSz7",
+      "name": "STELLAR CLOUDS",
+      "chapter": "volume-natural.cloud-smoke-fog",
+      "chapter_title": "云、烟、雾的多尺度密度场",
+      "confidence": 0.71,
+      "source_lines": 304,
+      "pass_count": 4,
+      "public_logic_refs": [
+        "多频信号叠加",
+        "固定步长前到后体积Alpha合成"
+      ],
+      "candidates": [
+        {
+          "id": "volume-natural.cloud-smoke-fog",
+          "title": "云、烟、雾的多尺度密度场",
+          "score": 108
+        },
+        {
+          "id": "volume-natural.celestial-relativistic",
+          "title": "星空、星云、行星与弯曲射线路径",
+          "score": 94
+        },
+        {
+          "id": "lighting-materials.empirical-lighting",
+          "title": "Diffuse、Specular、Rim 与经验补光",
+          "score": 64
+        }
+      ]
+    },
+    {
       "id": "tlGfzd",
       "name": "Liberation of the True Self",
       "chapter": "volume-natural.lightning-aurora-neon-fields",
@@ -5329,35 +5335,6 @@
       ]
     },
     {
-      "id": "4dG3R1",
-      "name": "2D Cloth",
-      "chapter": "state-simulation.grid-physics-waves-cloth",
-      "chapter_title": "网格波、布料与约束物理",
-      "confidence": 0.71,
-      "source_lines": 93,
-      "pass_count": 2,
-      "public_logic_refs": [
-        "反馈状态生命周期"
-      ],
-      "candidates": [
-        {
-          "id": "state-simulation.grid-physics-waves-cloth",
-          "title": "网格波、布料与约束物理",
-          "score": 102
-        },
-        {
-          "id": "state-simulation.multipass-feedback",
-          "title": "Buffer 管线、反馈初始化与状态生命周期",
-          "score": 89
-        },
-        {
-          "id": "procedural-signals.hash-random",
-          "title": "Hash、伪随机与采样序列",
-          "score": 38
-        }
-      ]
-    },
-    {
       "id": "4cjBDc",
       "name": "Basic Color Picker",
       "chapter": "interaction-media.shader-ui-tools",
@@ -5501,7 +5478,7 @@
         {
           "id": "pixel-foundations.shaping-masks-blending",
           "title": "Shaping、阈值、Mask 与图层混合",
-          "score": 66
+          "score": 61
         }
       ]
     },
@@ -5791,33 +5768,6 @@
           "id": "pixel-foundations.derivatives-antialiasing",
           "title": "屏幕导数、像素覆盖率与抗锯齿",
           "score": 39
-        }
-      ]
-    },
-    {
-      "id": "tfK3Dy",
-      "name": "4D Beats",
-      "chapter": "interaction-media.audio-analysis-visualization",
-      "chapter_title": "音频纹理、频谱分析与音画映射",
-      "confidence": 0.72,
-      "source_lines": 25,
-      "pass_count": 1,
-      "public_logic_refs": [],
-      "candidates": [
-        {
-          "id": "interaction-media.audio-analysis-visualization",
-          "title": "音频纹理、频谱分析与音画映射",
-          "score": 87
-        },
-        {
-          "id": "interaction-media.procedural-audio",
-          "title": "Sound Pass、振荡器与程序编曲",
-          "score": 43
-        },
-        {
-          "id": "pixel-foundations.curves-strokes-2d",
-          "title": "线段、Bezier、曲线距离与描边",
-          "score": 36
         }
       ]
     },
@@ -6152,6 +6102,33 @@
       ]
     },
     {
+      "id": "tfK3Dy",
+      "name": "4D Beats",
+      "chapter": "interaction-media.audio-analysis-visualization",
+      "chapter_title": "音频纹理、频谱分析与音画映射",
+      "confidence": 0.74,
+      "source_lines": 25,
+      "pass_count": 1,
+      "public_logic_refs": [],
+      "candidates": [
+        {
+          "id": "interaction-media.audio-analysis-visualization",
+          "title": "音频纹理、频谱分析与音画映射",
+          "score": 87
+        },
+        {
+          "id": "pixel-foundations.curves-strokes-2d",
+          "title": "线段、Bezier、曲线距离与描边",
+          "score": 36
+        },
+        {
+          "id": "interaction-media.procedural-audio",
+          "title": "Sound Pass、振荡器与程序编曲",
+          "score": 36
+        }
+      ]
+    },
+    {
       "id": "mtlBzX",
       "name": "Radiance Cascades",
       "chapter": "advanced-production.mis-spectral-transport",
@@ -6361,7 +6338,8 @@
       "pass_count": 1,
       "public_logic_refs": [
         "SDF光线步进与几何缓冲",
-        "距离场几何与材质载荷同步合并"
+        "距离场几何与材质载荷同步合并",
+        "格点噪声平滑重建"
       ],
       "candidates": [
         {
@@ -6375,9 +6353,9 @@
           "score": 112
         },
         {
-          "id": "procedural-signals.hash-random",
-          "title": "Hash、伪随机与采样序列",
-          "score": 64
+          "id": "procedural-signals.lattice-noise",
+          "title": "Value、Gradient、Perlin 与 Simplex Noise",
+          "score": 88
         }
       ]
     },
@@ -6640,36 +6618,6 @@
       ]
     },
     {
-      "id": "4s3SRN",
-      "name": "Fractal Flythrough",
-      "chapter": "sdf-rendering.sphere-tracing-normals",
-      "chapter_title": "Sphere Tracing、命中条件与法线估计",
-      "confidence": 0.77,
-      "source_lines": 187,
-      "pass_count": 1,
-      "public_logic_refs": [
-        "SDF光线步进与几何缓冲",
-        "无UV表面的三向纹理投影与差分凹凸"
-      ],
-      "candidates": [
-        {
-          "id": "sdf-rendering.sphere-tracing-normals",
-          "title": "Sphere Tracing、命中条件与法线估计",
-          "score": 108
-        },
-        {
-          "id": "lighting-materials.normal-bump-projection",
-          "title": "差分凹凸、Triplanar 与无 UV 纹理投影",
-          "score": 98
-        },
-        {
-          "id": "pixel-foundations.shaping-masks-blending",
-          "title": "Shaping、阈值、Mask 与图层混合",
-          "score": 90
-        }
-      ]
-    },
-    {
       "id": "XdyyDV",
       "name": "Shuto Highway 83",
       "chapter": "sdf-rendering.modular-sdf-scenes",
@@ -6843,6 +6791,33 @@
           "id": "state-simulation.state-texture-layout",
           "title": "状态纹理布局、寻址与紧凑数据结构",
           "score": 105
+        }
+      ]
+    },
+    {
+      "id": "X3XfRM",
+      "name": "Radiance Cascades 3D",
+      "chapter": "advanced-production.path-tracing",
+      "chapter_title": "固定反弹路径追踪与材质散射",
+      "confidence": 0.77,
+      "source_lines": 395,
+      "pass_count": 3,
+      "public_logic_refs": [],
+      "candidates": [
+        {
+          "id": "advanced-production.path-tracing",
+          "title": "固定反弹路径追踪与材质散射",
+          "score": 125
+        },
+        {
+          "id": "lighting-materials.reflection-environment",
+          "title": "镜面反射、环境贴图与二次射线",
+          "score": 100
+        },
+        {
+          "id": "state-simulation.multipass-feedback",
+          "title": "Buffer 管线、反馈初始化与状态生命周期",
+          "score": 67
         }
       ]
     },
@@ -7207,36 +7182,6 @@
       ]
     },
     {
-      "id": "XddSRX",
-      "name": "Suture Fluid",
-      "chapter": "state-simulation.fluid-pressure-vorticity",
-      "chapter_title": "流体压力、散度、旋度与固定子步",
-      "confidence": 0.78,
-      "source_lines": 125,
-      "pass_count": 2,
-      "public_logic_refs": [
-        "反馈状态生命周期",
-        "反馈场反向回采样与平流"
-      ],
-      "candidates": [
-        {
-          "id": "state-simulation.fluid-pressure-vorticity",
-          "title": "流体压力、散度、旋度与固定子步",
-          "score": 189
-        },
-        {
-          "id": "state-simulation.advection-trails",
-          "title": "反向平流、反馈拖尾与自平流场",
-          "score": 171
-        },
-        {
-          "id": "procedural-signals.lattice-noise",
-          "title": "Value、Gradient、Perlin 与 Simplex Noise",
-          "score": 39
-        }
-      ]
-    },
-    {
       "id": "4sKGWw",
       "name": "Bloody",
       "chapter": "state-simulation.grid-physics-waves-cloth",
@@ -7262,7 +7207,7 @@
         {
           "id": "interaction-media.external-media-data",
           "title": "Cubemap、视频、体纹理与外部数据解码",
-          "score": 95
+          "score": 101
         }
       ]
     },
@@ -7294,33 +7239,6 @@
           "id": "screen-processing.motion-blur-reprojection",
           "title": "运动模糊、重投影与时域屏幕效果",
           "score": 137
-        }
-      ]
-    },
-    {
-      "id": "X3XfRM",
-      "name": "Radiance Cascades 3D",
-      "chapter": "advanced-production.path-tracing",
-      "chapter_title": "固定反弹路径追踪与材质散射",
-      "confidence": 0.78,
-      "source_lines": 395,
-      "pass_count": 3,
-      "public_logic_refs": [],
-      "candidates": [
-        {
-          "id": "advanced-production.path-tracing",
-          "title": "固定反弹路径追踪与材质散射",
-          "score": 125
-        },
-        {
-          "id": "lighting-materials.reflection-environment",
-          "title": "镜面反射、环境贴图与二次射线",
-          "score": 94
-        },
-        {
-          "id": "state-simulation.multipass-feedback",
-          "title": "Buffer 管线、反馈初始化与状态生命周期",
-          "score": 67
         }
       ]
     },
@@ -7883,6 +7801,94 @@
           "id": "sdf-rendering.sdf-repetition-instancing",
           "title": "距离场重复、格元实例化与局部坐标",
           "score": 80
+        }
+      ]
+    },
+    {
+      "id": "lllBDM",
+      "name": "Goo",
+      "chapter": "lighting-materials.thickness-sss",
+      "chapter_title": "厚度、背光与次表面散射近似",
+      "confidence": 0.8,
+      "source_lines": 235,
+      "pass_count": 3,
+      "public_logic_refs": [
+        "SDF光线步进与几何缓冲",
+        "实时微表面直接光的DFV分项与金属度分流",
+        "距离场内部探针的厚度与透光近似"
+      ],
+      "candidates": [
+        {
+          "id": "lighting-materials.thickness-sss",
+          "title": "厚度、背光与次表面散射近似",
+          "score": 233
+        },
+        {
+          "id": "lighting-materials.microfacet-pbr-ibl",
+          "title": "GGX 微表面、PBR 与环境光照",
+          "score": 233
+        },
+        {
+          "id": "screen-processing.tone-mapping-color-grade",
+          "title": "曝光、Tone Mapping、Gamma 与调色",
+          "score": 150
+        }
+      ]
+    },
+    {
+      "id": "XtBXDz",
+      "name": "Atmosphere system test",
+      "chapter": "volume-natural.atmospheric-scattering",
+      "chapter_title": "光学深度、大气散射与行星天空",
+      "confidence": 0.8,
+      "source_lines": 209,
+      "pass_count": 1,
+      "public_logic_refs": [],
+      "candidates": [
+        {
+          "id": "volume-natural.atmospheric-scattering",
+          "title": "光学深度、大气散射与行星天空",
+          "score": 175
+        },
+        {
+          "id": "volume-natural.celestial-relativistic",
+          "title": "星空、星云、行星与弯曲射线路径",
+          "score": 148
+        },
+        {
+          "id": "lighting-materials.thickness-sss",
+          "title": "厚度、背光与次表面散射近似",
+          "score": 31
+        }
+      ]
+    },
+    {
+      "id": "XlsGRs",
+      "name": "jetstream",
+      "chapter": "volume-natural.lightning-aurora-neon-fields",
+      "chapter_title": "闪电、极光、霓虹与发光能量线",
+      "confidence": 0.8,
+      "source_lines": 290,
+      "pass_count": 1,
+      "public_logic_refs": [
+        "多频信号叠加",
+        "单邻点密度差的艺术化体积受光"
+      ],
+      "candidates": [
+        {
+          "id": "volume-natural.lightning-aurora-neon-fields",
+          "title": "闪电、极光、霓虹与发光能量线",
+          "score": 148
+        },
+        {
+          "id": "volume-natural.water-wave-surfaces",
+          "title": "波面、海洋、水滴与水面光学",
+          "score": 140
+        },
+        {
+          "id": "volume-natural.cloud-smoke-fog",
+          "title": "云、烟、雾的多尺度密度场",
+          "score": 130
         }
       ]
     }

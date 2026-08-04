@@ -1,10 +1,10 @@
-# Shadertoy Lib
+﻿# Shadertoy Lib
 
 本项目是本机搭建的 Shadertoy shader 工具库：负责抓取 shader 数据、镜像必要资源、本地渲染预览、批量整理中文深读文档，并生成可供 AI 检索调用的知识库。
 
 ## 本机标准化路径
 
-- 项目根目录：`D:\cs\ubik_playground\shadertoy-lib`
+- 项目根目录：`D:\cs\_test\shadertoy-lib`
 - 本地渲染器包：`frontend/vendor/shadertoy-package`
 - 工具包：`tooling/package.json`（`@vibe-shading/shadertoy-lib`）
 - 主数据集：`assets/love-top-1000`
@@ -68,7 +68,7 @@ npm --prefix tooling run chrome:launch
 ```powershell
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --remote-debugging-port=9222 `
-  --user-data-dir="D:\cs\ubik_playground\shadertoy-lib\tooling\.chrome-profile"
+  --user-data-dir="D:\cs\_test\shadertoy-lib\tooling\.chrome-profile"
 ```
 
 如果要复用主 Chrome 登录态，先关闭普通 Chrome，再运行：

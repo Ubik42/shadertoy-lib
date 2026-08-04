@@ -1,6 +1,6 @@
-# Shader 数据库分析
+﻿# Shader 数据库分析
 
-数据目录：`D:\cs\ubik_playground\shadertoy-lib\assets\love-top-1000`
+数据目录：`D:\cs\_test\shadertoy-lib\assets\love-top-1000`
 
 当前可用 shader：**1000**
 

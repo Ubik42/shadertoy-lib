@@ -192,7 +192,7 @@ Orbital Flights 是一个单 Image pass 的地球轨道飞行 shader。它把地
 - 做尺度破坏对照。提供云层高度错误、大气半径错误、太阳方向错误、月球距离错误和正常值对比，帮助建立行星 shader 的单位感。
 - 前端展示建议：提供 planetary shell viewer、scattering-phase graphs、earth/cloud/shadow layer toggles、camera-path keyframe strip、fast-forward/mouse state panel 和“轨道行星大气场景非抽象星云/分形图案”提示。
 
-+### 二次复查记录
+### 二次复查记录
 
 复查日期：2026-07-03
 
