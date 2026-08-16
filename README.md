@@ -4,7 +4,7 @@
 
 ## 本机标准化路径
 
-- 项目根目录：`D:\cs\_test\shadertoy-lib`
+- 项目根目录：`D:\cs\_done\shadertoy-lib`
 - 本地渲染器包：`frontend/vendor/shadertoy-package`
 - 工具包：`tooling/package.json`（`@vibe-shading/shadertoy-lib`）
 - 主数据集：`assets/love-top-1000`
@@ -68,7 +68,7 @@ npm --prefix tooling run chrome:launch
 ```powershell
 & "C:\Program Files\Google\Chrome\Application\chrome.exe" `
   --remote-debugging-port=9222 `
-  --user-data-dir="D:\cs\_test\shadertoy-lib\tooling\.chrome-profile"
+  --user-data-dir="D:\cs\_done\shadertoy-lib\tooling\.chrome-profile"
 ```
 
 如果要复用主 Chrome 登录态，先关闭普通 Chrome，再运行：
