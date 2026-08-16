@@ -36,7 +36,6 @@ docs/                         # 中文文档入口
   用户阅读/                   # 学习路线、质量审计、教学手册入口
   工程说明/                   # 架构、流程、查看器和知识系统说明
   生成报告/                   # 队列、媒体缺口、抓取/渲染报告
-  外部研究/                   # RenderDoc 等外部研究
 ```
 
 ## 初始化
@@ -314,7 +313,6 @@ npm --prefix tooling run render:samples
 - `docs/生成报告/本地渲染验证.md`
 - `docs/生成报告/Shader数据库分析.md`
 - `docs/生成报告/渲染对比.md`
-- `docs/外部研究/RenderDoc集成分析.md`
 
 ## License / 授权
 
