@@ -1,8 +1,23 @@
-﻿# Shadertoy Lib
+# Shadertoy Lib：1000 个 Shadertoy Shader 的中文深读与 AI 知识库
 
-本项目是本机搭建的 Shadertoy shader 工具库：负责抓取 shader 数据、镜像必要资源、本地渲染预览、批量整理中文深读文档，并生成可供 AI 检索调用的知识库。
+Shadertoy Lib 抓取 Shadertoy 点赞最多的 1000 个 shader，镜像源码与媒体资源，在本地渲染预览，并为每个 shader 写中文深读（整体流程伪代码、逻辑梳理、关键算法、难点效果怎样形成）。它面向想系统学习 shader 技术、或想把 Shadertoy 算法迁移到游戏引擎的图形程序员和技术美术，也给 AI 提供可检索的 shader 知识服务。
 
-## 本机标准化路径
+> **English summary:** Shadertoy Lib is a local toolkit and Chinese-language knowledge base built from the top 1000 most-loved Shadertoy shaders. It scrapes shader data through a CDP-controlled Chrome, mirrors GLSL passes and media, renders shaders locally in a Vite-based WebGL viewer, and turns 1000 in-depth Chinese analyses into a searchable knowledge index, an 11-stage learning path from basic to advanced techniques, and a local HTTP context service for AI assistants. Built with TypeScript and Node.js.
+
+## 内容一览（Results）
+
+| 内容 | 规模 |
+| --- | --- |
+| 数据集 | Shadertoy love Top 1000，元数据描述覆盖率 100%（`docs/生成报告/Shader数据库分析.md`） |
+| 中文深读 | 1000 篇逐篇分析（`curation/01-深读源文档/逐篇分析`） |
+| 学习路径 | 按技术前置关系分为 11 个阶段和细分技术章节；1000 个 Shader 学习地图与分类树 |
+| 教学手册 | `curation/02-知识系统/深度教学手册`，另有 `docs/技术专题` 下的专题综述（水体、体积云、PBR、程序场查询与求交等） |
+| 本地渲染截图 | `artifacts/render-samples` 下 663 张 |
+| AI 检索 | 机器索引、相似 shader 索引、中英术语扩展检索和本地 HTTP 服务（`/search`、`/related`、`/context`） |
+
+数据集本体（`assets/love-top-1000`）和分发包不进入 Git；分发包的下载位置与校验值见 [LARGE_FILES.md](LARGE_FILES.md)。
+
+## 本机路径
 
 - 项目根目录：`D:\cs\_done\shadertoy-lib`
 - 本地渲染器包：`frontend/vendor/shadertoy-package`
@@ -38,9 +53,9 @@ docs/                         # 中文文档入口
   生成报告/                   # 队列、媒体缺口、抓取/渲染报告
 ```
 
-## 初始化
+## 安装与快速开始（Installation & Quick Start）
 
-准备 Node.js 20+，然后安装依赖：
+准备 Node.js 20+。前端渲染器依赖 `@reindernijhoff/shadertoy`，`frontend/vendor/shadertoy-package` 需要链接到它的源码目录（见 `frontend/vendor/README.md`）。然后安装依赖：
 
 ```powershell
 npm --prefix tooling install
