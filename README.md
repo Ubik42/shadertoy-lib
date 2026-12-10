@@ -331,23 +331,7 @@ npm --prefix tooling run render:samples
 
 ## License / 授权
 
-禁止任何非商业用途；禁止转发给第三方。
+- 本仓库的代码、文档与中文分析可在个人、非商业范围内使用、运行和修改；禁止商业用途，禁止把本仓库内容整体或大部分转载、再分发或二次发布。完整条款见 [LICENSE](LICENSE)。
+- Shader 源码、作品名称与渲染截图的权利归各 Shadertoy 原作者所有，按原作者声明的许可使用；未声明时 Shadertoy 默认采用 CC BY-NC-SA 3.0。本仓库每条记录都保留原作者与原链接。
 
-This repository is provided under a custom, source-available license.
-
-Copyright (c) 2026 The Author. All rights reserved.
-
-Permission is granted to the individual recipient of this source code to use, run, and modify it solely for that person's own internal, personal, non-commercial use.
-
-The recipient may not:
-
-- use this software, or any modified version of it, for any commercial purpose;
-- sell, sublicense, rent, lease, distribute, publish, or otherwise provide the source code or any substantial portion of it to any other person or entity;
-- allow teammates, employers, clients, contractors, or affiliated parties to access or use this source code;
-- publish this source code to any public or private repository, code-hosting service, forum, shared drive, or dataset.
-
-No ownership or intellectual property rights are transferred by delivery of this source code. All rights not expressly granted are reserved by the author.
-
-If you want commercial use rights, multi-user rights, redistribution rights, or any other rights beyond the limited permission above, you must obtain prior written permission from the author.
-
-Any use in breach of these terms automatically terminates the license.
+Code, documentation and analyses in this repository are source-available for personal, non-commercial use only; see [LICENSE](LICENSE). Shader code, titles and rendered previews remain the property of their original Shadertoy authors under the licenses they chose (Shadertoy's default is CC BY-NC-SA 3.0).

@@ -1,0 +1,29 @@
+Shadertoy Lib — Source-Available License (Personal, Non-Commercial)
+
+Copyright (c) 2026 Ubik42. All rights reserved except as stated below.
+
+1. Scope. This license covers the code, documentation, Chinese analyses and other
+   original material written for this repository ("the Material"). It does not
+   cover third-party works listed in section 4.
+
+2. Permission. You may view, download, run and modify the Material for your own
+   personal, non-commercial use.
+
+3. Restrictions. You may not:
+   - use the Material, or any modified version of it, for any commercial purpose;
+   - sell, sublicense, rent or lease the Material;
+   - republish or redistribute the Material, or a substantial portion of it, as a
+     whole or as a dataset, in any repository, website, forum, shared drive or
+     training corpus, without prior written permission from the author.
+   Short quotations with attribution and a link to this repository are allowed.
+
+4. Third-party works. Shader source code, shader titles and rendered previews
+   belong to their original authors on Shadertoy (https://www.shadertoy.com) and
+   are used under the licenses those authors chose. Where an author did not state
+   a license, Shadertoy's default license is Creative Commons
+   Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0).
+
+5. No warranty. The Material is provided "as is", without warranty of any kind.
+   Any use in breach of these terms terminates this permission.
+
+For rights beyond this license, contact the author through GitHub.
